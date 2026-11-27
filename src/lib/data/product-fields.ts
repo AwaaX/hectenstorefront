@@ -37,6 +37,9 @@ export const PRODUCT_CARD_FIELDS = [
 /** Everything the product detail page renders (gallery, actions, tabs, JSON-LD) in one request. */
 export const PRODUCT_PAGE_FIELDS = [
   "*variants.calculated_price",
+  // Variant thumbnail + gallery, shown when that variant is picked
+  "+variants.thumbnail",
+  "*variants.images",
   "+variants.inventory_quantity",
   "*sizeguides",
   // "+categories.name",

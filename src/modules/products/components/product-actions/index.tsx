@@ -1,5 +1,6 @@
 "use client"
 
+import { useSelectedOptions } from "@modules/products/context/selected-options"
 import {
   buildProductAnalyticsItem,
   getAnalyticsValue,
@@ -155,6 +156,13 @@ export default function ProductActions({
 
     setOptions(optionObj)
   }, [productOptions, autoSelectValues])
+
+  // let the gallery follow the chosen options (e.g. show the picked colour)
+  const selectedOptions = useSelectedOptions()
+  const publishOptions = selectedOptions?.setOptions
+  useEffect(() => {
+    publishOptions?.(options)
+  }, [options, publishOptions])
 
   // memoized record of the product's variants
   const variantRecord = useMemo(() => {

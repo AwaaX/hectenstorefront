@@ -10,6 +10,7 @@ import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 import ProductReviews from "../components/product-reviews"
 import { ProductDetailsPanel } from "@modules/common/components/swh/panels"
+import { SelectedOptionsProvider } from "@modules/products/context/selected-options"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -47,6 +48,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
       <div className="product-detail grouped small-container">
         <div className="featured-product underwear md:py-20 py-10">
           {/* Section 1 - Two Columns - Col1:Media - Col2:Information */}
+          {/* Shares the chosen options so the gallery shows that variant */}
+          <SelectedOptionsProvider>
           <div className="container flex justify-between gap-y-6 flex-wrap">
             <ProductDetailsPanel data={product} region={region} />
             <div className="product-infor md:w-1/2 w-full lg:pl-[15px] md:pl-2">
@@ -60,6 +63,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
               </div>
             </div>
           </div>
+          </SelectedOptionsProvider>
           {/* Section 2 - Description*/}
           <div className="mt-20  px-3">
             <div className="!text-[36px] font-normal text-center capitalize py-6">

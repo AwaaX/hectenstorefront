@@ -42,6 +42,7 @@ import {
 import { GEO_SUGGESTION_COOKIE, GeoSuggestion } from "@lib/util/geo-suggestion"
 import { handleMaintenance } from "@lib/util/maintenance-gate"
 import { storeUnavailableResponse } from "@lib/util/store-unavailable"
+import { isNoIndexEnabled } from "@lib/seo/noindex"
 
 // ============================================================================
 // CONFIGURATION & CONSTANTS
@@ -60,10 +61,10 @@ const AUTH_TOKEN_COOKIE = "_medusa_jwt"
 
 /**
  * Applies no-index header to prevent search engine indexing in pre-production.
- * Only active when ROBOTS_NOINDEX=true (set it on staging, leave unset on production).
+ * Only active when ROBOTS_NOINDEX is true/1 (set it on staging, leave unset on production).
  */
 const applyRobotsHeader = (response: NextResponse): NextResponse => {
-  if (process.env.ROBOTS_NOINDEX === "true") {
+  if (isNoIndexEnabled()) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   }
   return response
@@ -593,7 +594,7 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   // everyone except developers holding the bypass token.
   const maintenanceResponse = await handleMaintenance(request)
   if (maintenanceResponse) {
-    return maintenanceResponse
+    return applyRobotsHeader(maintenanceResponse)
   }
 
   // Legacy WooCommerce/WPML URLs -> new storefront URLs (301).

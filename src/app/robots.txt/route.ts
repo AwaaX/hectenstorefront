@@ -1,6 +1,16 @@
 import { NextRequest } from "next/server"
+import { isNoIndexEnabled } from "@lib/seo/noindex"
 
 export async function GET(request: NextRequest) {
+  if (isNoIndexEnabled()) {
+    return new Response("User-agent: *\nDisallow: /\n", {
+      headers: {
+        "Content-Type": "text/plain",
+        "Cache-Control": "no-store",
+      },
+    })
+  }
+
   const host = request.headers.get("host") ?? ""
   const protocol = request.headers.get("x-forwarded-proto") ?? "https"
   const sitemapUrl = `${protocol}://${host}/sitemap_index.xml`

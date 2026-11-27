@@ -8,6 +8,7 @@ import { SearchModalProvider } from "@modules/search/context/search-modal-contex
 import { getLocale } from "@lib/data/locale-actions"
 import { getStorefrontLocales } from "@lib/util/storefront-locales"
 import { normalizeLocaleToApi } from "@lib/util/locale"
+import { isNoIndexEnabled } from "@lib/seo/noindex"
 
 const jost = Jost({
   subsets: ["latin"],
@@ -25,8 +26,11 @@ const STAPE_LOADER_PARAMS =
 // hecten.com's GoAdopt cookie-consent website code
 const GOADOPT_HECTEN_WEBSITE_CODE = "5e2df0f7-2201-4e38-8441-6ae2164c02ed"
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getBaseURL())
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(getBaseURL()),
+    ...(isNoIndexEnabled() && { robots: { index: false, follow: false } }),
+  }
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

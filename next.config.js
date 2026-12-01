@@ -27,23 +27,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname:"st1.thechristmasfabric.com"
-      },
-      {
-        protocol: "https",
-        hostname:"tcf-staging.s3.fr-par.scw.cloud"
-      },
-      {
-        protocol: "https",
-        hostname:"cdn.thechristmasfabric.com"
-      },
-      {
-        protocol: "https",
-        hostname:"www.st1.thechristmasfabric.com"
-      },
-      {
-        protocol: "https",
-        hostname: "tcfbucket.s3.fr-par.scw.cloud",
+        hostname: "hectenbucket.s3.fr-par.scw.cloud",
       },
       ...(S3_HOSTNAME && S3_PATHNAME
         ? [

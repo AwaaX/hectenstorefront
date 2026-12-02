@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, Fragment, type ComponentProps } from "react"
+import { useState, useEffect, Fragment } from "react"
 import { Popover, Transition } from "@headlessui/react"
 import { RxCross2 } from "react-icons/rx"
 import { HiBars3 } from "react-icons/hi2"
@@ -8,85 +8,102 @@ import { FaRegStar, FaRegUser } from "react-icons/fa"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { IoChevronDown, IoChevronUp } from "react-icons/io5"
 import { useTranslations } from "next-intl"
-import { HttpTypes } from "@medusajs/types"
+import type { StoreMenuItem } from "types/menu"
+import { MenuLink, toColumns } from "@modules/layout/components/menu-nav/menu-link"
 
-// Fixed submenu slots pinned to backend category `rank`. The label stays
-// constant; only the link target follows whichever category holds the rank.
-// Ranks mirror NavMenu/CategoryDropdown so mobile and desktop point to the
-// same categories.
-const RANKED_SUBMENU: { name: string; rank: number }[] = [
-  { name: "baby", rank: 6 },
-  { name: "kid", rank: 5 },
-  { name: "women", rank: 3 },
-  { name: "men", rank: 4 },
-]
+/**
+ * Mobile version of the backend menu: each top item is a row (link + chevron
+ * when it has a submenu); opening it shows its headings as small labels with
+ * their links, then any links that sit directly under it.
+ */
+const MobileMenuTree = ({
+  items,
+  onNavigate,
+}: {
+  items: StoreMenuItem[]
+  onNavigate: () => void
+}) => {
+  const [open, setOpen] = useState<Set<string>>(new Set())
+  const toggle = (id: string) =>
+    setOpen((s) => {
+      const n = new Set(s)
+      n.has(id) ? n.delete(id) : n.add(id)
+      return n
+    })
+
+  return (
+    <>
+      {items.map((item) => {
+        const expanded = open.has(item.id)
+        return (
+          <li key={item.id} className="border-b border-gray-100">
+            <div className="w-full py-4 px-4 md:px-6 flex items-center justify-between hover:bg-gray-50 transition-colors duration-200">
+              <MenuLink
+                item={item}
+                onClick={onNavigate}
+                className="flex-1 text-left text-lg font-medium"
+              />
+              {item.children.length > 0 && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    toggle(item.id)
+                  }}
+                  className="flex-shrink-0 p-1 hover:bg-gray-200 rounded transition-colors duration-200"
+                  aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label}`}
+                  aria-expanded={expanded}
+                >
+                  {expanded ? <IoChevronUp /> : <IoChevronDown />}
+                </button>
+              )}
+            </div>
+            {expanded && (
+              <div className="bg-gray-50 border-t border-gray-100">
+                {toColumns(item.children).map((column, i) => (
+                  <div key={column.heading?.id ?? `col-${i}`}>
+                    {column.heading && (
+                      <MenuLink
+                        item={column.heading}
+                        className="block px-6 pt-4 pb-1 text-[13px] font-semibold uppercase tracking-[0.3px] text-gray-500"
+                      />
+                    )}
+                    <ul>
+                      {column.links.flatMap((link) => [link, ...link.children]).map((link) => (
+                        <li
+                          key={link.id}
+                          className="border-b border-gray-100 last:border-b-0"
+                        >
+                          <MenuLink
+                            item={link}
+                            onClick={onNavigate}
+                            className="block w-full py-3 px-6 hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </li>
+        )
+      })}
+    </>
+  )
+}
 
 const MobileMenu = ({
-  categories = [],
+  menu = null,
 }: {
-  categories?: HttpTypes.StoreProductCategory[]
+  /** Items of the backend "main-header" menu; null shows no menu links. */
+  menu?: StoreMenuItem[] | null
 }) => {
-  const navMenu = useTranslations("NavBar.Main.NavMenu")
   const iconMenu = useTranslations("NavBar.Main.IconMenu")
   const mobileMenu = useTranslations("NavBar.Main.MobileMenu")
 
-  // Highlighted nav entries are pinned to backend category ranks, matching
-  // NavMenu: rank 2 → "Matching pyjamas", rank 1 → "Family pyjamas". The link
-  // includes the parent category's handle (if any) so nested categories
-  // resolve to their full path.
-  const handleForRank = (rank: number) => {
-    const targetCat = categories.find((c) => c.rank === rank)
-    const parentHandle = targetCat?.parent_category?.handle ?? null
-    const leafHandle = targetCat?.handle
-    return [parentHandle, leafHandle]
-  }
-
-  const matchingHandle = handleForRank(2)
-  const familyHandle = handleForRank(1)
-
-  const navlinks = [
-    matchingHandle[1] && {
-      name: navMenu("Matching pyjamas"),
-      handle: {
-        pathname: "/[...category]",
-        params: { category: [...matchingHandle].filter(Boolean) },
-      },
-    },
-    familyHandle[1] && {
-      name: navMenu("Family pyjamas"),
-      handle: {
-        pathname: "/[...category]",
-        params: { category: [...familyHandle].filter(Boolean) },
-      },
-    },
-    {
-      name: navMenu("Customer service"),
-      handle: "/customer-service",
-    },
-  ].filter(Boolean) as {
-    name: string
-    handle: ComponentProps<typeof LocalizedClientLink>["href"]
-  }[]
-
-  const subMenuLinks = RANKED_SUBMENU.map(({ name, rank }) => {
-    const category = categories.find((c) => c.rank === rank)
-    if (!category?.handle) return null
-    const parentHandle = category.parent_category?.handle ?? null
-    return {
-      name: navMenu(name),
-      segments: [parentHandle, category.handle].filter(Boolean) as string[],
-    }
-  }).filter(
-    (link): link is { name: string; segments: string[] } => link !== null
-  )
-
-  const mainMenu = categories.find((c) => c.parent_category_id === null)
-
   const [menuOpen, setMenuOpen] = useState(false)
-  const [submenuOpen, setSubmenuOpen] = useState(false)
   const openMenu = () => setMenuOpen(true)
   const closeMenu = () => setMenuOpen(false)
-  const toggleSubmenu = () => setSubmenuOpen(!submenuOpen)
 
   // Disable scroll on body when menu is open
   useEffect(() => {
@@ -161,66 +178,9 @@ const MobileMenu = ({
             {/* Menu Content */}
             <div className="flex-1 overflow-y-auto no-scrollbar">
               <ul className="w-full text-[16px] text-gray-900 p-0">
-                <li className="border-b border-gray-100">
-                  <div className="w-full py-4 px-4 md:px-6 flex items-center justify-between hover:bg-gray-50 transition-colors duration-200">
-                    <LocalizedClientLink
-                      // @ts-expect-error
-                      href={mainMenu?.handle ? `/${mainMenu.handle}` : "/shop"}
-                      onClick={closeMenu}
-                      className="flex-1 text-left text-lg font-medium capitalize"
-                    >
-                      {navMenu("all pyjamas")}
-                    </LocalizedClientLink>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        toggleSubmenu()
-                      }}
-                      className="flex-shrink-0 p-1 hover:bg-gray-200 rounded transition-colors duration-200"
-                      aria-label="Toggle submenu"
-                    >
-                      {submenuOpen ? <IoChevronUp /> : <IoChevronDown />}
-                    </button>
-                  </div>
-
-                  {/* Submenu */}
-                  {submenuOpen && (
-                    <ul className="bg-gray-50 border-t border-gray-100">
-                      {subMenuLinks.map((c, index) => (
-                        <li
-                          key={"category" + index}
-                          className="border-b border-gray-100 last:border-b-0"
-                        >
-                          <LocalizedClientLink
-                            onClick={closeMenu}
-                            href={{
-                              pathname: "/[...category]",
-                              params: { category: c.segments },
-                            }}
-                            className="block w-full py-3 px-6 hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium capitalize"
-                          >
-                            {c.name}
-                          </LocalizedClientLink>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-
-                {navlinks.map((item, index) => (
-                  <li
-                    key={item.name + index}
-                    className="border-b border-gray-100"
-                  >
-                    <LocalizedClientLink
-                      href={item.handle}
-                      onClick={closeMenu}
-                      className="block w-full py-4 px-4 md:px-6 hover:bg-gray-50 transition-colors duration-200 font-medium"
-                    >
-                      {item.name}
-                    </LocalizedClientLink>
-                  </li>
-                ))}
+                {menu?.length ? (
+                  <MobileMenuTree items={menu} onNavigate={closeMenu} />
+                ) : null}
               </ul>
             </div>
 

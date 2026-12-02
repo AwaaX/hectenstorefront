@@ -2,7 +2,7 @@ import { Suspense } from "react"
 
 import { listRegions } from "@lib/data/regions"
 import { listLocales } from "@lib/data/locales"
-import { listCategories } from "@lib/data/categories"
+import { getMenu } from "@lib/data/menus"
 import { getLocale } from "@lib/data/locale-actions"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -34,14 +34,17 @@ export default async function Nav() {
   const middle = await getTranslations("NavBar.Middle")
   const main = await getTranslations("NavBar.Main.IconMenu")
   const currentYear = new Date().getFullYear()
-  const [regions, locales, currentLocale, categories, siteBrandInfo] =
+  const [regions, locales, currentLocale, siteBrandInfo, menu] =
     await Promise.all([
       listRegions().then((regions: StoreRegion[]) => regions),
       listLocales(),
       getLocale(),
-      listCategories({fields:"name,handle,rank,parent_category_id,parent_category.handle"}),
       getSiteBrandInformation(),
+      // null when the backend has no usable "main-header" menu: the menu bar
+      // (and the menu part of the mobile drawer) is then not rendered at all.
+      getMenu("main-menu"),
     ])
+  const menuItems = menu?.items.length ? menu.items : null
 
   return (
     <>
@@ -66,7 +69,7 @@ export default async function Nav() {
         <nav className="content-container flex items-center h-[40px] lg:h-[77px] gap-x-4">
           {/* Mobile Menu */}
           <div className="flex-1 basis-0 flex items-center lg:hidden">
-            <MobileMenu categories={categories} />
+            <MobileMenu menu={menuItems} />
           </div>
 
           {/* Logo */}
@@ -144,12 +147,12 @@ export default async function Nav() {
           <HeaderSearch compact />
         </div>
       </header>
-      {/* Category Navigation */}
-      <StickyCategoryBar
-        alt={siteBrandInfo?.name as string}
-      >
-        <NavMenu categories={categories} />
-      </StickyCategoryBar>
+      {/* Category Navigation: only when the backend menu has items */}
+      {menu && menuItems && (
+        <StickyCategoryBar alt={siteBrandInfo?.name as string}>
+          <NavMenu menu={menu} />
+        </StickyCategoryBar>
+      )}
       {/* Promo Bar */}
       <div className="bg-[#f8f8f8] text-black font-[system-ui] text-[14px] leading-[21px]">
         <div className="content-container min-h-[45px] py-3 flex items-center justify-center text-center">

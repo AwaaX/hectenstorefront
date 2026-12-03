@@ -33,19 +33,12 @@ const BreadcrumbsNavigation: React.FC<BreadcrumbsNavigationProps> = ({
   return (
     <div className="breadcrumb-block style-img">
       <div className="breadcrumb-main overflow-hidden">
-        <nav className="container relative">
-          <div className="link flex items-center justify-center gap-2 py-[7px]  flex-wrap">
+        <nav className=" container relative">
+          <div className="link flex items-center justify-start gap-2 py-[14px]  flex-wrap">
             {/* Home Link */}
             <LocalizedClientLink href={"/"}>{t("home")}</LocalizedClientLink>
 
-            {title != "shop" && (
-              <>
-                <Icon.CaretRightIcon size={14} className="text-secondary2" />
-                <LocalizedClientLink href={"/shop"}>
-                  {t("shop")}
-                </LocalizedClientLink>
-              </>
-            )}
+
 
             {parents?.map((parent) => {
               const segments = parent.handle.split("/").filter(Boolean)
@@ -82,7 +75,7 @@ const BreadcrumbsNavigation: React.FC<BreadcrumbsNavigationProps> = ({
 
           {/* Page Heading */}
           {!hideMainTitle && (
-            <h1 className="heading2 text-center py-5">{currentPageTitle}</h1>
+            <h1 className="heading2 text-left py-5">{currentPageTitle}</h1>
           )}
         </nav>
       </div>

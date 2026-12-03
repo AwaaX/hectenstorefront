@@ -821,7 +821,9 @@
       "optionValueBaby": "Bébé",
       "optionValueKid": "Enfant",
       "optionValueWomen": "Femme",
-      "optionValueMen": "Homme"
+      "optionValueMen": "Homme",
+      "chooseBelow": "Choisissez ci-dessous",
+      "clearSelection": "Effacer"
     },
     "Tabs": {
       "sizeGuide": "Guide des tailles",
@@ -840,7 +842,10 @@
       "hide": "Masquer",
       "show": "Afficher",
       "measurementGuideTitle": "Comment prendre vos mesures ?",
-      "measurementGuideDescription": "Cliquez ici pour suivre le guide Hecten et prendre vos mesures facilement à la maison sans vous tromper"
+      "measurementGuideDescription": "Cliquez ici pour suivre le guide Hecten et prendre vos mesures facilement à la maison sans vous tromper",
+      "description": "Description",
+      "additionalInformation": "Informations complémentaires",
+      "reviews": "Avis"
     },
     "Reviews": {
       "NoReviewText": "Ce produit n'a pas encore reçu d'avis. Soyez le premier à laisser votre avis !",
@@ -878,6 +883,14 @@
       "rating": "Noté {rating} sur 5",
       "reviews": "{count, plural, one {# avis} other {# avis}}",
       "colors": "Couleurs disponibles"
+    },
+    "Guarantees": {
+      "title": "Garanties",
+      "item1": "Échanges gratuits 14 jours après livraison",
+      "item2": "Expédition à domicile dès le lendemain",
+      "item3": "Livraison suivie offerte dès 75 € d'achat",
+      "item4": "Paiement en 4x avec Paypal",
+      "item5": "Double contrôle qualité"
     }
   },
   "Tracking": {

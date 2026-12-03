@@ -821,7 +821,9 @@
       "optionValueBaby": "Baby",
       "optionValueKid": "Barn",
       "optionValueWomen": "Dam",
-      "optionValueMen": "Herr"
+      "optionValueMen": "Herr",
+      "chooseBelow": "Välj nedan",
+      "clearSelection": "Rensa"
     },
     "Tabs": {
       "sizeGuide": "Storleksguide",
@@ -840,7 +842,10 @@
       "hide": "Dölj",
       "show": "Visa",
       "measurementGuideTitle": "Hur tar du dina mått?",
-      "measurementGuideDescription": "Klicka här för att följa Hectens guide och ta dina mått enkelt hemma utan misstag"
+      "measurementGuideDescription": "Klicka här för att följa Hectens guide och ta dina mått enkelt hemma utan misstag",
+      "description": "Beskrivning",
+      "additionalInformation": "Ytterligare information",
+      "reviews": "Recensioner"
     },
     "Reviews": {
       "NoReviewText": "Den här produkten har ännu inte fått några recensioner. Bli den första att lämna din recension!",
@@ -878,6 +883,14 @@
       "rating": "Betyg {rating} av 5",
       "reviews": "{count, plural, one {# recension} other {# recensioner}}",
       "colors": "Tillgängliga färger"
+    },
+    "Guarantees": {
+      "title": "Garantier",
+      "item1": "Fria byten 14 dagar efter leverans",
+      "item2": "Hemleverans från nästa dag",
+      "item3": "Fri spårbar frakt från 800kr",
+      "item4": "Betala i 4 delar med PayPal",
+      "item5": "Dubbel kvalitetskontroll"
     }
   },
   "Tracking": {

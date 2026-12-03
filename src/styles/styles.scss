@@ -234,6 +234,13 @@ textarea {
   transform-origin: left center;
 }
 
+/* Product page: while the sticky info tabs bar is stuck at the top, the sticky
+   category bar slides out of the way (hecten.com shows only the tabs bar). */
+html[data-product-tabs-stuck="true"] .sticky-category-bar {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
 @keyframes slidedown {
   from {transform: translateY(-100%);}
   to {transform: translateY(0%);}

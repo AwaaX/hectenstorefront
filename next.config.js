@@ -29,6 +29,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "hectenbucket.s3.fr-par.scw.cloud",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.hecten.com",
+      },
       ...(S3_HOSTNAME && S3_PATHNAME
         ? [
             {

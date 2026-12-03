@@ -26,11 +26,11 @@ export default function CategoryTemplate({
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
   return (
-    <>
+    <div className="container">
       {category?.category_brief?.brief && (
         <ReadMore
           words={50}
-          className="christmas-product-description"
+          className="christmas-product-description bg-[#fbfbfb] p-7"
         >
           {parse(category.category_brief.brief)}
         </ReadMore>
@@ -50,6 +50,6 @@ export default function CategoryTemplate({
           {parse(category.description)}
         </ReadMore>
       )}
-    </>
+    </div>
   )
 }

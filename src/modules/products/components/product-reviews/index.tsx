@@ -9,9 +9,14 @@ import { useState, useEffect } from "react"
 import ProductReviewsForm from "./form"
 type ProductReviewsProps = {
   productId: string
+  /**
+   * Inside the product page's tabs section: no big centred heading (the
+   * section has its own) and a plain "no reviews yet" line, as on hecten.com.
+   */
+  inline?: boolean
 }
 
-export default function ProductReviews({ productId }: ProductReviewsProps) {
+export default function ProductReviews({ productId, inline = false }: ProductReviewsProps) {
   const t = useTranslations("Product.Reviews")
   const [page, setPage] = useState(1)
   const defaultLimit = 10
@@ -64,7 +69,8 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
   }
 
   return (
-    <div className="product-page-constraint">
+    <div className={inline ? "" : "product-page-constraint"}>
+      {!inline && (
       <div className="flex flex-col items-center text-center mb-16">
         <div className="text-center">
           <Heading
@@ -93,8 +99,15 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
         </div>
 
       </div>
+      )}
        { reviews.length === 0 && (
-          <p className="christmas-font text-center text-2xl">
+          <p
+            className={
+              inline
+                ? "text-[16px] leading-[24px] text-[#494949] mb-6"
+                : "christmas-font text-center text-2xl"
+            }
+          >
             {t("NoReviewText")}
           </p>
         )}

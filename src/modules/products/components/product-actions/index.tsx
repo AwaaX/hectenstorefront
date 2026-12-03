@@ -7,20 +7,16 @@ import {
   trackEcommerceEvent,
 } from "@lib/analytics"
 import { addToCart } from "@lib/data/cart"
-import { getProductReviews } from "@lib/data/products"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { useWishlist } from "@lib/context/wishlist-context"
 import { HttpTypes } from "@medusajs/types"
-import { Button, clx } from "@medusajs/ui"
-import Divider from "@modules/common/components/divider"
+import { clx } from "@medusajs/ui"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
 import { useParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
-import MobileActions from "./mobile-actions"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
 import parse from "html-react-parser"
-import { Star, StarSolid } from "@medusajs/icons"
 import { getDefaultProductVariant } from "@lib/util/product"
 import {
   formatSizeString,
@@ -32,13 +28,13 @@ import {
 import { useLocale, useTranslations } from "next-intl"
 import { extractCountryCode } from "@lib/util/locale"
 import { getProductPrice } from "@lib/util/get-product-price"
-import PreviewPrice from "../product-preview/price"
-import ProductPrice from "../product-price"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
   region: HttpTypes.StoreRegion
   disabled?: boolean
+  /** Site wordmark, shown in the "Guarantees" block. */
+  brandLogo?: string | null
 }
 
 const optionsAsKeymap = (
@@ -54,13 +50,13 @@ export default function ProductActions({
   product,
   region,
   disabled,
+  brandLogo,
 }: ProductActionsProps) {
   const t = useTranslations("Product.Actions")
+  const g = useTranslations("Product.Guarantees")
   const intlLocale = useLocale()
   const [options, setOptions] = useState<Record<string, string>>({})
   const [isAdding, setIsAdding] = useState(false)
-  const [reviewRating, setReviewRating] = useState(0)
-  const [reviewCount, setReviewCount] = useState(0)
   const [quantity, setQuantity] = useState(1) // State to manage the quantity
   const [showAlert, setShowAlert] = useState(false) // State to manage alert visibility
   // State to track if the user manually changed the gender
@@ -69,31 +65,6 @@ export default function ProductActions({
   const { isInWishlist, isPending, toggleWishlist } = useWishlist()
   const locale = useParams().locale as string
   const countryCode = extractCountryCode(locale)
-
-  // Estimated delivery window: +6 to +12 days from today, e.g. "28 Oct - 05 Nov, 2026"
-  const estimatedDelivery = useMemo(() => {
-    const addDays = (days: number) => {
-      const date = new Date()
-      date.setDate(date.getDate() + days)
-      return date
-    }
-    const formatDayMonth = (date: Date) => {
-      const parts = new Intl.DateTimeFormat(intlLocale, {
-        day: "2-digit",
-        month: "short",
-      }).formatToParts(date)
-      const day = parts.find((p) => p.type === "day")?.value
-      const month = parts.find((p) => p.type === "month")?.value
-      return `${day} ${month}`
-    }
-    const start = addDays(6)
-    const end = addDays(12)
-    const startLabel =
-      start.getFullYear() === end.getFullYear()
-        ? formatDayMonth(start)
-        : `${formatDayMonth(start)}, ${start.getFullYear()}`
-    return `${startLabel} - ${formatDayMonth(end)}, ${end.getFullYear()}`
-  }, [intlLocale])
 
   const variants = product.variants ?? []
   const productOptions = product.options || []
@@ -122,28 +93,6 @@ export default function ProductActions({
     }
   }, [productOptions])
 
-  useEffect(() => {
-    if (!product?.id) {
-      setReviewRating(0)
-      setReviewCount(0)
-      return
-    }
-
-    getProductReviews({
-      productId: product.id,
-      limit: 1,
-      offset: 0,
-    })
-      .then(({ average_rating, count }) => {
-        setReviewRating(Math.round(average_rating || 0))
-        setReviewCount(count || 0)
-      })
-      .catch(() => {
-        setReviewRating(0)
-        setReviewCount(0)
-      })
-  }, [product?.id])
-
   // initialize the option state
   useEffect(() => {
     const optionObj: Record<string, string> = {}
@@ -163,6 +112,12 @@ export default function ProductActions({
   useEffect(() => {
     publishOptions?.(options)
   }, [options, publishOptions])
+
+  // ...and the quantity, for the sticky tabs' "Add to cart"
+  const publishQuantity = selectedOptions?.setQuantity
+  useEffect(() => {
+    publishQuantity?.(quantity)
+  }, [quantity, publishQuantity])
 
   // memoized record of the product's variants
   const variantRecord = useMemo(() => {
@@ -405,195 +360,223 @@ export default function ProductActions({
     await toggleWishlist(wishlistVariantId, product.id)
   }
 
-  const { cheapestPrice, highestPrice } = getProductPrice({
+  const { cheapestPrice, variantPrice } = getProductPrice({
     product,
+    variantId: variant?.id,
     locale: intlLocale,
   })
+  const shownPrice = variant ? variantPrice : cheapestPrice
+
+  // Image swatches (as on hecten.com) for an option whose every value has a
+  // variant image, e.g. colours; other options keep text buttons.
+  const swatchImagesFor = (option: HttpTypes.StoreProductOption) => {
+    const map: Record<string, string> = {}
+    for (const v of variants) {
+      const value = v.options?.find((o) => o.option_id === option.id)?.value
+      const image = v.thumbnail || v.images?.[0]?.url
+      if (value && image && !map[value]) map[value] = image
+    }
+    const values = Array.from(new Set(option.values?.map((v) => v.value) ?? []))
+    return values.length > 0 && values.every((value) => map[value]) ? map : undefined
+  }
+
+  const hasChosenOption = displayedOptions.some((o) => !!options[o.id])
+  const clearOptions = () =>
+    setOptions((prev) => {
+      const next = { ...prev }
+      for (const o of displayedOptions) next[o.id] = undefined as unknown as string
+      return next
+    })
+
+  const setQuantityClamped = (value: number) => {
+    const max = variant?.manage_inventory
+      ? Math.max(variant?.inventory_quantity ?? 1, 1)
+      : Infinity
+    setQuantity(Math.min(Math.max(Math.floor(value) || 1, 1), max))
+  }
+
+  const guarantees = ["item1", "item2", "item3", "item4", "item5"] as const
 
   return (
     <>
+      {/* Title, price, short description — sized as on hecten.com */}
       <div id="product-info">
-        <div className="flex flex-col gap-y-4">
-          <div className="flex items-center justify-between">
-            <h1
-              className="!text-3xl max-md:!text-2xl leading-[46px] font-normal capitalize"
-              data-testid="product-title"
-            >
-              {product.title}
-            </h1>
-            {/* Add to WishList */}
-            <div className="">
-              <div
-                aria-label={wishlistLabel}
-                aria-pressed={isWishlistSaved}
-                className={clx(
-                  "add-wishlist-btn tag-action-ctrl w-[42px] h-[42px] flex items-center justify-center rounded-full border bg-white hover:bg-black hover:text-white hover:border-black duration-300 relative ease-out hover:shadow-[0_0_0_0.2rem_rgba(0,0,0,1)]",
-                  {
-                    active: isWishlistSaved,
-                    "cursor-progress opacity-70": isWishlistLoading,
-                    "cursor-not-allowed opacity-60": !wishlistVariantId,
-                  }
-                )}
-                data-testid="product-actions-wishlist-toggle"
-                onClick={handleWishlistToggle}
-                onKeyDown={async (event) => {
-                  if (event.key !== "Enter" && event.key !== " ") {
-                    return
-                  }
-
-                  event.preventDefault()
-                  await handleWishlistToggle()
-                }}
-                role="button"
-                tabIndex={0}
-              >
-                <div className="tag-action-swh bg-black text-white caption2 ">
-                  {wishlistLabel}
-                </div>
-                <Icon.StarIcon
-                  className={clx({
-                    "text-white": isWishlistSaved,
-                  })}
-                  size={24}
-                  weight={isWishlistSaved ? "fill" : "regular"}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center justify-between gap-3">
-            <>
-              {variant ? (
-                <ProductPrice product={product} variant={variant} />
-              ) : (
-                <PreviewPrice
-                  price={cheapestPrice}
-                  highestPrice={highestPrice}
-                  fontSize="text-xl md:text-2xl "
-                />
-              )}
-            </>
-            {reviewRating > 0 && (
-              <div className="flex items-center gap-x-2">
-                <div className="flex gap-x-1">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <span key={index}>
-                      {index < reviewRating ? (
-                        <StarSolid className="text-ui-tag-orange-icon" />
-                      ) : (
-                        <Star />
-                      )}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-sm text-ui-fg-subtle">
-                  ({reviewCount})
-                </span>
-              </div>
+        <h1
+          className="!text-[32px] !leading-[48px] !font-semibold text-black mb-[5.6px] max-md:!text-[24px] max-md:!leading-[34px]"
+          data-testid="product-title"
+        >
+          {product.title}
+        </h1>
+        {shownPrice && (
+          <div className="text-[18px] leading-[27px] text-[#ff9a3c] mb-2">
+            {shownPrice.price_type === "sale" && (
+              <span className="line-through text-[#999] mr-2 text-[18px] leading-[27px]">
+                {shownPrice.original_price}
+              </span>
             )}
+            <span
+              className="text-[18px] leading-[27px]"
+              data-testid="product-price"
+              data-value={shownPrice.calculated_price_number}
+            >
+              {shownPrice.calculated_price}
+            </span>
           </div>
-          <p className="text-[16px] font-normal text-christmasText">
-            {product.subtitle && parse(product.subtitle)}
-          </p>
-        </div>
+        )}
+        {product.subtitle && (
+          <div className="text-[14px] leading-[21px] text-black mb-5 [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:ml-5 [&_ul]:list-disc">
+            {parse(product.subtitle)}
+          </div>
+        )}
       </div>
-      <div className="flex flex-col gap-y-4" ref={actionsRef}>
-        <div>
-          {variants.length > 1 && (
-            <div className="flex flex-col gap-y-4">
-              {displayedOptions.map((option) => {
-                const sortedValues =
-                  option.title.toLowerCase() === "gender"
-                    ? sortGenderValues(
-                        Array.from(
-                          new Set(option.values?.map((v) => v.value) ?? [])
-                        )
-                      )
-                    : option.title.toLowerCase() === "size"
-                    ? sortSizeValues(
-                        Array.from(
-                          new Set(option.values?.map((v) => v.value) ?? [])
-                        )
-                      )
-                    : Array.from(
+
+      <div ref={actionsRef}>
+        {/* Options, e.g. colour swatches */}
+        {variants.length > 1 && (
+          <div className="flex flex-col gap-y-4">
+            {displayedOptions.map((option) => {
+              const sortedValues =
+                option.title.toLowerCase() === "gender"
+                  ? sortGenderValues(
+                      Array.from(
                         new Set(option.values?.map((v) => v.value) ?? [])
                       )
+                    )
+                  : option.title.toLowerCase() === "size"
+                  ? sortSizeValues(
+                      Array.from(
+                        new Set(option.values?.map((v) => v.value) ?? [])
+                      )
+                    )
+                  : Array.from(new Set(option.values?.map((v) => v.value) ?? []))
 
-                return (
-                  <div key={option.id}>
-                    <OptionSelect
-                      option={option}
-                      toShowValues={Array.from(uniqueSizes)}
-                      current={options[option.id]}
-                      updateOption={updateOptions}
-                      title={getTranslatedOptionTitle(option.title, t)}
-                      displayValues={sortedValues}
-                      formatValue={
-                        option.title.toLowerCase() === "size"
-                          ? formatSizeString
-                          : option.title.toLowerCase() === "gender"
-                          ? (value) => getTranslatedGenderValue(value, t)
-                          : undefined
-                      }
-                      data-testid="product-options"
-                      disabled={!!disabled || isAdding}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
-        <div className="text-[16px] font-medium">{t("quantity")}</div>
-        <div className="choose-quantity flex items-center lg:justify-between gap-5 gap-y-3 mb-6">
-          <div className="quantity-block md:p-3 max-md:py-1.5 max-md:px-3 flex items-center justify-between rounded-lg  sm:w-[180px] w-[120px] flex-shrink-0 bg-christmasBgGray">
-            <Icon.MinusIcon
-              size={20}
-              onClick={handleDecreaseQuantity}
-              className={`cursor-pointer`}
-            />
-            <div className="body1 font-semibold">{quantity}</div>
-            <Icon.PlusIcon
-              size={20}
-              onClick={handleIncreaseQuantity}
-              className="cursor-pointer"
-            />
+              return (
+                <OptionSelect
+                  key={option.id}
+                  option={option}
+                  toShowValues={Array.from(uniqueSizes)}
+                  current={options[option.id]}
+                  updateOption={updateOptions}
+                  title={getTranslatedOptionTitle(option.title, t)}
+                  displayValues={sortedValues}
+                  swatchImages={swatchImagesFor(option)}
+                  placeholder={t("chooseBelow")}
+                  formatValue={
+                    option.title.toLowerCase() === "size"
+                      ? formatSizeString
+                      : option.title.toLowerCase() === "gender"
+                      ? (value) => getTranslatedGenderValue(value, t)
+                      : undefined
+                  }
+                  data-testid="product-options"
+                  disabled={!!disabled || isAdding}
+                />
+              )
+            })}
           </div>
-          <Button
+        )}
+        {/* "Clear" link; its line is reserved so the button doesn't jump */}
+        {variants.length > 1 && displayedOptions.length > 0 && (
+          <div className="mt-[11px] mb-[19px] h-[15px]">
+            {hasChosenOption && (
+              <button
+                type="button"
+                onClick={clearOptions}
+                className="text-[13px] leading-[15px] text-[#ff9a3c] underline decoration-[0.75px]"
+              >
+                {t("clearSelection")}
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Quantity stepper + add to cart */}
+        <div className="flex items-stretch h-[52px] gap-[6px]">
+          <div className="flex shrink-0">
+            <input
+              type="number"
+              min={1}
+              value={quantity}
+              onChange={(e) => setQuantityClamped(Number(e.target.value))}
+              aria-label={t("quantity")}
+              className="w-[50px] h-[52px] border border-[#e2e2e2] rounded-l-[4px] bg-white text-center text-[13.33px] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+            <div className="flex flex-col w-[35px] -ml-px border border-[#e2e2e2] rounded-r-[4px] bg-white">
+              <button
+                type="button"
+                onClick={handleIncreaseQuantity}
+                aria-label="+"
+                className="flex-1 flex items-center justify-center hover:bg-[#f5f5f5]"
+              >
+                <Icon.CaretUpIcon size={12} />
+              </button>
+              <button
+                type="button"
+                onClick={handleDecreaseQuantity}
+                aria-label="-"
+                className="flex-1 flex items-center justify-center hover:bg-[#f5f5f5]"
+              >
+                <Icon.CaretDownIcon size={12} />
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
             onClick={handleAddToCart}
             disabled={!inStock || !variant || !!disabled || isAdding}
-            variant="primary"
-            className=" w-full text-center bg-black text-white border font-normal border-black swh-btn"
-            isLoading={isAdding}
+            aria-busy={isAdding}
+            className="flex-1 rounded-[4px] bg-[#ff6f3c] text-white text-[18px] leading-[52px] font-semibold tracking-[-0.3px] px-[25px] transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90"
             data-testid="add-product-button"
           >
-            {!variant
-              ? t("selectVariant")
-              : !inStock
-              ? t("outOfStock")
-              : t("addToCart")}
-          </Button>
+            {variant && !inStock ? t("outOfStock") : t("addToCart")}
+          </button>
         </div>
-        {!variant && <p className="text-red">{t("selectVariantError")}</p>}
         {showAlert && (
-          <div className="bg-red text-white p-4 rounded-md mb-4">
+          <div className="bg-red text-white p-4 rounded-md mt-4">
             {t("inventoryAlert", {
               quantity: variant?.inventory_quantity ?? 0,
             })}
           </div>
         )}
-        <Divider />
 
-        <div className="md:mb-3">
-          <label className="text-[18px] font-medium">
-            {t("estimatedDeliveryLabel")}
-          </label>
-          <span
-            className="text-[16px] font-normal text-christmasText ml-3"
-            suppressHydrationWarning
-          >
-            {estimatedDelivery}
-          </span>
+        {/* Wishlist link */}
+        <button
+          type="button"
+          onClick={handleWishlistToggle}
+          aria-pressed={isWishlistSaved}
+          disabled={!wishlistVariantId}
+          className={clx(
+            "mt-5 flex w-fit items-center gap-[7px] text-[13px] leading-[19.5px] font-semibold text-[#111] hover:opacity-70 transition-opacity",
+            { "cursor-progress opacity-70": isWishlistLoading }
+          )}
+          data-testid="product-actions-wishlist-toggle"
+        >
+          <Icon.HeartIcon size={15} weight={isWishlistSaved ? "fill" : "regular"} />
+          {/* Sized explicitly: a global rule sets 15px/26px on bare spans */}
+          <span className="text-[13px] leading-[19.5px]">{wishlistLabel}</span>
+        </button>
+
+        {/* Guarantees */}
+        <div className="mt-[27px]">
+          {/* "Guarantees" with the wordmark on the line below, as on hecten.com */}
+          <p className="mb-2 flex flex-col items-start text-[14px] leading-[21px] font-semibold text-[#111]">
+            {g("title")}
+            {brandLogo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={brandLogo} alt="Hecten" width={91} height={13} className="h-[13px] w-auto" />
+            )}
+          </p>
+          <ul>
+            {guarantees.map((key) => (
+              <li
+                key={key}
+                className="relative pl-[22px] mb-[3px] text-[13px] leading-[18.85px] text-[#111]"
+              >
+                <Icon.CheckCircleIcon size={14} className="absolute left-0 top-[2.5px]" />
+                {g(key)}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </>

@@ -821,7 +821,9 @@
       "optionValueBaby": "Baby",
       "optionValueKid": "Kind",
       "optionValueWomen": "Damen",
-      "optionValueMen": "Herren"
+      "optionValueMen": "Herren",
+      "chooseBelow": "Bitte unten auswählen",
+      "clearSelection": "Zurücksetzen"
     },
     "Tabs": {
       "sizeGuide": "Größentabelle",
@@ -840,7 +842,10 @@
       "hide": "Ausblenden",
       "show": "Anzeigen",
       "measurementGuideTitle": "Wie nehmen Sie Ihre Maße?",
-      "measurementGuideDescription": "Klicken Sie hier, um der Hecten-Anleitung zu folgen und Ihre Maße einfach zu Hause und ohne Fehler zu nehmen"
+      "measurementGuideDescription": "Klicken Sie hier, um der Hecten-Anleitung zu folgen und Ihre Maße einfach zu Hause und ohne Fehler zu nehmen",
+      "description": "Beschreibung",
+      "additionalInformation": "Zusätzliche Informationen",
+      "reviews": "Bewertungen"
     },
     "Reviews": {
       "NoReviewText": "Dieses Produkt hat noch keine Bewertungen erhalten. Sei der Erste, der eine Bewertung abgibt!",
@@ -878,6 +883,14 @@
       "rating": "Mit {rating} von 5 bewertet",
       "reviews": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
       "colors": "Verfügbare Farben"
+    },
+    "Guarantees": {
+      "title": "Garantien",
+      "item1": "Kostenloser Umtausch 14 Tage nach Lieferung",
+      "item2": "Versand nach Hause ab dem nächsten Tag",
+      "item3": "Kostenlose Sendungsverfolgung ab 70€ Bestellwert",
+      "item4": "Zahlung in 4 Raten mit PayPal",
+      "item5": "Doppelte Qualitätskontrolle"
     }
   },
   "Tracking": {

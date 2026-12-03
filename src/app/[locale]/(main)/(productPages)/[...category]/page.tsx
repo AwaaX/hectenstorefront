@@ -59,14 +59,13 @@ export default async function CategoryPage(props: Props) {
   }
 
   return (
-    <div className="container">
+    <div className="">
       <JsonLd id="category-jsonld" data={jsonLd} />
       <BreadcrumbsNavigation
         title={productCategory.name}
         localizeTitle={false}
         parents={parents}
       />
-      <SwhCatSliderUI categories={productCategory.category_children} parentCategoryHandle={productCategory.handle} />
       <CategoryTemplate
         category={productCategory}
         sortBy={sortBy}

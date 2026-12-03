@@ -51,12 +51,13 @@ const ProductDetailsPanel = ({ data: productMain, region }: ProductDetailsPanelP
   ).map((url) => ({ url, alt: productMain.title }))
 
   return (
-    <div className=" w-full md:w-1/2 md:pr-[15px]">
+    <div className="w-full md:w-[40%]">
       {/* Remount on a new image set so the gallery starts at the first image */}
       <SwhGallery
         key={galleryImages.map((i) => i.url).join("|")}
         images={galleryImages}
         productTitle={productMain.title}
+        thumbnailPosition="bottom"
       />
     </div>
   )

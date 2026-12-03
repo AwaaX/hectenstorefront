@@ -78,7 +78,15 @@ export default function MenuNav({ items }: { items: StoreMenuItem[] }) {
               className={`h-full ${layout === "dropdown" ? "relative" : ""}`}
               onMouseEnter={() => hasChildren && setOpenId(item.id)}
               onMouseLeave={close}
-              onFocus={() => hasChildren && setOpenId(item.id)}
+              // Keyboard focus only. A link focused by a mouse click keeps focus
+              // after the (client-side) navigation, and the browser re-focuses it
+              // when the tab regains focus; opening on that would pop the menu
+              // open every time the visitor comes back to the tab.
+              onFocus={(e) => {
+                if (hasChildren && (e.target as HTMLElement).matches(":focus-visible")) {
+                  setOpenId(item.id)
+                }
+              }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node)) close()
               }}

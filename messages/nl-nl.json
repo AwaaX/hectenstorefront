@@ -821,7 +821,9 @@
       "optionValueBaby": "Baby",
       "optionValueKid": "Kind",
       "optionValueWomen": "Dames",
-      "optionValueMen": "Heren"
+      "optionValueMen": "Heren",
+      "chooseBelow": "Kies hieronder",
+      "clearSelection": "Wissen"
     },
     "Tabs": {
       "sizeGuide": "Maattabel",
@@ -840,7 +842,10 @@
       "hide": "Verbergen",
       "show": "Tonen",
       "measurementGuideTitle": "Hoe neem je je maten op?",
-      "measurementGuideDescription": "Klik hier om de gids van Hecten te volgen en thuis eenvoudig je maten op te nemen zonder fouten"
+      "measurementGuideDescription": "Klik hier om de gids van Hecten te volgen en thuis eenvoudig je maten op te nemen zonder fouten",
+      "description": "Beschrijving",
+      "additionalInformation": "Aanvullende informatie",
+      "reviews": "Beoordelingen"
     },
     "Reviews": {
       "NoReviewText": "Dit product heeft nog geen beoordelingen ontvangen. Wees de eerste om een beoordeling achter te laten!",
@@ -878,6 +883,14 @@
       "rating": "Beoordeeld met {rating} van 5",
       "reviews": "{count, plural, one {# review} other {# reviews}}",
       "colors": "Beschikbare kleuren"
+    },
+    "Guarantees": {
+      "title": "Garanties",
+      "item1": "Gratis ruilen tot 14 dagen na levering",
+      "item2": "Thuisbezorging vanaf de volgende dag",
+      "item3": "Gratis verzending met track & trace vanaf €70",
+      "item4": "Betalen in 4 termijnen met PayPal",
+      "item5": "Dubbele kwaliteitscontrole"
     }
   },
   "Tracking": {

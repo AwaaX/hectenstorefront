@@ -203,7 +203,7 @@ const ProductsListingsPage = ({
   return (
     <>
       {/* Results Header */}
-      <div className="filter-heading flex items-center justify-between md:gap-5 flex-wrap z-20 bg-white top-[70px] sticky">
+      <div className="filter-heading flex items-center justify-between md:gap-5 flex-wrap z-20 bg-white top-[60px] sticky">
         <div className="max-sm:hidden left flex has-line items-center flex-wrap gap-5">
           <div className="total-product text-secondary body1">
             {t("showingResults", {

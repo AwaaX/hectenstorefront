@@ -361,3 +361,35 @@ export const getProductRatings = async (
   )
   return Object.fromEntries(entries.filter((e) => e !== null))
 }
+
+/** One row of the product's "Additional information" table. */
+export type StoreProductAttribute = {
+  id: string
+  handle: string
+  name: string
+  value_type: string
+  unit: string | null
+  values: string[]
+}
+
+/**
+ * The product's attributes (backend attribute module, GET
+ * /store/products/:id/attributes), localized for the current locale by the
+ * sdk's locale header. Empty when the backend doesn't have the endpoint yet or
+ * the request fails, so the page simply leaves the table out.
+ */
+export const getProductAttributes = async (
+  productId: string
+): Promise<StoreProductAttribute[]> => {
+  try {
+    const { attributes } = await sdk.client.fetch<{
+      attributes: StoreProductAttribute[]
+    }>(`/store/products/${productId}/attributes`, {
+      next: { revalidate: 60 },
+      cache: "force-cache",
+    })
+    return attributes ?? []
+  } catch {
+    return []
+  }
+}

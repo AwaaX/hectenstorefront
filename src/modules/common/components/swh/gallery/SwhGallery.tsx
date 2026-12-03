@@ -4,6 +4,7 @@ import Image from "next/image"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
 import DynamicImage from "../utilities/DynamicImage"
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6"
+import { MdChevronLeft, MdChevronRight } from "react-icons/md"
 import { motion, AnimatePresence } from "framer-motion"
 
 interface GalleryImage {
@@ -11,23 +12,37 @@ interface GalleryImage {
   alt?: string
 }
 
-interface SwhGalleryProps {
+export interface SwhGalleryProps {
   images: GalleryImage[]
   productTitle: string
   className?: string
+  /**
+   * Where the thumbnails go:
+   * - "left" (default): a vertical column beside the preview, desktop only;
+   * - "bottom": the preview on top and a horizontal thumbnail slider under
+   *   it, proportioned like hecten.com (4 thumbnails across, 10px gaps;
+   *   scrolls left/right, arrow buttons appear when it overflows); desktop
+   *   and tablet only, like the left layout.
+   */
+  thumbnailPosition?: "left" | "bottom"
 }
 
 const SwhGallery = ({
   images,
   productTitle,
   className = "",
+  thumbnailPosition = "left",
 }: SwhGalleryProps) => {
+  const isBottom = thumbnailPosition === "bottom"
   const [currentIndex, setCurrentIndex] = useState(0)
   const [direction, setDirection] = useState(0)
   const [isPopupOpen, setIsPopupOpen] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
   const [touchStart, setTouchStart] = useState(0)
   const [touchEnd, setTouchEnd] = useState(0)
+  // Bottom slider: whether there is more to scroll in each direction.
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(false)
 
   const thumbnailContainerRef = useRef<HTMLDivElement>(null)
   const thumbnailRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -67,15 +82,51 @@ const SwhGallery = ({
     [touchStart, handleNext, handlePrevious]
   )
 
+  const updateScrollButtons = useCallback(() => {
+    const el = thumbnailContainerRef.current
+    if (!el || !isBottom) return
+    setCanScrollLeft(el.scrollLeft > 1)
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
+  }, [isBottom])
+
   useEffect(() => {
     const activeThumbnail = thumbnailRefs.current[currentIndex]
-    if (activeThumbnail && thumbnailContainerRef.current) {
-      activeThumbnail.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
+    const container = thumbnailContainerRef.current
+    if (!activeThumbnail || !container) return
+
+    if (isBottom) {
+      // Scroll only the strip (scrollIntoView could also scroll the page),
+      // centring the active thumbnail.
+      container.scrollTo({
+        left:
+          activeThumbnail.offsetLeft -
+          (container.clientWidth - activeThumbnail.clientWidth) / 2,
+        behavior: "smooth",
       })
+      return
     }
-  }, [currentIndex])
+
+    activeThumbnail.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+    })
+  }, [currentIndex, isBottom])
+
+  // Keep the slider arrows in sync with the strip's size and position.
+  useEffect(() => {
+    const el = thumbnailContainerRef.current
+    if (!el || !isBottom) return
+    updateScrollButtons()
+    const observer = new ResizeObserver(updateScrollButtons)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [isBottom, images.length, updateScrollButtons])
+
+  const scrollThumbnails = (dir: -1 | 1) => {
+    const el = thumbnailContainerRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" })
+  }
 
   if (!images || images.length === 0) {
     return null
@@ -98,40 +149,63 @@ const SwhGallery = ({
     }),
   }
 
+  const renderThumbnail = (image: GalleryImage, index: number, sizeClass = "") => (
+    <div
+      key={index}
+      ref={(el) => {
+        thumbnailRefs.current[index] = el
+      }}
+      onClick={() => handleThumbnailClick(index)}
+      className={`relative flex-shrink-0  overflow-hidden transition-all duration-300 cursor-pointer ${sizeClass} ${
+        // Light grey behind the (transparent) product shots, as on hecten.com
+        isBottom ? "bg-[#f0f0f0]" : ""
+      } ${
+        isBottom
+          ? // As on hecten.com: active at full opacity, no border; others faded.
+            currentIndex === index
+            ? "opacity-100"
+            : "opacity-40 hover:opacity-100"
+          : currentIndex === index
+            ? "border border-black"
+            : "opacity-60 hover:opacity-100"
+      }`}
+      style={{ aspectRatio: "3/4" }}
+    >
+      <DynamicImage
+        url={image.url}
+        alt={image.alt || `${productTitle} - Image ${index + 1}`}
+      />
+    </div>
+  )
+
+  const sliderArrowClass =
+    "absolute top-1/2 -translate-y-1/2 z-10 w-[32px] h-[32px] rounded-full bg-white hover:bg-black text-black hover:text-white flex items-center justify-center text-[12px] border-0 outline-none cursor-pointer select-none transition-colors"
+
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-[70px_1fr] gap-2 md:gap-4 md:items-start">
+      <div
+        className={
+          isBottom
+            ? `flex flex-col gap-[10px] ${className}`
+            : `grid grid-cols-1 md:grid-cols-[70px_1fr] gap-2 md:gap-4 md:items-start ${className}`
+        }
+      >
         {/* Thumbnail Carousel - Vertical on Desktop */}
-        <div
-          ref={thumbnailContainerRef}
-          className="flex flex-col gap-2 max-md:flex-row md:flex-col overflow-y-auto max-md:overflow-x-auto max-md:hidden scrollbar-hide max-h-[70vh]"
-        >
-          {images.map((image, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                thumbnailRefs.current[index] = el
-              }}
-              onClick={() => handleThumbnailClick(index)}
-              className={`relative flex-shrink-0  overflow-hidden transition-all duration-300 cursor-pointer ${
-                currentIndex === index
-                  ? "border border-black"
-                  : "opacity-60 hover:opacity-100"
-              }`}
-              style={{ aspectRatio: "3/4" }}
-            >
-              <DynamicImage
-                url={image.url}
-                alt={image.alt || `${productTitle} - Image ${index + 1}`}
-              />
-            </div>
-          ))}
-        </div>
+        {!isBottom && (
+          <div
+            ref={thumbnailContainerRef}
+            className="flex flex-col gap-2 max-md:flex-row md:flex-col overflow-y-auto max-md:overflow-x-auto max-md:hidden scrollbar-hide max-h-[70vh]"
+          >
+            {images.map((image, index) => renderThumbnail(image, index))}
+          </div>
+        )}
 
         {/* Main Gallery */}
 
         <div
-          className="relative cursor-zoom-in overflow-hidden h-fit"
+          className={`relative cursor-zoom-in overflow-hidden h-fit ${
+            isBottom ? "bg-[#f0f0f0]" : ""
+          }`}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
           onClick={() => setIsPopupOpen(true)}
@@ -159,8 +233,38 @@ const SwhGallery = ({
             </motion.div>
           </AnimatePresence>
 
-          {/* Navigation Buttons */}
-          {images.length > 1 && (
+          {/* Navigation Buttons — bottom layout: as on hecten.com, small
+              translucent squares that are always visible; no "previous" on
+              the first image, no "next" on the last */}
+          {images.length > 1 && isBottom && (
+            <>
+              {currentIndex > 0 && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handlePrevious()
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-[10px] top-1/2 -translate-y-1/2 z-10 w-[42px] h-[42px] rounded-[4px] bg-white/75 hover:bg-white text-black flex items-center justify-center cursor-pointer select-none transition-colors"
+                >
+                  <MdChevronLeft size={22} />
+                </button>
+              )}
+              {currentIndex < images.length - 1 && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handleNext()
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-[10px] top-1/2 -translate-y-1/2 z-10 w-[42px] h-[42px] rounded-[4px] bg-white/75 hover:bg-white text-black flex items-center justify-center cursor-pointer select-none transition-colors"
+                >
+                  <MdChevronRight size={22} />
+                </button>
+              )}
+            </>
+          )}
+          {images.length > 1 && !isBottom && (
             <div className="">
               <button
                 onClick={(e) => {
@@ -206,6 +310,46 @@ const SwhGallery = ({
                 </div>
               )} */}
         </div>
+
+        {/* Thumbnail slider - horizontal, under the preview */}
+        {/* Sized like hecten.com: 4 thumbnails (3:4) fill the gallery width
+            with 10px gaps, the rest slide in. Hidden on phones, where the
+            preview itself is swiped. */}
+        {isBottom && images.length > 1 && (
+          <div className="relative max-md:hidden">
+            <div
+              ref={thumbnailContainerRef}
+              onScroll={updateScrollButtons}
+              className="flex flex-row gap-[10px] overflow-x-auto scrollbar-hide snap-x scroll-smooth"
+            >
+              {images.map((image, index) =>
+                renderThumbnail(image, index, "w-[calc((100%-30px)/4)] snap-start")
+              )}
+            </div>
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollThumbnails(-1)}
+                aria-label="Scroll thumbnails left"
+                className={`${sliderArrowClass} left-1`}
+                style={{ boxShadow: "0 4px 10px rgba(0, 0, 0, 0.15)" }}
+              >
+                <FaArrowLeft />
+              </button>
+            )}
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollThumbnails(1)}
+                aria-label="Scroll thumbnails right"
+                className={`${sliderArrowClass} right-1`}
+                style={{ boxShadow: "0 4px 10px rgba(0, 0, 0, 0.15)" }}
+              >
+                <FaArrowRight />
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Popup Modal Gallery */}

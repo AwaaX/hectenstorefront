@@ -7,7 +7,8 @@ import {
   ListboxOptions,
   Transition,
 } from "@headlessui/react"
-import { Fragment, useEffect, useMemo, useRef, useState } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState, useTransition } from "react"
+import { createPortal } from "react-dom"
 import ReactCountryFlag from "react-country-flag"
 
 import { StateType } from "@lib/hooks/use-toggle-state"
@@ -25,6 +26,26 @@ import {
 } from "@lib/util/locale"
 
 type SwitchHref = Parameters<typeof getPathname>[0]["href"]
+
+/**
+ * Country names as hecten.com lists them (in each country's own language),
+ * in hecten.com's order. Countries not listed fall back to the backend name.
+ */
+const COUNTRY_LABELS: Record<string, string> = {
+  us: "United States",
+  es: "España",
+  de: "Deutschland",
+  fr: "France",
+  it: "Italia",
+  nl: "Nederland",
+  pt: "Portugal",
+  se: "Svenska",
+}
+const COUNTRY_ORDER = Object.keys(COUNTRY_LABELS)
+const countryRank = (cc?: string) => {
+  const i = COUNTRY_ORDER.indexOf(cc?.toLowerCase() ?? "")
+  return i === -1 ? COUNTRY_ORDER.length : i
+}
 
 type CountryOption = {
   country: string
@@ -46,6 +67,10 @@ const CountrySelect = ({
 }: CountrySelectProps) => {
   const [current, setCurrent] = useState<CountryOption | undefined>(undefined)
   const containerRef = useRef<HTMLDivElement>(null)
+  // Pending from the moment a country is picked until the redirect to the new
+  // locale's URL has rendered (the server action's redirect runs inside the
+  // transition), so the progress bar covers the whole switch.
+  const [isSwitching, startSwitch] = useTransition()
 
   const params = useParams()
   const locale = params.locale as string | undefined
@@ -67,12 +92,16 @@ const CountrySelect = ({
           .map((c) => ({
             country: c.iso_2 || "",
             region: r.id || "",
-            label: c.display_name || "",
+            label: COUNTRY_LABELS[(c.iso_2 ?? "").toLowerCase()] || c.display_name || "",
           }))
       })
       .flat()
       .filter((o) => o?.country && o?.region && o?.label)
-      .sort((a, b) => (a?.label ?? "").localeCompare(b?.label ?? ""))
+      .sort(
+        (a, b) =>
+          countryRank(a?.country) - countryRank(b?.country) ||
+          (a?.label ?? "").localeCompare(b?.label ?? "")
+      )
   }, [regions])
 
   useEffect(() => {
@@ -132,7 +161,7 @@ const CountrySelect = ({
               pathname: "/products/[handle]",
               params: { handle: localizedHandle },
             }
-          : "/shop"
+          : "/products"
       } else if (
         internalPathname === "/[...category]" &&
         Array.isArray(params.category)
@@ -159,33 +188,60 @@ const CountrySelect = ({
                 category: localizedSegments,
               },
             }
-          : "/shop"
+          : "/products"
       }
     } catch (error) {
       console.error(
         "Failed to resolve the localized path while switching region:",
         error
       )
-      href = "/shop"
+      href = "/products"
     }
 
     await updateRegion(option.region, href, targetLocale)
   }
 
+  // While switching: a subtle blur over the page (which also blocks clicks on
+  // the old country's page) and an indeterminate bar across the top.
+  const progressBar =
+    isSwitching && typeof document !== "undefined"
+      ? createPortal(
+          <>
+            <div
+              aria-hidden
+              className="country-switch-overlay fixed inset-0 z-[1999] bg-white/30 backdrop-blur-[3px] cursor-progress"
+            />
+            <div
+              role="progressbar"
+              aria-label="Switching country"
+              className="fixed top-0 inset-x-0 z-[2000] h-[5px] overflow-hidden bg-[#ff9a3c]/25"
+            >
+              {/* A wide segment in the stronger add-to-cart orange, with a soft
+                  glow so the bar reads over any page */}
+              <div className="country-switch-progress absolute inset-y-0 left-0 w-2/5 bg-[#ff6f3c] shadow-[0_0_10px_2px_rgba(255,111,60,0.6)]" />
+            </div>
+          </>,
+          document.body
+        )
+      : null
+
   if (variant === "native") {
     return (
       <div className="relative">
+        {progressBar}
         <select
           aria-label="Country"
+          aria-busy={isSwitching}
+          disabled={isSwitching}
           value={current?.country ?? countryCode ?? ""}
           onChange={(e) => {
             const option = options?.find((o) => o?.country === e.target.value)
             if (option) {
               setCurrent(option)
-              handleChange(option)
+              startSwitch(() => handleChange(option))
             }
           }}
-          className="appearance-none h-[26px] max-w-full pl-[9px] pr-[40px] bg-white border border-[#d2d6dc] rounded-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] font-[system-ui] text-[13px] text-black cursor-pointer focus:outline-none"
+          className="appearance-none h-[26px] max-w-full pl-[9px] pr-[40px] bg-white border border-[#d2d6dc] rounded-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] font-[system-ui] text-[13px] text-black cursor-pointer focus:outline-none disabled:cursor-progress disabled:opacity-60"
         >
           {options?.map((o) => (
             <option key={o?.country} value={o?.country}>
@@ -203,9 +259,11 @@ const CountrySelect = ({
 
   return (
     <div className="relative" ref={containerRef}>
+      {progressBar}
       <Listbox
         as="span"
-        onChange={handleChange}
+        onChange={(option: CountryOption) => startSwitch(() => handleChange(option))}
+        disabled={isSwitching}
         defaultValue={
           countryCode
             ? options?.find((o) => o?.country === countryCode)

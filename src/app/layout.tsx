@@ -1,6 +1,5 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
-import { Jost } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import Script from "next/script"
 import "styles/styles.scss"
@@ -9,12 +8,6 @@ import { getLocale } from "@lib/data/locale-actions"
 import { getStorefrontLocales } from "@lib/util/storefront-locales"
 import { normalizeLocaleToApi } from "@lib/util/locale"
 import { isNoIndexEnabled } from "@lib/seo/noindex"
-
-const jost = Jost({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jost",
-})
 
 // Stape Custom Loader: serves the Web GTM container from a first-party
 // subdomain so ad blockers don't drop it. Same container as NEXT_PUBLIC_GTM_ID.
@@ -66,7 +59,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
           </>
         )}
       </head>
-      <body className={jost.variable}>
+      <body>
         {gtmEnabled && (
           <noscript>
             <iframe

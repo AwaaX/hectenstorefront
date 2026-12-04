@@ -15,11 +15,8 @@ const PAYPAL_LOCALES: Record<string, string> = {
   "nl-nl": "nl_NL",
   "sv-se": "sv_SE",
   "fr-fr": "fr_FR",
+  "pt-pt": "pt_PT",
   "en-us": "en_US",
-  "en-ca": "en_CA",
-  "en-au": "en_AU",
-  "en-ie": "en_GB", // PayPal has no en_IE locale
-  "en-gb": "en_GB",
 }
 
 /** Undefined lets PayPal pick the locale from the browser. */

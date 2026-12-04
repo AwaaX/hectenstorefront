@@ -492,9 +492,17 @@ async function getCountryCode(
     `in-region-map: ${geoCountryCode ? regionMap.has(geoCountryCode) : false}`,
     `falling back to default: ${DEFAULT_REGION}`
   )
-  if (regionMap.has(DEFAULT_REGION)) {
+  if (
+    regionMap.has(DEFAULT_REGION) &&
+    hasStorefrontLocale(regionMap.get(DEFAULT_REGION), DEFAULT_REGION)
+  ) {
     geoLog("info", `TIER 3 HIT — default region`, `country: ${DEFAULT_REGION}`)
     return DEFAULT_REGION
+  }
+  const defaultCountry = extractCountryCode(defaultLocale)
+  if (regionMap.has(defaultCountry)) {
+    geoLog("info", `TIER 3 HIT — default locale`, `country: ${defaultCountry}`)
+    return defaultCountry
   }
 
   // TIER 4: Final fallback to first available region

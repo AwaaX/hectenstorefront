@@ -276,17 +276,16 @@ export const addProductReview = async (input: {
   })
 }
 
-export type BestSellerPeriod = "week" | "month"
-
 export type ProductRating = { average: number; count: number }
 
 /**
- * Most bought products of the last week, falling back to the last month.
+ * The most bought products for the homepage "In high demand this week"
+ * section, from `GET /store/products/best-sellers`.
  *
- * Expects a store route `GET /store/products/best-sellers?period=week|month`
- * returning `{ products }` ordered by units sold. Until the backend provides
- * it (or when both periods are empty) the newest products are shown instead,
- * so the homepage carousel is never empty.
+ * The backend ranks products by orders over the last 7 days and fills the
+ * free slots from the last 30 days, 90 days, all time and finally the newest
+ * products, so the list is always full. The newest products are also used
+ * here if the request fails.
  */
 export const listBestSellingProducts = async ({
   countryCode,
@@ -304,24 +303,20 @@ export const listBestSellingProducts = async ({
     locale ? `*custom_translation.${locale}` : "*custom_translation"
   }`
 
-  for (const period of ["week", "month"] as BestSellerPeriod[]) {
-    const products = await sdk.client
-      .fetch<{ products: HttpTypes.StoreProduct[] }>(
-        `/store/products/best-sellers`,
-        {
-          method: "GET",
-          query: { period, limit, region_id: region.id, fields },
-          headers,
-          next: { revalidate: 3600 },
-        }
-      )
-      .then(({ products }) => products)
-      .catch(() => [])
+  const products = await sdk.client
+    .fetch<{ products: HttpTypes.StoreProduct[] }>(
+      `/store/products/best-sellers`,
+      {
+        method: "GET",
+        query: { limit, region_id: region.id, fields },
+        headers,
+        next: { revalidate: 3600 },
+      }
+    )
+    .then(({ products }) => products)
+    .catch(() => [])
 
-    if (products?.length) return products
-  }
-
-  return listNewestProducts({ countryCode, limit })
+  return products?.length ? products : listNewestProducts({ countryCode, limit })
 }
 
 /** Most recently added products, with prices and options for product cards */

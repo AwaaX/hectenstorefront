@@ -49,6 +49,7 @@ export default async function Footer() {
         { name: t("Columns.viewBasket"), path: "/cart" },
         { name: t("Columns.seeWishlist"), path: "/account/wishlist" },
         { name: t("Columns.finalizeOrder"), path: "/checkout" },
+        { name: t("Columns.bestProducts"), path: "/products" },
       ],
     },
     {

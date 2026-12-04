@@ -39,7 +39,7 @@ export default async function NotFound() {
             <span>{t("cta")}</span>
           </Link>
           <Link
-            href="/shop"
+            href="/products"
             className="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3 md:py-4 bg-gray-100 text-gray-900 font-semibold rounded-lg hover:bg-gray-200 transition-colors duration-300"
           >
             <span>Browse Products</span>

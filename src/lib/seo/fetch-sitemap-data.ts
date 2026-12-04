@@ -111,7 +111,7 @@ type CategoryRow = {
 /**
  * Fetch all categories for sitemap
  * Each category carries its full ancestor chain, matching the
- * /[locale]/[...category] URLs the storefront links to (no /shop prefix)
+ * /[locale]/[...category] URLs the storefront links to (no /products prefix)
  */
 export async function fetchAllCategories(): Promise<SitemapCategory[]> {
   const rows: CategoryRow[] = []

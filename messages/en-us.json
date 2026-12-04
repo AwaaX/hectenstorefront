@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Free delivery on orders over $80. Do not miss discount."
+      "alert": "Free delivery on orders over 70$"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "New Christmas Pyjamas {year} collection here"
+      "alert": "Get a 10% welcome discount with the promo code <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,8 +21,8 @@
         "women": "women size available"
       },
       "IconMenu": {
-        "Account": "Account",
-        "Search": "Search",
+        "Account": "My account",
+        "Search": "Search for a product...",
         "Wishlist": "Wishlist",
         "Cart": "Cart",
         "Help": "Get help",
@@ -68,7 +68,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Free delivery for orders over $80",
+        "heading": "Free delivery for orders over $70",
         "brief": " \"Get complimentary ground shipping on every order. Don&apos;t love it? Send it back to us.\""
       },
       "card2": {
@@ -114,11 +114,11 @@
     },
     "Audience": {
       "menTitle": "Men",
-      "menText": "For you, we study the masculine mindset and its tastes to offer you products built for simplicity and comfort in your everyday life",
-      "menCta": "Shop men's products",
+      "menText": "We study men’s thinking and tastes to offer you products that make everyday life simpler and more comfortable.",
+      "menCta": "See men’s toiletry bags",
       "womenTitle": "Women",
-      "womenText": "For you, we have observed women's choices and daily habits to offer you products that will stay with you for a long time and in every moment of your life",
-      "womenCta": "Shop women's products",
+      "womenText": "For you, we have observed women’s choices and habits in their daily lives to offer you products that will accompany you for a long time and in each of your moments.",
+      "womenCta": "See women’s toiletry bags",
       "kidTitle": "Kids",
       "kidText": "For them, we create versatile, playful and durable products to accompany them towards their dreams and support their development and creativity",
       "kidCta": "Shop kids' products",
@@ -130,7 +130,7 @@
     },
     "FeaturedCategories": {
       "title": "Featured categories",
-      "shop": "Shop",
+      "shop": "Buy",
       "previous": "Previous categories",
       "next": "Next categories"
     },
@@ -155,7 +155,7 @@
       "next": "Next products"
     },
     "NewArrivals": {
-      "title": "New arrivals"
+      "title": "Latest additions"
     }
   },
   "Footer": {
@@ -212,11 +212,11 @@
       "txt4": "Thanks for signing up for the newsletter! We",
       "txt5": "ll be in touch soon.",
       "successMessage": "Thanks for signing up for the newsletter! We'll be in touch soon.",
-      "Placeholder": "Your Email",
+      "Placeholder": "Your email",
       "title": "Join our newsletter",
       "text": "Get 10% extra on your first order",
-      "emailLabel": "E-mail",
-      "emailPlaceholder": "Your e-mail",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Your email",
       "signUp": "Sign up"
     },
     "Reassurance": {
@@ -230,6 +230,7 @@
       "viewBasket": "View my basket",
       "seeWishlist": "See my wishlist",
       "finalizeOrder": "Finalize my order",
+      "bestProducts": "Our best products",
       "help": "Help",
       "customerService": "Customer service",
       "trackOrder": "Track my order",
@@ -239,7 +240,7 @@
     },
     "Legal": {
       "customerService": "Customer service",
-      "contactUs": "Contact us",
+      "contactUs": "Contact-us",
       "changeCountry": "Change your country",
       "tagline": "We improve the routines of thousands of men and women",
       "termsOfUse": "Terms of use",
@@ -255,8 +256,8 @@
       "description": "Page not found"
     },
     "Home": {
-      "title": "Home - Hecten",
-      "description": "Get into the project and buy awesome pyjamas and original wear for Christmas and this winter season from Hecten"
+      "title": "Hecten - Routine creator",
+      "description": "Discover Hecten products to enhance your daily grooming routines and comfort at home or away. Designed to please."
     },
     "Checkout": {
       "title": "Checkout - Hecten",
@@ -310,9 +311,9 @@
       "title": "Order confirmed - Hecten",
       "description": "Your purchase was successful."
     },
-    "AllPyjamas": {
-      "title": "Christmas Pyjamas - Hecten",
-      "description": "Get into the project and buy awesome pyjamas and original wear for Christmas and this winter season from Hecten"
+    "Products": {
+      "title": "Products - Hecten",
+      "description": "Discover all Hecten products: toiletry bags, organizers and accessories to build and keep your routines."
     },
     "CustomerService": {
       "title": "Customer Service - Hecten",
@@ -363,7 +364,7 @@
     },
     "Breadcrumbs": {
       "home": "Home",
-      "shop": "Shop"
+      "products": "Products"
     },
     "thumbnailAlt": "Thumbnail",
     "GeoSuggestion": {
@@ -832,7 +833,7 @@
       "weight": "Weight",
       "dimensions": "Dimensions",
       "shippingBullet1": "Shipment of your order in less than 24 hours from Monday to Saturday (excluding public holidays)",
-      "shippingBullet2": "Free 12-day tracked delivery from $80 purchase (at home)",
+      "shippingBullet2": "Free 12-day tracked delivery from $70 purchase (at home)",
       "shippingBullet3": "Standard tracked delivery 10 days at $6.90 (at home)",
       "shippingBullet4": "Track your package easily by e-mail and on the website",
       "sizeGuideDescription": "Our pyjamas have an elastic waistband and will fit you well whatever your waist size. Any doubts? Contact us.",
@@ -886,7 +887,7 @@
       "title": "Guarantees",
       "item1": "Free exchanges up to 14 days after delivery",
       "item2": "Home delivery from the next day",
-      "item3": "Free tracked delivery on orders over $80",
+      "item3": "Free tracked delivery on orders over $70",
       "item4": "Pay in 4 instalments with PayPal",
       "item5": "Double quality check"
     }

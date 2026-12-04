@@ -1,0 +1,1363 @@
+{
+  "NavBar": {
+    "Top": {
+      "alert": "Entrega gratuita para encomendas superiores a 60€"
+    },
+    "Middle": {
+      "Instagram": "Instagram",
+      "Tiktok": "Tiktok",
+      "alert": "Obtenha 10% de desconto de boas-vindas com o código promocional <b>BVN10</b> 🎉"
+    },
+    "Main": {
+      "NavMenu": {
+        "all pyjamas": "todos os pijamas",
+        "whoFor": "Para quem é?",
+        "Matching pyjamas": "Pijamas a condizer",
+        "Family pyjamas": "Pijamas de família",
+        "Customer service": "Apoio ao cliente",
+        "baby": "tamanho de bebé disponível",
+        "kid": "tamanho de criança disponível",
+        "men": "tamanho de homem disponível",
+        "women": "tamanho de mulher disponível"
+      },
+      "IconMenu": {
+        "Account": "Minha conta",
+        "Search": "Procurar um produto...",
+        "Wishlist": "Lista de desejos",
+        "Cart": "Carrinho",
+        "Help": "Obter ajuda",
+        "Order": "Encomendar"
+      },
+      "MobileMenu": {
+        "menu": "Menu"
+      }
+    },
+    "LanguageSelect": {
+      "label": "Idioma:",
+      "default": "Predefinido"
+    }
+  },
+  "HomePage": {
+    "Hero": {
+      "title": "O CENÁRIO DE NATAL ESTÁ PRONTO PARA {year}",
+      "heading": "Pijamas e muito mais",
+      "shortdescription": "Entre no projeto e compre pijamas incríveis e roupa original para o Natal e esta temporada de inverno da Hecten",
+      "button": "comprar agora",
+      "imageAlt": "Luvas e gorro de Natal em malha verde e vermelha com caixa de presente e bengalas de açúcar",
+      "marketingText": "Criador de rotinas",
+      "discover": "Descobrir os produtos"
+    },
+    "Timer": {
+      "heading": "relógio de Natal",
+      "days": "dias",
+      "hours": "horas",
+      "minutes": "minutos",
+      "seconds": "segundos",
+      "bannerAlt": "Faixa de contagem decrescente de Natal com fundo vermelho e árvores de inverno recortadas em papel verde de ambos os lados"
+    },
+    "NewsLetter": {
+      "text1": "Subscreva para ficar do nosso lado",
+      "increaseQuantity": "Aumentar quantidade",
+      "decreaseQuantity": "Diminuir quantidade",
+      "text2": "Receba as notícias mais importantes sobre o maior projeto de Natal internacional"
+    },
+    "Reviews": {
+      "text1": "Partilham amor com pijamas bonitos",
+      "text2": "Opiniões da nossa querida comunidade",
+      "fromShop": "de {shop}",
+      "customerReviews": "Opiniões de clientes",
+      "fromAddress": "De {address}"
+    },
+    "Services": {
+      "card1": {
+        "heading": "Entrega gratuita para encomendas superiores a 60€",
+        "brief": "\"Obtenha entrega terrestre gratuita em todas as encomendas. Não adorou? Devolva-nos.\""
+      },
+      "card2": {
+        "heading": "100% exclusividade natalícia",
+        "brief": "Parte dos lucros reverte diretamente para um projeto humanitário. A aventura pode ser acompanhada no Instagram ou através da nossa newsletter!"
+      },
+      "card3": {
+        "heading": "Uma verdadeira comunidade de amantes do Natal",
+        "brief": "Os nossos clientes são entusiastas do Natal e partilhamos os mesmos detalhes para o nosso Natal"
+      },
+      "description": "Uma equipa inteira está pronta para receber as suas encomendas este ano e responder a todas as suas necessidades. Além do rigor com que fazemos os nossos pijamas, oferecemos um serviço de qualidade, importante para nós, para lhe garantir uma experiência de compra agradável connosco",
+      "query": "Como é que a sua encomenda vai financiar um projeto humanitário?",
+      "link": "Clique aqui para saber mais."
+    },
+    "QuickLook": {
+      "heading": "Vista rápida dos nossos produtos",
+      "description": "Esforçamo-nos por manter a qualidade em tudo o que fazemos; aqui estão alguns dos nossos produtos acabados de chegar para este Natal"
+    },
+    "Discovery": {
+      "heading": "Descubra os nossos pijamas",
+      "description": "A Hecten voltou a trabalhar arduamente este ano para lhe trazer pijamas de Natal incríveis. Encomende alguns para si e para os seus entes queridos e apoie um projeto humanitário com a sua encomenda",
+      "Item1": {
+        "heading": "Descubra todos os nossos pijamas de Natal sem procurar mais",
+        "brief": "A coleção definitiva dos nossos mais recentes pijamas e roupa de Natal para todos. Sem classificação.",
+        "title": "Pijamas de Natal",
+        "imageAlt": "pijamas de Natal originais"
+      },
+      "Item2": {
+        "heading": "Perfeito para famílias, grandes ou pequenas",
+        "brief": "Encontre diretamente um modelo de pijama disponível para toda a sua família. Aqui cada modelo está disponível para todas as idades e tamanhos. Ideal para o Natal!",
+        "title": "Pijamas de Natal para toda a família",
+        "imageAlt": "pijamas de Natal de família originais"
+      },
+      "Item3": {
+        "heading": "Os nossos modelos a condizer para usar com a sua cara-metade",
+        "brief": "Encontre os nossos modelos de pijamas a condizer disponíveis para homem e mulher. Disponíveis em todos os tamanhos. Para si e para quem mais gosta.",
+        "title": "Pijamas de Natal para casais e a condizer",
+        "imageAlt": "casal original"
+      }
+    },
+    "ProductRail": {
+      "viewAll": "Ver tudo"
+    },
+    "Audience": {
+      "menTitle": "Homens",
+      "menText": "Estudamos o pensamento e os gostos dos homens para lhe oferecer produtos que tornam o dia a dia mais simples e mais confortável.",
+      "menCta": "Ver necessaire para homem",
+      "womenTitle": "Mulheres",
+      "womenText": "Para si, observámos as escolhas e os hábitos das mulheres no seu quotidiano para lhe oferecer produtos que a acompanharão durante muito tempo e em todos os momentos da sua vida.",
+      "womenCta": "Ver necessaire para mulheres",
+      "kidTitle": "Crianças",
+      "kidText": "Para eles criamos produtos versáteis, divertidos e resistentes para os acompanhar rumo aos seus sonhos e apoiar o seu desenvolvimento e criatividade",
+      "kidCta": "Comprar produtos para criança",
+      "boyCta": "Comprar apenas produtos para menino",
+      "girlCta": "Comprar apenas produtos para menina"
+    },
+    "BestSellers": {
+      "title": "Em grande procura esta semana"
+    },
+    "FeaturedCategories": {
+      "title": "Categorias em destaque",
+      "shop": "Comprar",
+      "previous": "Categorias anteriores",
+      "next": "Categorias seguintes"
+    },
+    "StayFocus": {
+      "storyTitleLine1": "A história não é algo para que se olhe,",
+      "storyTitleLine2": "ela é criada",
+      "storyText": "Produtos concebidos para o apoiar na sua vida quotidiana. Uma equipa jovem que se esforça por criar produtos que respeitem os seus valores.",
+      "brand": "Stay Focus®",
+      "brandTagline": "O seu momento, a sua rotina",
+      "uniqueTitle": "Único",
+      "uniqueText": "Desfrute de uma rotina agradável com produtos que o ajudarão a enfrentar os seus desafios diários",
+      "uniqueTag": "A sua rotina",
+      "simpleTitle": "Simples",
+      "simpleText": "Desfrute da simplicidade e da facilidade de utilização dos nossos produtos e aborde o seu dia de uma forma descontraída.",
+      "simpleTag": "O seu momento",
+      "modernTitle": "Moderno",
+      "modernText": "O seu bem-estar com produtos de design moderno e divertido",
+      "modernTag": "O seu estilo"
+    },
+    "ProductCarousel": {
+      "previous": "Produtos anteriores",
+      "next": "Produtos seguintes"
+    },
+    "NewArrivals": {
+      "title": "Últimas adições"
+    }
+  },
+  "Footer": {
+    "Top": {
+      "SwitchText": "Mudar de país ou moeda",
+      "Link1": "Contacte o apoio ao cliente e perguntas frequentes",
+      "Link2": "A sua compra financiará este projeto humanitário"
+    },
+    "Bottom": {
+      "text1": "HECTEN — AMANTES DO NATAL EM TODO O MUNDO",
+      "text2": "COMUNIDADE"
+    },
+    "Middle": {
+      "text1": "Apoio ao cliente reativo 24/7",
+      "text2": "Envio rápido com seguimento em 24 horas",
+      "text3": "Devolução fácil e rápida em 24 horas",
+      "text4": "Pagamento em 4 vezes com Paypal"
+    },
+    "Main": {
+      "Col1": {
+        "text1": "ajuda",
+        "text2": "Precisa de ajuda?",
+        "text3": "Apoio ao cliente",
+        "text4": "As nossas equipas estão ligadas para responder às suas necessidades em 24 horas"
+      },
+      "Col2": {
+        "text1": "links úteis",
+        "text2": "Informação",
+        "link1": "Abrir a minha lista de desejos",
+        "link2": "Ir para o meu carrinho",
+        "link3": "Ir para o pagamento",
+        "link4": "Iniciar sessão ou registar-se",
+        "link5": "A minha conta"
+      },
+      "Col3": {
+        "text1": "Informação",
+        "link1": "Seguir a minha encomenda",
+        "link2": "Condições de entrega",
+        "link3": "Devolução e reembolso",
+        "link4": "Condições gerais de venda",
+        "link5": "Aviso legal",
+        "link6": "Política de privacidade"
+      },
+      "Col4": {
+        "text1": "Newsletter — A sua surpresa espera por si",
+        "text2": "Receba as notícias mais importantes da maior comunidade de Natal, fique a par das promoções e do avanço do projeto humanitário. Reclame o seu presente de boas-vindas gratuito."
+      }
+    },
+    "NewsLetter": {
+      "txt1": "Aceito os",
+      "txt2": "termos e condições",
+      "txt3": "a proteção de dados",
+      "and": "e",
+      "txt4": "Obrigado por subscrever a newsletter! Entraremos",
+      "txt5": "em contacto em breve.",
+      "successMessage": "Obrigado por subscrever a newsletter! Entraremos em contacto em breve.",
+      "Placeholder": "O seu e-mail",
+      "title": "Subscrever o boletim informativo",
+      "text": "Ganhe 10% extra na sua primeira encomenda",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "O seu e-mail",
+      "signUp": "Inscrever-se"
+    },
+    "Reassurance": {
+      "service": "Serviço de apoio ao cliente responsivo e humano 24 horas por dia, 7 dias por semana",
+      "shipping": "Entrega rápida em 48 horas com acompanhamento pormenorizado",
+      "returns": "Devoluções gratuitas, simples e rápidas no prazo de 24 horas",
+      "instalments": "Possibilidade de pagamento em prestações"
+    },
+    "Columns": {
+      "usefulLinks": "Ligações úteis",
+      "viewBasket": "Ver o meu cesto",
+      "seeWishlist": "Ver a minha lista de desejos",
+      "finalizeOrder": "Finalizar a minha encomenda",
+      "bestProducts": "Os nossos melhores produtos",
+      "help": "Ajuda",
+      "customerService": "Serviço ao cliente",
+      "trackOrder": "Seguir a minha encomenda",
+      "delivery": "Entregas e devoluções",
+      "termsDelivery": "Condições de entrega",
+      "returns": "Devoluções e reembolsos"
+    },
+    "Legal": {
+      "customerService": "Serviço ao cliente",
+      "contactUs": "Contactar-nos",
+      "changeCountry": "Mudança de país",
+      "tagline": "Estamos a melhorar as rotinas de milhares de homens e mulheres",
+      "termsOfUse": "Informação jurídica",
+      "privacy": "Política de privacidade",
+      "termsSale": "Termos e condições de venda",
+      "rights": "Hecten. Todos os direitos reservados.",
+      "secure": "Os seus pagamentos são seguros"
+    }
+  },
+  "Metadata": {
+    "NotFound": {
+      "title": "404",
+      "description": "Página não encontrada"
+    },
+    "Home": {
+      "title": "Hecten - Criador de rotinas",
+      "description": "Descubra os produtos Hecten para melhorar a sua rotina diária de cuidados de beleza e o seu conforto em casa ou fora dela. Concebidos a pensar em si."
+    },
+    "Checkout": {
+      "title": "Pagamento - Hecten",
+      "description": "Reveja o seu carrinho, a entrega e os dados de pagamento para concluir a sua encomenda."
+    },
+    "SearchResults": {
+      "title": "Resultados da pesquisa de {query} - Hecten",
+      "description": "Explore produtos que correspondem a {query}."
+    },
+    "Cart": {
+      "title": "Carrinho - Hecten",
+      "description": "Reveja os produtos que tem atualmente no carrinho."
+    },
+    "Wishlist": {
+      "Shared": {
+        "title": "Lista de desejos partilhada - Hecten",
+        "description": "Explore uma lista de desejos que foi partilhada consigo."
+      }
+    },
+    "Account": {
+      "Login": {
+        "title": "Iniciar sessão - Hecten",
+        "description": "Inicie sessão na sua conta Hecten."
+      },
+      "Wishlist": {
+        "title": "Lista de desejos - Hecten",
+        "description": "Produtos guardados na sua lista de desejos."
+      },
+      "Orders": {
+        "title": "Encomendas - Hecten",
+        "description": "Resumo das suas encomendas anteriores."
+      },
+      "Profile": {
+        "title": "Perfil - Hecten",
+        "description": "Ver e editar os dados do seu perfil."
+      },
+      "Addresses": {
+        "title": "Moradas - Hecten",
+        "description": "Ver e atualizar as suas moradas guardadas."
+      },
+      "Overview": {
+        "title": "Conta - Hecten",
+        "description": "Resumo da atividade da sua conta."
+      },
+      "LoginWishlist": {
+        "title": "Inicie sessão para ver a sua lista de desejos - Hecten",
+        "description": "Inicie sessão para aceder à sua lista de desejos."
+      }
+    },
+    "OrderConfirmed": {
+      "title": "Encomenda confirmada - Hecten",
+      "description": "A sua compra foi efetuada com sucesso."
+    },
+    "Products": {
+      "title": "Produtos - Hecten",
+      "description": "Descubra todos os produtos Hecten: necessaires, organizadores e acessórios para criar e manter as suas rotinas."
+    },
+    "CustomerService": {
+      "title": "Apoio ao cliente - Hecten",
+      "description": "Obtenha ajuda com as suas encomendas, acompanhe envios ou contacte a nossa equipa de apoio para qualquer questão sobre a Hecten."
+    },
+    "PrivacyPolicy": {
+      "title": "Política de privacidade - Hecten",
+      "description": "Saiba como protegemos as suas informações pessoais e a sua privacidade quando compra na Hecten."
+    },
+    "LegalNotice": {
+      "title": "Aviso legal - Hecten",
+      "description": "Informações legais e avisos relativos ao site e aos serviços da Hecten."
+    },
+    "GeneralTermsOfSale": {
+      "title": "Condições gerais de venda - Hecten",
+      "description": "Leia os nossos termos e condições gerais para comprar produtos da Hecten."
+    },
+    "TermsOfDelivery": {
+      "title": "Condições de entrega - Hecten",
+      "description": "Informações sobre opções de entrega, prazos de envio e políticas de entrega da Hecten."
+    },
+    "ReturnAndRefund": {
+      "title": "Política de devolução e reembolso - Hecten",
+      "description": "Conheça o nosso processo de devoluções, trocas e reembolsos na Hecten."
+    },
+    "MeasurementGuide": {
+      "title": "Guia de tamanhos - Hecten",
+      "description": "Encontre o tamanho perfeito com o nosso guia completo de medidas para todos os tamanhos de roupa da Hecten."
+    },
+    "HumanitarianProject": {
+      "title": "Projeto humanitário - Hecten",
+      "description": "Conheça as iniciativas humanitárias e os esforços de responsabilidade social da Hecten."
+    }
+  },
+  "Common": {
+    "ReadMore": {
+      "readMore": "Ler mais",
+      "readLess": "Ler menos"
+    },
+    "NotFound": {
+      "heading": "Página não encontrada",
+      "description": "A página a que tentou aceder não existe.",
+      "cta": "Ir para a página inicial"
+    },
+    "Price": {
+      "from": "Desde",
+      "original": "Original:"
+    },
+    "Breadcrumbs": {
+      "home": "Início",
+      "products": "Produtos"
+    },
+    "thumbnailAlt": "Miniatura",
+    "GeoSuggestion": {
+      "title": "Pode estar no site errado",
+      "description": "Parece que está em {country}. Quer ver a versão de {country} desta página?",
+      "confirm": "Sim, mudar",
+      "dismiss": "Não, ficar aqui"
+    }
+  },
+  "Account": {
+    "Login": {
+      "heading": "Iniciar sessão",
+      "email": "E-mail",
+      "emailTitle": "Introduza um endereço de e-mail válido.",
+      "password": "Palavra-passe",
+      "submit": "Iniciar sessão",
+      "registerPrompt": "Ainda não é membro?",
+      "registerCta": "Registe-se"
+    },
+    "Register": {
+      "heading": "Registe-se aqui",
+      "firstName": "Nome",
+      "lastName": "Apelido",
+      "email": "E-mail",
+      "password": "Palavra-passe",
+      "consentPrefix": "Aceito a",
+      "privacyPolicy": "Política de privacidade",
+      "and": "e os",
+      "termsOfUse": "Termos de utilização",
+      "submit": "Aderir",
+      "signInPrompt": "Já é membro?",
+      "signInCta": "Iniciar sessão",
+      "successTitle": "Registo concluído",
+      "successMessage": "A sua conta foi criada com sucesso. Inicie sessão para continuar.",
+      "goToLogin": "Iniciar sessão"
+    },
+    "Nav": {
+      "hello": "Olá {name}",
+      "account": "Conta",
+      "overview": "Resumo",
+      "profile": "Perfil",
+      "addresses": "Moradas",
+      "wishlist": "Lista de desejos",
+      "orders": "Encomendas",
+      "logout": "Terminar sessão"
+    },
+    "Overview": {
+      "hello": "Olá {name}",
+      "signedInAs": "Sessão iniciada como:",
+      "profile": "Perfil",
+      "completed": "Concluído",
+      "addresses": "Moradas",
+      "saved": "Guardadas",
+      "recentOrders": "Encomendas recentes",
+      "datePlaced": "Data da encomenda",
+      "orderNumber": "Número da encomenda",
+      "totalAmount": "Montante total",
+      "goToOrder": "Ir para a encomenda #{id}",
+      "noRecentOrders": "Sem encomendas recentes",
+      "subtitle": "Este é um resumo rápido da atividade da sua conta.",
+      "viewAll": "Ver tudo",
+      "orders": "Encomendas",
+      "placed": "Efetuadas",
+      "status": "Estado",
+      "completeProfile": "Complete o seu perfil"
+    },
+    "OrderOverview": {
+      "emptyTitle": "Nada para mostrar",
+      "emptyDescription": "Ainda não tem nenhuma encomenda, vamos mudar isso :)",
+      "continueShopping": "Continuar a comprar"
+    },
+    "Pages": {
+      "Wishlist": {
+        "heading": "Lista de desejos",
+        "description": "Reveja os produtos guardados, remova artigos ou partilhe a sua lista de desejos.",
+        "emptyMessage": "Ainda não adicionou produtos à sua lista de desejos.",
+        "guestDescription": "Guarde produtos enquanto navega e volte a eles quando quiser."
+      },
+      "Orders": {
+        "heading": "Encomendas",
+        "description": "Consulte as suas encomendas anteriores e o respetivo estado. Também pode criar devoluções ou trocas, se necessário."
+      },
+      "Profile": {
+        "heading": "Perfil",
+        "description": "Consulte e atualize as informações do seu perfil, incluindo o nome, o e-mail e o telefone. Também pode atualizar a sua morada de faturação ou alterar a palavra-passe."
+      },
+      "Addresses": {
+        "heading": "Moradas de entrega",
+        "description": "Consulte e atualize as suas moradas de entrega. Pode adicionar quantas quiser. Ao guardá-las, ficarão disponíveis durante o pagamento."
+      }
+    },
+    "ProfilePassword": {
+      "notImplemented": "A atualização da palavra-passe não está implementada",
+      "password": "Palavra-passe",
+      "hidden": "A palavra-passe não é mostrada por motivos de segurança",
+      "oldPassword": "Palavra-passe atual",
+      "newPassword": "Nova palavra-passe",
+      "confirmPassword": "Confirmar palavra-passe"
+    },
+    "AddressForm": {
+      "newAddress": "Nova morada",
+      "addAddress": "Adicionar morada",
+      "firstName": "Nome",
+      "lastName": "Apelido",
+      "company": "Empresa",
+      "address": "Morada",
+      "apartment": "Apartamento, andar, etc.",
+      "postalCode": "Código postal",
+      "city": "Cidade",
+      "provinceState": "Distrito / Estado",
+      "country": "País",
+      "phone": "Telefone",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "edit": "Editar",
+      "remove": "Remover",
+      "editAddress": "Editar morada",
+      "defaultShipping": "Entrega predefinida",
+      "defaultBilling": "Faturação predefinida"
+    },
+    "BillingAddress": {
+      "billingAddress": "Morada de faturação",
+      "noBillingAddress": "Sem morada de faturação",
+      "firstName": "Nome",
+      "lastName": "Apelido",
+      "company": "Empresa",
+      "phone": "Telefone",
+      "address": "Morada",
+      "apartment": "Apartamento, andar, etc.",
+      "postalCode": "Código postal",
+      "city": "Cidade",
+      "province": "Distrito"
+    },
+    "ProfileName": {
+      "name": "Nome",
+      "firstName": "Nome",
+      "lastName": "Apelido"
+    },
+    "ProfileEmail": {
+      "email": "E-mail"
+    },
+    "ProfilePhone": {
+      "phone": "Telefone"
+    },
+    "TransferRequest": {
+      "heading": "Transferências de encomendas",
+      "promptLine1": "Não encontra a encomenda que procura?",
+      "promptLine2": "Associe uma encomenda à sua conta.",
+      "orderIdPlaceholder": "ID da encomenda",
+      "requestTransfer": "Pedir transferência",
+      "successRequested": "Transferência pedida para a encomenda {id}",
+      "successEmailSent": "E-mail de pedido de transferência enviado para {email}"
+    },
+    "AccountInfo": {
+      "defaultError": "Ocorreu um erro. Tente novamente",
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "updatedSuccessfully": "{label} atualizado com sucesso",
+      "saveChanges": "Guardar alterações",
+      "notProvided": "Não indicado"
+    },
+    "OrderCard": {
+      "itemCount": "{count, plural, one {# artigo} other {# artigos}}",
+      "more": "mais",
+      "seeDetails": "Ver detalhes"
+    }
+  },
+  "Cart": {
+    "Items": {
+      "heading": "Carrinho",
+      "item": "Artigo",
+      "quantity": "Quantidade",
+      "price": "Preço",
+      "total": "Total"
+    },
+    "Summary": {
+      "heading": "Resumo",
+      "checkout": "Ir para o pagamento"
+    },
+    "Empty": {
+      "heading": "O seu cesto está vazio",
+      "description": "Pode ver todos os produtos disponíveis e comprar alguns na loja.",
+      "cta": "Voltar à loja"
+    },
+    "Dropdown": {
+      "heading": "Carrinho",
+      "quantity": "Quantidade",
+      "remove": "Remover",
+      "subtotal": "Subtotal",
+      "excludingTaxes": "(sem impostos)",
+      "goToCart": "Ir para o carrinho",
+      "empty": "O seu saco de compras está vazio.",
+      "goToProductsSrOnly": "Ir para a página de todos os produtos",
+      "explore": "Explorar produtos",
+      "shoppingBasket": "Cesto de compras",
+      "note": "Nota",
+      "coupon": "Cupão",
+      "subtotalExclTax": "Subtotal (sem impostos)",
+      "taxes": "Impostos",
+      "totalInclTax": "Total (com impostos)",
+      "checkout": "Finalizar compra",
+      "viewBasket": "Ver cesto",
+      "notePlaceholder": "Adicione instruções especiais para a sua encomenda...",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "addCouponCode": "Adicionar um código de cupão",
+      "enterCode": "Introduza o código",
+      "discountCode": "Código de desconto",
+      "apply": "Aplicar",
+      "increaseQuantity": "Aumentar quantidade",
+      "decreaseQuantity": "Diminuir quantidade",
+      "couponCodeRequired": "Introduza um código de cupão",
+      "couponError": "Este código de cupão é inválido ou expirou",
+      "couponApplied": "Cupão aplicado com sucesso!",
+      "enterValidCode": "Introduza o seu código promocional e prima Enter ou clique em Aplicar",
+      "close": "Fechar",
+      "emptyHeading": "O seu cesto está atualmente vazio",
+      "emptyDescription": "Pode consultar todos os produtos disponíveis e comprar alguns na loja.",
+      "returnToShop": "Voltar à loja",
+      "shipping": "Envio",
+      "free": "Grátis",
+      "total": "Total",
+      "discount": "Desconto",
+      "includesVat": "inclui {vat} de IVA",
+      "estimatedFor": "estimado para",
+      "couponAlreadyApplied": "Já foi aplicado um cupão. Remova-o primeiro para aplicar um novo.",
+      "includes": "inclui",
+      "vat": "IVA"
+    },
+    "Totals": {
+      "subtotalExcluding": "Subtotal (sem envio nem impostos)",
+      "shipping": "Envio",
+      "calculatedAtCheckout": "Calculado no pagamento",
+      "discount": "Desconto",
+      "taxes": "Impostos",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "free": "Grátis",
+      "includes": "inclui",
+      "vat": "IVA",
+      "estimatedFor": "estimado para"
+    },
+    "NotFound": {
+      "heading": "Página não encontrada",
+      "description": "O carrinho a que tentou aceder não existe. Apague os cookies e tente novamente.",
+      "cta": "Ir para a página inicial"
+    },
+    "SignInPrompt": {
+      "heading": "Já tem uma conta?",
+      "description": "Inicie sessão para uma melhor experiência.",
+      "cta": "Iniciar sessão"
+    },
+    "MismatchBanner": {
+      "message": "Ocorreu um erro ao tentar transferir o seu carrinho",
+      "runAgain": "Repetir a transferência",
+      "transferring": "A transferir.."
+    }
+  },
+  "Search": {
+    "Results": {
+      "heading": "Resultados da pesquisa para:",
+      "clear": "Limpar",
+      "noResults": "Sem resultados."
+    },
+    "Box": {
+      "placeholder": "Pesquisar produtos..."
+    },
+    "ShowAll": {
+      "noResults": "Não foram encontrados resultados.",
+      "showingFirst": "A mostrar os primeiros {count} resultados.",
+      "viewAll": "Ver tudo"
+    },
+    "Dropdown": {
+      "viewAll": "Ver tudo"
+    }
+  },
+  "Wishlist": {
+    "SharedPage": {
+      "heading": "Lista de desejos partilhada",
+      "description": "Explore os produtos guardados nesta lista de desejos partilhada.",
+      "emptyMessage": "Esta lista de desejos não tem produtos guardados."
+    },
+    "ShareButton": {
+      "successTitle": "Link copiado",
+      "successDescription": "Qualquer pessoa com este link pode ver a sua lista de desejos.",
+      "errorTitle": "Erro",
+      "errorDescription": "Não é possível gerar um link de partilha neste momento.",
+      "button": "Partilhar lista de desejos",
+      "label": "Link de partilha",
+      "copy": "Copiar link",
+      "copied": "Copiado"
+    },
+    "ItemsGrid": {
+      "variant": "Variante",
+      "count": "{count, plural, one {# artigo} other {# artigos}}",
+      "remove": "Remover",
+      "removeItem": "Remover {title} da lista de desejos",
+      "unavailable": "Este produto já não está disponível.",
+      "emptyTitle": "Ainda não há nada guardado",
+      "startShopping": "Começar a comprar"
+    },
+    "Button": {
+      "add": "Adicionar à lista de desejos",
+      "remove": "Remover da lista de desejos",
+      "unavailable": "Selecione uma variante para a guardar"
+    },
+    "Toggle": {
+      "add": "Adicionar à lista de desejos",
+      "remove": "Remover da lista de desejos",
+      "signIn": "Inicie sessão para guardar"
+    },
+    "Toast": {
+      "savedTitle": "Guardado",
+      "savedDescription": "Produto adicionado à sua lista de desejos.",
+      "removedTitle": "Removido",
+      "removedDescription": "Produto removido da sua lista de desejos.",
+      "errorTitle": "Erro",
+      "errorDescription": "Ocorreu um erro ao atualizar a sua lista de desejos.",
+      "guestSavedTitle": "Guardado no seu navegador",
+      "guestSavedDescription": "Este artigo fica guardado neste dispositivo. Crie uma conta para o manter permanentemente e partilhar a sua lista de desejos.",
+      "guestRemovedTitle": "Removido",
+      "guestRemovedDescription": "Artigo removido da lista de desejos guardada no navegador."
+    },
+    "GuestNotice": {
+      "heading": "Não iniciou sessão",
+      "description": "Esta lista de desejos só está guardada no seu navegador. Crie uma conta para a manter permanentemente e partilhá-la com outras pessoas.",
+      "cta": "Inicie sessão para guardar"
+    },
+    "GuestSignIn": {
+      "heading": "Inicie sessão para manter a sua lista de desejos",
+      "description": "Consulte os artigos guardados na sua conta. Tudo o que guardou neste dispositivo será adicionado ao iniciar sessão.",
+      "benefitDevices": "Aceda à sua lista de desejos a partir de qualquer dispositivo",
+      "benefitShare": "Partilhe a sua lista com família e amigos",
+      "benefitKeep": "Mantenha os seus artigos mesmo que apague os dados do navegador"
+    }
+  },
+  "Shipping": {
+    "FreeShippingNudge": {
+      "unlock": "Desbloqueie a entrega gratuita",
+      "unlocked": "Entrega gratuita desbloqueada",
+      "remaining": "Faltam apenas {amount}",
+      "viewCart": "Ver carrinho",
+      "viewProducts": "Ver produtos"
+    }
+  },
+  "Order": {
+    "Summary": {
+      "heading": "Resumo da encomenda",
+      "subtotal": "Subtotal",
+      "discount": "Desconto",
+      "giftCard": "Cartão de oferta",
+      "shipping": "Envio",
+      "taxes": "Impostos",
+      "total": "Total"
+    },
+    "Help": {
+      "heading": "Precisa de ajuda?",
+      "contact": "Contacto",
+      "returns": "Devoluções e trocas"
+    },
+    "Completed": {
+      "heading": "Obrigado!",
+      "description": "A sua encomenda foi efetuada com sucesso.",
+      "summary": "Resumo"
+    },
+    "Details": {
+      "heading": "Detalhes da encomenda",
+      "back": "Voltar ao resumo",
+      "confirmationDetails": "Enviámos os detalhes de confirmação da encomenda para <email>{email}</email>.",
+      "orderDate": "Data da encomenda:",
+      "orderNumber": "Número da encomenda:",
+      "orderStatus": "Estado da encomenda:",
+      "paymentStatus": "Estado do pagamento:",
+      "statuses": {
+        "not_fulfilled": "Não processada",
+        "partially_fulfilled": "Parcialmente processada",
+        "fulfilled": "Processada",
+        "partially_shipped": "Parcialmente enviada",
+        "shipped": "Enviada",
+        "partially_delivered": "Parcialmente entregue",
+        "delivered": "Entregue",
+        "canceled": "Cancelada",
+        "not_paid": "Não paga",
+        "awaiting": "Pendente",
+        "authorized": "Autorizado",
+        "partially_authorized": "Parcialmente autorizado",
+        "captured": "Cobrado",
+        "partially_captured": "Parcialmente cobrado",
+        "partially_refunded": "Parcialmente reembolsado",
+        "refunded": "Reembolsado",
+        "requires_action": "Requer ação"
+      }
+    },
+    "Shipping": {
+      "heading": "Entrega",
+      "address": "Morada de entrega",
+      "contact": "Contacto",
+      "method": "Método"
+    },
+    "Payment": {
+      "title": "Pagamento",
+      "method": "Método de pagamento",
+      "details": "Detalhes do pagamento",
+      "paidAt": "{amount} pago a {date}"
+    },
+    "TransferPage": {
+      "heading": "Pedido de transferência da encomenda {id}",
+      "intro": "Recebeu um pedido para transferir a titularidade da sua encomenda ({id}). Se concordar com este pedido, pode aprovar a transferência clicando no botão abaixo.",
+      "permissions": "Se aceitar, o novo titular assumirá todas as responsabilidades e permissões associadas a esta encomenda.",
+      "noAction": "Se não reconhece este pedido ou pretende manter a titularidade, não é necessária qualquer outra ação."
+    },
+    "TransferAccept": {
+      "successHeading": "Encomenda transferida!",
+      "successText": "A encomenda {id} foi transferida com sucesso para o novo titular.",
+      "errorText": "Ocorreu um erro ao aceitar a transferência. Tente novamente.",
+      "errorMessage": "Mensagem de erro: {error}"
+    },
+    "TransferActions": {
+      "acceptSuccess": "Encomenda transferida com sucesso!",
+      "declineSuccess": "Transferência da encomenda recusada com sucesso!",
+      "accept": "Aceitar transferência",
+      "decline": "Recusar transferência"
+    }
+  },
+  "Store": {
+    "Sort": {
+      "title": "Ordenar por",
+      "created_at": "Novidades",
+      "price_asc": "Preço: do mais baixo ao mais alto",
+      "price_desc": "Preço: do mais alto ao mais baixo"
+    },
+    "showingResults": "A mostrar {from}–{to} de {total} resultados",
+    "filters": "Filtros"
+  },
+  "Product": {
+    "Actions": {
+      "signInToSave": "Inicie sessão para guardar",
+      "selectVariantToSave": "Selecione uma variante para guardar",
+      "removeFromWishlist": "Remover da lista de desejos",
+      "addToWishlist": "Adicionar à lista de desejos",
+      "quantity": "Quantidade:",
+      "selectVariant": "Selecione uma variante",
+      "outOfStock": "Esgotado",
+      "addToCart": "Adicionar ao carrinho",
+      "selectVariantError": "* Selecione uma variante para continuar",
+      "inventoryAlert": "Atualmente só há {quantity} unidade(s) disponível(eis).",
+      "estimatedDeliveryLabel": "Entrega estimada:",
+      "estimatedDeliveryText": "A sua encomenda chegará em 3 a 5 dias úteis ao seu ponto de recolha ou ao conforto da sua casa.",
+      "selectOptions": "Selecionar opções",
+      "optionGender": "Género",
+      "optionSize": "Tamanho",
+      "optionColor": "Cor",
+      "optionValueBaby": "Bebé",
+      "optionValueKid": "Criança",
+      "optionValueWomen": "Mulher",
+      "optionValueMen": "Homem",
+      "chooseBelow": "Escolha abaixo",
+      "clearSelection": "Limpar"
+    },
+    "Tabs": {
+      "sizeGuide": "Guia de tamanhos",
+      "deliveryInformation": "Informações de entrega",
+      "material": "Material",
+      "countryOfOrigin": "País de origem",
+      "type": "Tipo",
+      "weight": "Peso",
+      "dimensions": "Dimensões",
+      "shippingBullet1": "Envio da sua encomenda em menos de 24 horas, de segunda a sábado (exceto feriados)",
+      "shippingBullet2": "Entrega gratuita com seguimento em 12 dias para compras a partir de 60€ (ao domicílio)",
+      "shippingBullet3": "Entrega standard com seguimento em 10 dias por 5,90€ (ao domicílio)",
+      "shippingBullet4": "Acompanhe facilmente a sua encomenda por e-mail e no site",
+      "sizeGuideDescription": "Os nossos pijamas têm cintura elástica e vão assentar-lhe bem, seja qual for o seu tamanho de cintura. Tem dúvidas? Contacte-nos.",
+      "sizesSuffix": " tamanhos:",
+      "hide": "Ocultar",
+      "show": "Mostrar",
+      "measurementGuideTitle": "Como tirar as suas medidas?",
+      "measurementGuideDescription": "Clique aqui para seguir o guia Hecten e tirar as suas medidas facilmente em casa, sem erros",
+      "description": "Descrição",
+      "additionalInformation": "Informações adicionais",
+      "reviews": "Avaliações"
+    },
+    "Reviews": {
+      "NoReviewText": "Este produto ainda não recebeu nenhuma avaliação. Seja o primeiro a deixar a sua opinião!",
+      "errorTitle": "Erro",
+      "requiredFields": "Preencha os campos obrigatórios.",
+      "successTitle": "Sucesso",
+      "successDescription": "A sua avaliação foi enviada e aguarda aprovação.",
+      "submitError": "Ocorreu um erro ao enviar a sua avaliação. Tente novamente mais tarde.",
+      "addReview": "Adicionar uma avaliação",
+      "title": "Título",
+      "content": "Conteúdo",
+      "rating": "Classificação",
+      "submit": "Enviar",
+      "heading": "Avaliações do produto",
+      "description": "Descubra o que os nossos clientes dizem sobre este produto.",
+      "count": "{count} avaliações",
+      "loadMore": "Carregar mais avaliações"
+    },
+    "Related": {
+      "heading": "Produtos relacionados",
+      "description": "Talvez também queira dar uma vista de olhos a estes produtos."
+    },
+    "Onboarding": {
+      "success": "O seu produto de demonstração foi criado com sucesso! 🎉",
+      "description": "Agora pode continuar a configurar a sua loja no painel de administração.",
+      "continue": "Continuar a configuração no painel"
+    },
+    "Preview": {
+      "selectOption": "Selecionar opção",
+      "inStock": "Em stock",
+      "sliderDescription": "Eis os pijamas Merry Grinchmas, uma ideia divertida de pijama de Natal para celebrar o seu Grinchmas sozinho ou acompanhado. Adequados para famílias, casais, crianças e...",
+      "outOfStock": "Esgotado"
+    },
+    "Card": {
+      "rating": "Classificado com {rating} de 5",
+      "reviews": "{count, plural, one {# avaliação} other {# avaliações}}",
+      "colors": "Cores disponíveis"
+    },
+    "Guarantees": {
+      "title": "Garantias",
+      "item1": "Trocas gratuitas até 14 dias após a entrega",
+      "item2": "Envio ao domicílio a partir do dia seguinte",
+      "item3": "Entrega com seguimento gratuita a partir de 60€",
+      "item4": "Pagamento em 4 prestações com PayPal",
+      "item5": "Duplo controlo de qualidade"
+    }
+  },
+  "Tracking": {
+    "Page": {
+      "heading": "Seguir a minha encomenda",
+      "trackingNumber": "Número de seguimento",
+      "lastUpdate": "Última atualização:",
+      "descriptionLabel": "Descrição:",
+      "location": "Localização:",
+      "route": "Percurso:",
+      "history": "Histórico",
+      "orderFoundNoTracking": "Encomenda encontrada, mas ainda não há dados de seguimento disponíveis.",
+      "orderPrompt": "Para seguir a sua encomenda, introduza o número da encomenda e o seu e-mail:",
+      "trackingPrompt": "Para seguir a sua encomenda, introduza o número de seguimento que recebeu no e-mail de confirmação de envio",
+      "orderId": "ID da encomenda",
+      "orderNumberPlaceholder": "Número da encomenda",
+      "orderEmail": "E-mail da encomenda",
+      "emailPlaceholder": "Endereço de e-mail",
+      "trackingNumberLabel": "Número de seguimento",
+      "trackingNumberPlaceholder": "Número de seguimento da encomenda",
+      "trackOrder": "Seguir encomenda",
+      "tracking": "A seguir...",
+      "orderLabel": "Encomenda:",
+      "tabs": {
+        "orderDetails": "Detalhes da encomenda",
+        "trackingNumbers": "Números de seguimento"
+      },
+      "milestones": {
+        "infoReceived": "Informação recebida",
+        "pickedUp": "Recolhida",
+        "departure": "Partida",
+        "arrival": "Chegada",
+        "availableForPickup": "Disponível para levantamento",
+        "outForDelivery": "Em distribuição",
+        "delivered": "Entregue"
+      },
+      "statuses": {
+        "Delivered": "Entregue",
+        "InTransit": "Em trânsito",
+        "PickedUp": "Recolhida",
+        "Exception": "Incidência",
+        "Returning": "Em devolução",
+        "Returned": "Devolvida",
+        "Unknown": "Desconhecido"
+      }
+    }
+  },
+  "Checkout": {
+    "Payment": {
+      "selectMethod": "Selecione um método de pagamento",
+      "title": "Pagamento",
+      "edit": "Editar",
+      "method": "Método de pagamento",
+      "giftCard": "Cartão de oferta",
+      "enterCardDetails": "Introduzir dados do cartão",
+      "continueToReview": "Continuar para a revisão",
+      "details": "Detalhes do pagamento",
+      "anotherStep": "Aparecerá outro passo",
+      "placeOrder": "Efetuar encomenda",
+      "enterPaymentDetails": "Introduzir dados de pagamento",
+      "paymentFailed": "Não foi possível concluir o seu pagamento. Tente novamente ou escolha outro método de pagamento.",
+      "paymentFormError": "Não foi possível carregar o formulário de pagamento. Atualize a página e tente novamente.",
+      "paypalLoading": "A carregar o PayPal…",
+      "paypalFinalising": "A finalizar a sua encomenda…",
+      "paypalUnavailable": "Não foi possível carregar o PayPal. Escolha outro método de pagamento.",
+      "formUnavailable": {
+        "title": "O formulário de pagamento precisa de ser atualizado",
+        "body": "A sua sessão de pagamento segura expirou, por isso não foi possível carregar o formulário. Não foi efetuada qualquer cobrança e o seu carrinho está guardado. Volte a carregar o formulário para continuar.",
+        "reload": "Voltar a carregar o formulário de pagamento"
+      },
+      "sessionRenewed": "A sua sessão de pagamento foi renovada. Volte a introduzir os seus dados de pagamento. Não foi efetuada qualquer cobrança."
+    },
+    "Layout": {
+      "backToCart": "Voltar ao carrinho",
+      "back": "Voltar",
+      "store": "Hecten",
+      "secureCheckout": "Pagamento seguro",
+      "progress": "Progresso do pagamento",
+      "showSummary": "Mostrar resumo da encomenda",
+      "hideSummary": "Ocultar resumo da encomenda"
+    },
+    "ShippingAddress": {
+      "savedAddressesPrompt": "Olá {name}, quer usar uma das suas moradas guardadas?",
+      "firstName": "Nome",
+      "lastName": "Apelido",
+      "address": "Morada",
+      "company": "Empresa",
+      "postalCode": "Código postal",
+      "city": "Cidade",
+      "stateProvince": "Estado / Distrito",
+      "billingSameAsShipping": "A morada de faturação é igual à de entrega",
+      "email": "E-mail",
+      "emailTitle": "Introduza um endereço de e-mail válido.",
+      "phone": "Telefone",
+      "chooseAddress": "Escolha uma morada"
+    },
+    "Addresses": {
+      "shippingAddress": "Morada de entrega",
+      "billingAddress": "Morada de faturação",
+      "contact": "Contacto",
+      "edit": "Editar",
+      "continueToDelivery": "Continuar para a entrega",
+      "billingSameAsDelivery": "A morada de faturação e a de entrega são a mesma."
+    },
+    "Shipping": {
+      "delivery": "Entrega",
+      "edit": "Editar",
+      "shippingMethod": "Método de envio",
+      "deliveryPrompt": "Como quer receber a sua encomenda?",
+      "pickupOrder": "Levantar a sua encomenda",
+      "store": "Loja",
+      "storePrompt": "Escolha uma loja próxima",
+      "continueToPayment": "Continuar para o pagamento",
+      "method": "Método"
+    },
+    "Review": {
+      "heading": "Revisão",
+      "confirmation": "Ao clicar no botão Efetuar encomenda, confirma que leu, compreendeu e aceitou os nossos Termos de utilização, Termos de venda e Política de devoluções, e reconhece que leu a Política de privacidade da Hecten.",
+      "confirmationPaypal": "Ao pagar com um dos botões do PayPal abaixo, confirma que leu, compreendeu e aceitou os nossos Termos de utilização, Termos de venda e Política de devoluções, e reconhece que leu a Política de privacidade da Hecten."
+    },
+    "DiscountCode": {
+      "addPromotionCodes": "Adicionar código(s) promocional(ais)",
+      "apply": "Aplicar",
+      "promotionsApplied": "Cupões aplicados",
+      "removeDiscount": "Remover cupão",
+      "couponRemoved": "Cupão removido com sucesso",
+      "couponApplied": "Cupão aplicado com sucesso!",
+      "enterCode": "Introduza o código do cupão",
+      "couponAlreadyApplied": "Já foi aplicado um cupão. Remova-o primeiro para aplicar um novo."
+    },
+    "Summary": {
+      "heading": "No seu carrinho"
+    },
+    "PaymentTest": {
+      "attention": "Atenção:",
+      "testingOnly": "Apenas para fins de teste."
+    },
+    "PaymentMethods": {
+      "creditCard": "Cartão de crédito",
+      "ideal": "iDeal",
+      "bancontact": "Bancontact",
+      "paypal": "PayPal",
+      "manualPayment": "Pagamento manual",
+      "stripe": "Cartão de crédito/débito e mais",
+      "paypalHint": "Pague em segurança com o PayPal. Consoante o seu país, o PayPal também pode oferecer Pagar mais tarde e pagamento com cartão sem conta PayPal."
+    },
+    "PaymentReturn": {
+      "checkingTitle": "A confirmar o seu pagamento…",
+      "checkingBody": "Estamos a verificar o resultado junto do seu banco. Demora apenas um momento.",
+      "secureNote": "Pagamento seguro. Mantenha esta página aberta.",
+      "slowNote": "Está a demorar mais do que o habitual. Mantenha esta página aberta.",
+      "receivedTitle": "Pagamento recebido",
+      "receivedBody": "Obrigado! Estamos a finalizar a sua encomenda e enviaremos a confirmação por e-mail em breve. Se não a receber dentro de alguns minutos, contacte o apoio ao cliente.",
+      "pendingTitle": "A aguardar o seu pagamento",
+      "pendingBody": "O seu pagamento está a caminho. Efetuamos e enviamos a sua encomenda assim que os fundos forem confirmados, e avisamo-lo por e-mail.",
+      "statusChecking": "A verificar",
+      "statusPaid": "Pago",
+      "statusPending": "Pagamento pendente",
+      "statusFailed": "Não concluído",
+      "amountLabel": "Montante",
+      "statusLabel": "Estado",
+      "nextTitle": "O que acontece agora",
+      "step1Title": "O seu banco processa o pagamento",
+      "step1Body": "Pode demorar até 5 dias úteis.",
+      "step2Title": "Confirmamos e efetuamos a sua encomenda",
+      "step2Body": "Acontece automaticamente. Não precisa de fazer mais nada.",
+      "step3Title": "Recebe um e-mail de confirmação",
+      "step3Body": "Enviamos a sua encomenda assim que o pagamento é confirmado.",
+      "viewInstructions": "Ver instruções de pagamento",
+      "backToPayment": "Voltar ao pagamento",
+      "continueShopping": "Continuar a comprar",
+      "notCharged": "Não lhe foi cobrado nada.",
+      "needHelp": "Precisa de ajuda?",
+      "contactUs": "Contactar o apoio ao cliente"
+    },
+    "PaymentError": {
+      "declined": {
+        "title": "O seu pagamento foi recusado",
+        "body": "O seu banco ou o emissor do cartão não aprovou este pagamento. Experimente outro cartão ou outro método de pagamento."
+      },
+      "insufficient_funds": {
+        "title": "Fundos insuficientes",
+        "body": "Este cartão não tem fundos suficientes para esta compra. Experimente outro cartão ou outro método de pagamento."
+      },
+      "expired_card": {
+        "title": "O seu cartão expirou",
+        "body": "Verifique a data de validade ou utilize outro cartão."
+      },
+      "incorrect_cvc": {
+        "title": "O código de segurança está incorreto",
+        "body": "Verifique o código de segurança de 3 ou 4 dígitos do seu cartão e tente novamente."
+      },
+      "incorrect_number": {
+        "title": "O número do cartão está incorreto",
+        "body": "Verifique o número do seu cartão e tente novamente."
+      },
+      "authentication": {
+        "title": "Erro de autenticação",
+        "body": "Não foi possível verificar este pagamento junto do seu banco. Tente novamente ou utilize outro método de pagamento."
+      },
+      "invalid_details": {
+        "title": "Verifique os dados de pagamento",
+        "body": "Faltam alguns dados de pagamento ou não são válidos. Verifique-os e tente novamente."
+      },
+      "processing": {
+        "title": "Não foi possível processar o seu pagamento",
+        "body": "Algo correu mal ao processar o seu pagamento. Tente novamente dentro de momentos."
+      },
+      "network": {
+        "title": "Problema de ligação",
+        "body": "Não foi possível ligar ao serviço de pagamento. Verifique a sua ligação e tente novamente."
+      },
+      "session_expired": {
+        "title": "A sua sessão de pagamento expirou",
+        "body": "Para sua segurança, as sessões de pagamento expiram após algum tempo. Não foi efetuada qualquer cobrança e o seu carrinho está guardado. Volte a carregar o formulário de pagamento e efetue a encomenda novamente."
+      },
+      "order": {
+        "title": "Não foi possível finalizar a sua encomenda",
+        "body": "O seu pagamento foi efetuado, mas houve um problema ao finalizar a sua encomenda. Não pague novamente. Tente outra vez ou contacte o apoio ao cliente e resolveremos a situação."
+      },
+      "generic": {
+        "title": "Erro no pagamento",
+        "body": "Algo correu mal com o seu pagamento. Tente novamente ou utilize outro método de pagamento."
+      },
+      "notCharged": "Não lhe foi cobrado nada.",
+      "detailsLabel": "Detalhes",
+      "actions": {
+        "tryAgain": "Tentar novamente",
+        "editDetails": "Editar dados de pagamento",
+        "changeMethod": "Usar outro método de pagamento",
+        "close": "Fechar",
+        "contactSupport": "Contactar o apoio ao cliente",
+        "reloadForm": "Voltar a carregar o formulário de pagamento"
+      }
+    }
+  },
+  "StaticPages": {
+    "PrivacyPolicy": {
+      "title": "Política de privacidade",
+      "breadcrumbHome": "Início",
+      "body": "<p>SECÇÃO 1 - INFORMAÇÕES PESSOAIS RECOLHIDAS</p><p>Quando efetua uma compra na nossa loja, no âmbito do nosso processo de compra e venda, recolhemos as informações pessoais que nos fornece, como o seu nome, morada e endereço de e-mail.</p><p>Quando navega na nossa loja, recebemos também automaticamente o endereço de Protocolo de Internet (IP) do seu computador, o que nos permite obter mais detalhes sobre o navegador e o sistema operativo que utiliza.</p><p>Marketing por e-mail (se aplicável): com a sua autorização, podemos enviar-lhe e-mails sobre a nossa loja, novos produtos e outras novidades.</p><p>SECÇÃO 2 - CONSENTIMENTO</p><p>Como obtêm o meu consentimento?</p><p>Quando nos fornece as suas informações pessoais para concluir uma transação, verificar o seu cartão de crédito, efetuar uma encomenda, agendar uma entrega ou devolver uma compra, assumimos que aceita que recolhamos e utilizemos as suas informações apenas para esse fim.</p><p>Se lhe pedirmos as suas informações pessoais por qualquer outro motivo, como para fins de marketing, pedir-lhe-emos diretamente o seu consentimento expresso ou dar-lhe-emos a oportunidade de recusar.</p><p>Como retiro o meu consentimento? Pode alterar o seu consentimento a qualquer momento <a href=\"#\">clicando aqui e editando o seu consentimento</a>.</p><p>Se, depois de nos dar o seu consentimento, mudar de ideias e já não aceitar que o contactemos, recolhamos as suas informações ou as divulguemos, pode informar-nos escrevendo para {companyEmail} ou por correio para {companyOperatingEntity}, a empresa que opera thechristmasfabric.com:<br>{companyOperatingEntity}<br>{companyAddress}<br>{companyCity}<br>{companyZip}<br>França</p><p>SECÇÃO 3 - DIVULGAÇÃO</p><p>Podemos divulgar as suas informações pessoais se a lei nos obrigar a fazê-lo ou se violar os nossos Termos e Condições.</p><p>SECÇÃO 4 - ALOJAMENTO</p><p>A nossa loja está alojada pela Kinsta Inc., que nos fornece a plataforma online que nos permite vender-lhe os nossos serviços e produtos.</p><p>Os seus dados são armazenados no sistema de armazenamento de dados e nas bases de dados da Kinsta Inc. Os seus dados são conservados num servidor seguro protegido por uma firewall.</p><p>Pagamento:</p><p>Ao efetuar uma compra online em noel-shop.com, nenhuma informação de cartão de crédito é armazenada. As informações do seu cartão de crédito são utilizadas em segurança por serviços de terceiros para processar o seu pagamento. Por motivos de segurança, os dados são encriptados em conformidade com o Payment Card Industry Data Security Standard (PCI-DSS). As informações da sua transação de compra são conservadas durante o tempo necessário para concluir a sua encomenda através de serviços de terceiros como o PayPal, o Stripe ou o Mollie.</p><p>Todos os gateways de pagamento direto cumprem a norma PCI-DSS, gerida pelo PCI Security Standards Council, uma iniciativa conjunta de empresas como a Visa, a MasterCard, a American Express e a Discover.</p><p>Os requisitos da norma PCI-DSS garantem o tratamento seguro dos dados de cartões de crédito pela nossa loja e pelos seus prestadores de serviços.</p><p>SECÇÃO 5 - SERVIÇOS PRESTADOS POR TERCEIROS</p><p>Em geral, os prestadores externos que utilizamos apenas recolhem, utilizam e divulgam as suas informações na medida necessária para prestar os serviços que nos fornecem.</p><p>No entanto, alguns prestadores de serviços externos, como gateways de pagamento e outros processadores de transações de pagamento, têm as suas próprias políticas de privacidade relativamente às informações que temos de lhes fornecer para as suas transações de compra.</p><p>Relativamente a estes prestadores, recomendamos que leia atentamente as respetivas políticas de privacidade para compreender como tratarão as suas informações pessoais.</p><p>Tenha em atenção que alguns prestadores podem estar localizados, ou ter instalações localizadas, numa jurisdição diferente da sua ou da nossa. Se decidir prosseguir com uma transação que exija os serviços de um prestador externo, as suas informações podem ficar sujeitas às leis da jurisdição em que esse prestador ou as suas instalações se encontram.</p><p>Por exemplo, se se encontrar no Canadá e a sua transação for processada através de um gateway de pagamento localizado nos Estados Unidos, as informações utilizadas para concluir a transação podem ser divulgadas ao abrigo da legislação dos Estados Unidos, incluindo o Patriot Act.</p><p>Assim que sai do site da nossa loja ou é redirecionado para um site ou aplicação de terceiros, deixa de estar abrangido por esta Política de privacidade ou pelos Termos e Condições de venda e utilização do nosso site.</p><p>Links</p><p>Pode sair do nosso site clicando em determinados links do nosso site. Não assumimos qualquer responsabilidade pelas práticas de privacidade desses outros sites e recomendamos que leia atentamente as respetivas políticas de privacidade.</p><p>SECÇÃO 6 - SEGURANÇA</p><p>Para proteger as suas informações pessoais, tomamos precauções razoáveis e seguimos as melhores práticas do setor para garantir que não são perdidas, utilizadas indevidamente, acedidas, divulgadas, alteradas ou destruídas de forma inadequada.</p><p>SECÇÃO 7 - IDADE DE CONSENTIMENTO</p><p>Ao utilizar este site, declara que tem, pelo menos, a maioridade no seu estado ou região de residência e que nos deu o seu consentimento para permitir que qualquer menor a seu cargo utilize este site.</p><p>SECÇÃO 8 - ALTERAÇÕES A ESTA POLÍTICA DE PRIVACIDADE</p><p>Reservamo-nos o direito de alterar esta Política de privacidade a qualquer momento, pelo que recomendamos que a consulte com frequência. As alterações e clarificações entram em vigor imediatamente após a sua publicação no site. Se fizermos alterações ao conteúdo desta política, informá-lo-emos aqui de que foi atualizada, para que saiba que informações recolhemos, como as utilizamos e em que circunstâncias, se for o caso, as divulgamos.</p><p>Se a nossa loja for adquirida por outra empresa ou se fundir com ela, as suas informações podem ser transferidas para os novos proprietários para que possamos continuar a vender-lhe produtos.</p><p>PERGUNTAS E INFORMAÇÕES DE CONTACTO</p><p>Se pretender aceder, corrigir, alterar ou eliminar quaisquer informações pessoais que tenhamos sobre si, apresentar uma reclamação ou simplesmente obter mais informações, contacte o nosso responsável pela privacidade em {companyEmail} ou por correio para a sede da {companyOperatingEntity}, que opera thechristmasfabric.com:<br>{companyOperatingEntity}<br>{companyAddress}<br>{companyCity}<br>{companyZip}<br>França</p>"
+    },
+    "MeasurementGuide": {
+      "intro": {
+        "eyebrow": "Um guia simples para evitar erros",
+        "title": "Tire as suas medidas",
+        "paragraph1": "A roupa Hecten é confecionada segundo uma média internacional, porque queremos que todos a possam usar. Por isso, conhecer as suas medidas ajudá-lo-á a escolher o tamanho certo. Por exemplo, se costuma usar L, em alguns modelos o tamanho M pode assentar-lhe melhor.",
+        "paragraph2": "Depois de tirar as suas medidas, pode compará-las diretamente com o guia de tamanhos disponível na página do produto que escolher. Os nossos produtos podem ter guias de tamanhos semelhantes ou diferentes."
+      },
+      "withoutTape": {
+        "eyebrow": "Use um cordel",
+        "title": "Medir sem fita métrica",
+        "description": "Não há problema. Se não tiver fita métrica, pode usar um cordel ou a orla de uma toalha comprida para medir o peito, a cintura, as ancas e muito mais. Depois, transfira o comprimento do cordel ou da toalha para uma régua para obter a medida em cm ou polegadas."
+      },
+      "guideTitle": "Ver o guia para",
+      "options": {
+        "men": "Homem",
+        "women": "Mulher",
+        "child": "Criança",
+        "baby": "Bebé"
+      },
+      "imageAlt": "Ilustração do guia de medidas",
+      "measurements": [
+        {
+          "primaryLabel": "A - Peito, perímetro do peito:",
+          "primaryText": "Meça à volta do peito. Todos os guias de tamanhos Hecten indicam a medida do perímetro do peito. É utilizada com muita frequência nos nossos guias de tamanhos.",
+          "secondaryLabel": "Comprimento da parte de cima:",
+          "secondaryText": "Meça desde a base do pescoço até à pélvis. É utilizada com muita frequência nos nossos guias de tamanhos."
+        },
+        {
+          "primaryLabel": "B - Cintura, perímetro da cintura:",
+          "primaryText": "Meça à volta da cintura. É utilizada frequentemente nos nossos guias de tamanhos.",
+          "secondaryLabel": "Comprimento da parte de baixo:",
+          "secondaryText": "Meça desde a pélvis até ao tornozelo. É utilizada com muita frequência nos nossos guias de tamanhos."
+        },
+        {
+          "primaryLabel": "C - Ancas, perímetro das ancas:",
+          "primaryText": "Meça à volta das ancas. É utilizada por vezes nos nossos guias de tamanhos."
+        },
+        {
+          "primaryLabel": "D - Comprimento de entrepernas:",
+          "primaryText": "Meça desde a entreperna até ao tornozelo sem dobrar a perna. É utilizada com menos frequência nos nossos guias de tamanhos."
+        },
+        {
+          "primaryLabel": "E - Altura, estatura:",
+          "primaryText": "Meça desde o topo da cabeça até aos pés. É raramente utilizada nos nossos guias de tamanhos."
+        }
+      ]
+    },
+    "ReturnAndRefund": {
+      "title": "Devolução e reembolso",
+      "breadcrumbHome": "Início",
+      "body": "<p>A nossa política é válida durante 14 dias a partir do dia da entrega. Se já tiverem passado 14 dias desde o dia da sua entrega, infelizmente não podemos oferecer-lhe um reembolso nem uma troca.</p><p>Para poder beneficiar de uma devolução gratuita, o seu artigo deve ser devolvido para troca sem ter sido usado e nas mesmas condições em que o recebeu. Deve também estar na embalagem original.</p><p>Para evitar abusos, é aplicada uma taxa de devolução de 10 USD$ apenas quando o cliente pede um reembolso e a encomenda corresponde às expectativas do cliente relativamente aos artigos que motivaram a sua compra em www.thechristmasfabric.com.</p><p>Ao devolver o produto, o cliente deve verificar que os acessórios, se existirem, estão completos e que a embalagem é a original. Caso contrário, pode ser aplicada uma dedução ao reembolso para cobrir a perda causada:<br>- Embalagem original danificada ou em falta: 10 USD$.<br>- Acessórios em falta: 20% do montante total do reembolso, ou o preço do acessório se este constar no site.</p><p>Se o artigo não for devolvido no seu estado original, estiver danificado, manchado, não funcionar ou estiver deteriorado, e isso impedir que volte a ser vendido, não poderá ser concedido qualquer reembolso.</p><p>Muitos tipos de produtos não podem ser devolvidos. Bens perecíveis como alimentos, flores ou revistas não podem ser devolvidos. Também não aceitamos produtos íntimos ou sanitários, produtos perigosos, nem gases ou líquidos inflamáveis.</p><p>Outros artigos que não podem ser devolvidos:</p><p>Cartões de oferta<br>Software descarregável<br>Determinados produtos de saúde e cuidados pessoais<br>Para efetuar uma devolução, deve apresentar-nos um recibo ou comprovativo de compra.</p><p>Não devolva a sua compra ao fabricante.</p><p>Existem determinadas situações em que apenas é concedido um reembolso parcial, se aplicável:</p><p>Livros com sinais evidentes de utilização.<br>CD, DVD, cassete VHS, software, videojogo, cassete ou disco de vinil que tenha sido aberto.<br>Qualquer artigo que não esteja no seu estado original, esteja danificado ou tenha peças em falta por motivos que não se devam a um erro nosso.<br>Qualquer artigo devolvido mais de 30 dias após a entrega.</p><p>Reembolsos, se aplicável<br>Assim que tivermos recebido e inspecionado o artigo devolvido, enviar-lhe-emos um e-mail a confirmar a sua receção. Também o informaremos da nossa decisão de aprovar ou recusar o seu pedido de reembolso.<br>Se o seu pedido for aprovado, o seu reembolso será processado e será aplicado automaticamente um crédito no seu cartão de crédito ou método de pagamento original no prazo máximo de 2 a 3 dias, excluindo fins de semana e feriados.</p><p>Reembolsos em atraso ou em falta, se aplicável<br>Se ainda não recebeu o seu reembolso, verifique os seguintes passos antes de contactar o site por e-mail:<br>- Verifique se o reembolso não está em curso na sua conta bancária ou agendado para chegar numa data indicada.<br>- Contacte o seu banco para conhecer os prazos aplicados às transferências entre contas bancárias que não pertencem ao mesmo banco.<br><br>Se, depois de concluir todos estes passos, ainda não tiver recebido o seu reembolso, ou não souber o prazo do seu banco ou a data de receção do reembolso, contacte-nos em {companyEmail}.</p><p>Artigos em promoção, se aplicável<br>Apenas os artigos a preço normal podem ser reembolsados. Infelizmente, os artigos em promoção não são reembolsáveis.</p><p>Devolução por mau funcionamento</p><p>Um artigo devolvido por mau funcionamento está abrangido pela nossa oferta de devolução gratuita, e o cliente não paga qualquer taxa. Se a nossa equipa não detetar qualquer mau funcionamento após vários testes e verificações do serviço pós-venda, o reenvio para o cliente ficará a cargo do cliente. Isto permite-nos evitar devoluções abusivas e pede ao cliente que verifique se o seu produto tem realmente um mau funcionamento e se é necessário devolvê-lo ao serviço pós-venda antes de qualquer troca.</p><p>Trocas</p><p>Só substituiremos um artigo se estiver defeituoso ou danificado no momento da receção pelo cliente. O cliente dispõe de 3 dias a partir do dia da entrega para comunicar um problema. Após este prazo, consideramos que o artigo foi usado e já não pode ser trocado. Para qualquer troca, envie-nos um e-mail para {companyEmail}.</p><p>O artigo deve estar novo, sem uso, sem lavagem, na embalagem original e com todas as etiquetas.</p><p>O seu artigo deve ser enviado para a morada da empresa que opera www.thechristmasfabric.com:<br>{companyOperatingEntity}<br>19 Allée de Brienne<br>{companyCity}<br>{companyZip}<br>França</p><p>Presentes<br>Se o artigo devolvido tiver sido identificado como presente no momento da compra e lhe tiver sido enviado diretamente, receberá um crédito de oferta igual ao valor da sua devolução. Assim que recebermos o artigo devolvido, ser-lhe-á enviado um vale de oferta por correio. Os custos de devolução de presentes não estão incluídos.</p><p>Envio<br>Para devolver um produto, deve enviá-lo para a sede da {companyOperatingEntity}, a empresa que opera www.thechristmasfabric.com: {companyOperatingEntity}, 19 Allée de Brienne, {companyCity}, {companyZip}, França.</p><p>Prazos de processamento<br>Consoante o local onde vive, o tempo necessário para receber o seu produto trocado pode variar.</p><p>Após recebermos o seu produto na sede, demoramos 3 a 5 dias úteis a verificá-lo e a tomar uma decisão, que lhe será comunicada por e-mail para o endereço que indicou ao efetuar a encomenda.</p><p>Se os custos de devolução para reenviar o produto ao cliente forem suportados pela {companyOperatingEntity}, a empresa que opera www.thechristmasfabric.com, o prazo de entrega pode variar entre 3 e 5 dias.</p><p>Se o custo do reenvio para o cliente ficar a cargo do cliente, o prazo de entrega variará consoante o método escolhido pelo cliente.</p><p>Se enviar um artigo com um valor superior a 100 USD$ e for responsável pelos custos de devolução, deverá considerar utilizar um serviço de envio que permita seguir a encomenda ou contratar um seguro de envio. Não garantimos que recebamos o artigo que devolve caso ocorra um problema.</p>"
+    },
+    "TermsOfDelivery": {
+      "title": "Condições de entrega",
+      "breadcrumbHome": "Início",
+      "body": "<p>Os PRODUTOS são enviados para a(s) morada(s) de entrega indicada(s) pelo CLIENTE durante o processo de encomenda.</p><p>Prazo de envio</p><p>Os prazos para preparar uma encomenda e emitir a fatura antes do envio dos PRODUTOS em stock são indicados no SITE. Estes prazos não incluem fins de semana nem feriados.</p><p>Será enviado automaticamente um e-mail ao CLIENTE quando os PRODUTOS forem enviados, desde que o endereço de e-mail indicado no formulário de registo esteja correto.</p><p>Prazos e custos de entrega</p><p>Durante o processo de encomenda, o VENDEDOR indica ao CLIENTE os possíveis prazos de entrega e as opções de envio para os PRODUTOS comprados.</p><p>Os portes são calculados de acordo com o método de entrega. O montante destes custos é devido pelo CLIENTE para além do preço dos PRODUTOS comprados.</p><p>Os detalhes dos prazos e custos de entrega são indicados no SITE.</p><p>Condições de entrega</p><p>A encomenda será entregue ao CLIENTE mediante assinatura e apresentação de um documento de identificação.</p><p>Em caso de ausência, será deixado um aviso ao CLIENTE para que possa levantar a sua encomenda na estação de correios.</p><p>O CLIENTE é responsável por levantar a encomenda na estação de correios no prazo de 10 dias. O VENDEDOR não pode ser responsabilizado por uma encomenda destruída ou não devolvida pelos serviços postais, e este motivo não constitui fundamento para obter qualquer reembolso.</p><p>Problemas de entrega</p><p>O CLIENTE é informado da data de entrega quando escolhe a transportadora, no final do processo de encomenda online, antes de confirmar a encomenda.</p><p>Fica estabelecido que as entregas serão efetuadas no prazo máximo de trinta (30) dias. Caso contrário, o CLIENTE deverá interpelar formalmente o VENDEDOR para efetuar a entrega num prazo razoável. Se a entrega não for efetuada dentro desse prazo, o contrato poderá ser resolvido.</p><p>O VENDEDOR reembolsará o CLIENTE, sem demora injustificada após a receção da carta de resolução, do montante total pago pelos PRODUTOS, incluindo impostos e portes, através do mesmo método de pagamento utilizado pelo CLIENTE para comprar os PRODUTOS.</p><p>O VENDEDOR é responsável até à entrega do PRODUTO ao CLIENTE. Recorda-se ao CLIENTE que dispõe de um prazo de três (3) dias para comunicar à transportadora qualquer dano ou perda parcial verificada no momento da entrega.</p>"
+    },
+    "LegalNotice": {
+      "title": "Aviso legal",
+      "breadcrumbHome": "Início",
+      "body": "<p>Aviso legal</p><p>Cliente: qualquer pessoa singular capaz ou pessoa coletiva que visite o site. Utilizador: qualquer internauta que utilize o site. Conteúdo: textos, imagens, vídeos, logótipos e outros elementos do site.</p><p>Dados do site</p><p>O site é editado pela SASU OVOORO, 19 Allée de Brienne, {companyZip} {companyCity}. Responsável e DPO: Hecten, {companyEmail}. Alojamento: Kinsta Inc, 8605 Santa Monica Blvd #92581, 90069 West Hollywood, CA.</p><p>Condições de utilização</p><p>A utilização do site implica a aceitação destas condições. Os conteúdos estão protegidos por direitos de propriedade intelectual e não podem ser reproduzidos, modificados ou explorados sem autorização escrita.</p><p>Dados pessoais</p><p>Os dados pessoais podem ser utilizados para gerir contas, encomendas, faturação, relação com o cliente, segurança, análise e comunicações. Os dados pessoais não são vendidos.</p><p>Direitos dos utilizadores</p><p>Os utilizadores têm direitos de acesso, retificação, apagamento, oposição, limitação, retirada do consentimento e portabilidade. Pedidos: DPO, OVOORO, 19 Allée de Brienne, {companyZip} {companyCity}, com prova de identidade.</p><p>Cookies, segurança e jurisdição</p><p>O site pode utilizar cookies e beacons para melhorar a navegação e medir a atividade. O navegador permite aceitar ou recusar cookies. Os litígios estão sujeitos à lei francesa e aos tribunais competentes de {companyCity}.</p>"
+    },
+    "HumanitarianProject": {
+      "title": "Projeto humanitário",
+      "hero": {
+        "eyebrow": "Com as suas encomendas",
+        "heading": "5% doados",
+        "description": "5% dos lucros serão doados à associação AHPA, com o objetivo de construir pelo menos 1 jardim educativo em Kpomassè, no Benim. Graças à sua encomenda, poderá acompanhar o progresso desta iniciativa, que também conta com o apoio do nosso site francês.",
+        "link": "Noel Shop"
+      },
+      "association": {
+        "eyebrow": "A associação",
+        "heading": "AHPA",
+        "description": "A Association Humanitaire pour l'Afrique (AHPA) é uma associação de solidariedade internacional que apoia projetos de desenvolvimento no Benim nas áreas da educação, da agricultura sustentável, da proteção do ambiente e do turismo justo. Em colaboração com parceiros associativos locais, a AHPA apoia microprojetos geradores de rendimento para jovens em educação ambiental.",
+        "logoAlt": "Logótipo da associação AHPA"
+      },
+      "gallery": {
+        "image1Alt": "Projeto de jardim educativo no Benim",
+        "image2Alt": "Projeto comunitário local apoiado pela AHPA",
+        "image3Alt": "Iniciativa agrícola e educativa no Benim",
+        "image4Alt": "Atividade de campo do projeto humanitário"
+      }
+    },
+    "CustomerService": {
+      "banner": {
+        "heading": "Apoio ao cliente",
+        "subHeading": "Como podemos ajudar hoje?"
+      },
+      "faqSections": [
+        {
+          "eyebrow": "Mais informações sobre o seguimento e a entrega da sua encomenda",
+          "heading": "Entrega e seguimento",
+          "items": [
+            {
+              "question": "Seguir a minha encomenda",
+              "answer": "Para acompanhar a sua encomenda, aceda à página [seguir a minha encomenda](/track-my-order) e introduza o número de seguimento que recebeu no e-mail de envio da encomenda."
+            },
+            {
+              "question": "Alterar a minha morada de entrega",
+              "answer": "Dispõe de 24 horas após efetuar a encomenda para nos comunicar uma alteração de morada por e-mail para [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com). Após este prazo, não será possível qualquer devolução ou reembolso."
+            },
+            {
+              "question": "Prazo de entrega",
+              "answer": "São necessárias 24 a 72 horas para processar e enviar a sua encomenda. O prazo de entrega varia entre 5 e 12 dias, consoante o método de entrega e o país de entrega."
+            },
+            {
+              "question": "Criar uma conta",
+              "answer": "Para criar uma conta e beneficiar de ofertas e cupões nas suas próximas compras, bem como de um histórico das suas encomendas e acesso direto às suas faturas, aceda à página [a minha conta](/account)."
+            },
+            {
+              "question": "País de entrega",
+              "answer": "Enviamos para todos os países europeus e a nível internacional. Escolha o seu país habitual no menu no topo do site e escolha o método de entrega que preferir ao efetuar a encomenda.\nApenas para clientes franceses: pode encomendar na nossa loja francesa em [www.noel-shop.fr](https://www.noel-shop.fr)"
+            },
+            {
+              "question": "Embalagens separadas",
+              "answer": "Os nossos produtos são enviados numa única embalagem. Mais raramente, por razões logísticas, podemos ter de fazer a entrega em duas embalagens separadas. Nesse caso, suportamos 100% do custo adicional desta segunda embalagem e não terá de pagar nada."
+            },
+            {
+              "question": "Taxas aduaneiras",
+              "answer": "Consoante o país de entrega, podem ser aplicadas taxas aduaneiras sobre a mercadoria. Recomendamos que consulte o site das alfândegas do seu país para saber se terá de pagar taxas aduaneiras na entrega da sua encomenda."
+            },
+            {
+              "question": "Imposto sobre o valor acrescentado",
+              "answer": "Para sua comodidade, todos os nossos preços são apresentados com IVA incluído, o que significa que o Imposto sobre o Valor Acrescentado (IVA) está incluído nos nossos preços no momento do pagamento da sua encomenda. Se for uma empresa, pode deduzir o IVA pedindo-nos uma fatura por e-mail para [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+            },
+            {
+              "question": "Informações pessoais",
+              "answer": "A Hecten não armazena quaisquer informações de pagamento ou de cartão de crédito. O nosso site utiliza processadores de pagamento externos verificados, autorizados e seguros, como o Paypal ou o Stripe, para que possa pagar as suas encomendas online em segurança."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Devolver um artigo, fazer uma troca ou obter um reembolso",
+          "heading": "Devolução e troca",
+          "items": [
+            {
+              "question": "Condições de devolução",
+              "answer": "O prazo para devoluções e trocas é de 14 dias.\nPode consultar a nossa política de devoluções completa e detalhada na nossa [política de devoluções e reembolsos aqui](/return-and-refund)."
+            },
+            {
+              "question": "Erro na minha encomenda",
+              "answer": "Se recebeu a sua encomenda e falta algum produto ou recebeu um produto errado, contacte o nosso apoio ao cliente em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+            },
+            {
+              "question": "A minha encomenda chegou danificada",
+              "answer": "Se recebeu a sua encomenda e os produtos estão danificados, deve reunir todas as provas que demonstrem que os produtos foram danificados durante a entrega.\nEnvie-nos, o mais rapidamente possível após receber a encomenda, fotografias da embalagem danificada e dos danos nos artigos encomendados por e-mail para [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+            },
+            {
+              "question": "Morada para devoluções e trocas",
+              "answer": "As devoluções e trocas de encomendas são feitas na sede da empresa, na seguinte morada\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANÇA\nContacte-nos por e-mail antes da sua devolução ou troca em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+            },
+            {
+              "question": "Obter uma troca",
+              "answer": "Se pretender uma troca, deve contactar o nosso apoio ao cliente em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com).\nConsoante o motivo da troca, o custo do envio e o número de artigos que pretende trocar, os portes podem ser oferecidos, partilhados consigo ou totalmente a seu cargo (em média 11€ EUR)."
+            },
+            {
+              "question": "Erro na morada",
+              "answer": "Se a morada de entrega estiver incorreta e o prazo de comunicação de 24 horas tiver sido ultrapassado, já não podemos garantir a entrega da sua encomenda nem o seu reembolso caso não a consigamos recuperar.\nNo entanto, saiba que fazemos todos os possíveis para comunicar este tipo de problema e a alteração de morada diretamente ao nosso parceiro logístico, para que possa alterar a morada de entrega da sua encomenda durante o transporte; estes processos são bastante demorados, pelo que deve contactar-nos o mais rapidamente possível em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+            },
+            {
+              "question": "Alterar e/ou cancelar a minha encomenda",
+              "answer": "Pode cancelar ou alterar uma encomenda diretamente no prazo máximo de 24 horas após a ter efetuado.\nContacte-nos o mais rapidamente possível em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)\nSe este prazo de 24 horas tiver passado e a sua encomenda já tiver sido enviada, não será possível cancelá-la ou alterá-la, e terá de aguardar o fim do processo de entrega para proceder a uma devolução ou efetuar uma nova encomenda, se pretender receber mais artigos."
+            },
+            {
+              "question": "Encomendar antecipadamente um artigo esgotado",
+              "answer": "Para encomendar antecipadamente um artigo esgotado, pode contactar-nos em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) para fazer uma encomenda prioritária no nosso próximo stock."
+            }
+          ]
+        }
+      ],
+      "form": {
+        "description": "Utilize este formulário para contactar o apoio ao cliente por e-mail em customer@thechristmasfabric.com",
+        "heading": "Contactar o apoio ao cliente",
+        "firstNameLabel": "O seu nome",
+        "firstNamePlaceholder": "Nome",
+        "orderNumberLabel": "O seu número de encomenda",
+        "orderNumberPlaceholder": "35445",
+        "reasonLabel": "O motivo do seu pedido",
+        "reasonOptions": [
+          "Quero trocar um produto",
+          "Tenho um problema com o seguimento",
+          "Quero devolver a minha encomenda ou obter um reembolso",
+          "Quero alterar a minha encomenda",
+          "Contacto por outro motivo"
+        ],
+        "submit": "Enviar",
+        "submitting": "A enviar...",
+        "success": "Obrigado! A sua mensagem foi enviada com sucesso.",
+        "step": "Passo",
+        "of": "de",
+        "next": "Seguinte",
+        "back": "Voltar",
+        "emailLabel": "O seu e-mail",
+        "emailPlaceholder": "o.seu@email.com",
+        "emailError": "O e-mail é obrigatório",
+        "messageLabel": "A sua mensagem",
+        "messagePlaceholder": "Conte-nos mais sobre o seu pedido...",
+        "messageError": "A mensagem é obrigatória",
+        "orderNumberError": "O número da encomenda é obrigatório"
+      }
+    },
+    "GeneralTermsOfSale": {
+      "title": "Condições Gerais de Venda",
+      "breadcrumbHome": "Início",
+      "body": "<p>O site thechristmasfabric.com é uma marca registada operada pela empresa {companyOperatingEntity},<br>19 Allée de Brienne, {companyZip}, {companyCity}, França<br>com capital social de 1000€.<br>registada no Registo Comercial de {companyCity},<br>com o número SIREN 890918436<br>O site thechristmasfabric.com é representado e gerido na íntegra pela {companyOperatingEntity}, enquanto pessoa coletiva na qualidade de gerente, devidamente autorizada para estes fins.<br>O site pode ser contactado por e-mail diretamente para {companyEmail} ou clicando no formulário de contacto disponível no fundo do site.</p><p>Doravante designado \"Vendedor\" ou \"Empresa\", por um lado, e a pessoa singular ou coletiva que procede à compra de produtos ou serviços da empresa, doravante designada \"Comprador\" ou \"Cliente\", por outro lado, expõe-se e acorda-se o seguinte:</p><p>PREÂMBULO</p><p>O Vendedor é um editor de Produtos e Serviços para a venda online de bens e serviços a consumidores, comercializados através dos seus sites na Internet. A lista e a descrição dos bens e serviços oferecidos pela Empresa podem ser consultadas nos sites acima mencionados.</p><p>Artigo 1: Objeto</p><p>As presentes Condições Gerais de Venda determinam os direitos e obrigações das partes no âmbito da venda online de Produtos ou Serviços oferecidos pelo Vendedor.</p><p>Artigo 2: Disposições gerais</p><p>As presentes Condições Gerais de Venda (CGV) regem a venda de Produtos ou Serviços efetuada através dos sites da Empresa e fazem parte integrante do Contrato entre o Comprador e o Vendedor. São plenamente vinculativas para o Comprador que as aceitou antes de efetuar uma encomenda. O Vendedor reserva-se o direito de alterar estas condições a qualquer momento, publicando uma nova versão no seu site. As CGV aplicáveis são as que estiverem em vigor na data do pagamento (ou do primeiro pagamento, em caso de pagamentos múltiplos) da encomenda. Estas CGV estão disponíveis no site no seguinte endereço: https://www.thechristmasfabric.com/conditions-generales-de-vente/<br>O Cliente declara ter lido todas estas Condições Gerais de Venda e, se for o caso, as Condições Particulares de Venda relativas a um produto ou serviço, e aceita-as sem restrições nem reservas.<br>O Cliente reconhece ter recebido o aconselhamento e as informações necessárias para garantir que a oferta corresponde às suas necessidades.<br>O Cliente declara ter capacidade jurídica para celebrar contratos ao abrigo da lei portuguesa ou poder representar validamente a pessoa singular ou coletiva em nome da qual celebra o contrato.<br>Salvo prova em contrário, as informações registadas pela Empresa constituem prova de todas as transações.</p><p>Artigo 3: Preços</p><p>Os preços dos produtos vendidos através dos sites são indicados em Euros sem impostos e são determinados com precisão nas páginas de descrição dos Produtos. São também indicados em Euros com todos os impostos incluídos (IVA + outros impostos eventuais) na página de encomenda dos produtos, e sem portes específicos. Para todos os produtos enviados para fora da União Europeia, o preço é calculado automaticamente sem impostos na fatura. Os direitos aduaneiros ou outros impostos locais, impostos de importação ou outros impostos estatais podem ser devidos em determinados casos. Estes direitos e montantes não são da responsabilidade do Vendedor e serão suportados pelo Comprador. O Vendedor convida o comprador a informar-se sobre estes aspetos junto das autoridades locais competentes. A Empresa reserva-se o direito de alterar os seus preços a qualquer momento no futuro. Os custos de telecomunicações necessários para aceder aos sites da Empresa são suportados pelo Cliente. Se necessário, os custos de entrega também são cobrados.</p><p>Artigo 4: Celebração do contrato online</p><p>Em conformidade com as disposições da lei portuguesa, o Cliente deve seguir uma série de passos para celebrar o contrato por via eletrónica: - Informação sobre as características essenciais do Produto; - Escolha do Produto e, se necessário, das suas opções; - Indicação dos dados de contacto essenciais do Cliente; - Aceitação destas Condições Gerais de Venda; - Verificação dos elementos da encomenda e, se necessário, correção de erros. Antes de proceder à sua confirmação, o Comprador tem a possibilidade de rever os detalhes da sua encomenda e o respetivo preço, e de corrigir eventuais erros ou cancelar a encomenda. A confirmação da encomenda implica a formação deste contrato. - Seguem-se as instruções de pagamento, o pagamento dos produtos e, depois, a entrega da encomenda. O Cliente receberá por e-mail a confirmação do pagamento da encomenda, bem como um aviso de receção da encomenda que a confirma. Receberá uma cópia em PDF destas condições gerais de venda.<br>Durante o processo de encomenda, o cliente terá a possibilidade de identificar e corrigir erros cometidos na introdução de dados. A língua proposta para a celebração do contrato é o português.<br>Os termos e condições da oferta e as condições gerais de venda são enviados ao comprador por e-mail no momento da encomenda e arquivados no site do Vendedor. O arquivo das comunicações, dos detalhes das encomendas e das faturas é efetuado num suporte fiável e duradouro, em conformidade com as disposições legais. Estas informações podem ser apresentadas como prova do contrato.<br>Para os produtos entregues, a entrega será efetuada na morada indicada pelo Cliente. Para o bom cumprimento da encomenda, o Cliente compromete-se a fornecer informações de identificação verdadeiras. O Vendedor reserva-se o direito de recusar a encomenda, por exemplo, em caso de pedido anormal, efetuado de má-fé ou por qualquer motivo legítimo.</p><p>Artigo 5: Produtos e serviços</p><p>As características essenciais dos bens e serviços e os respetivos preços são disponibilizados ao comprador nos sites da Empresa, bem como, quando adequado, o modo de utilização do produto. Em conformidade com a lei portuguesa de defesa do consumidor, o consumidor é informado, por marcação, etiquetagem, afixação ou qualquer outro meio adequado, dos preços e das condições particulares da venda e da prestação de serviços antes da celebração do contrato de venda. Em qualquer caso, o montante total devido pelo Comprador é indicado na página de confirmação da encomenda. O preço de venda do produto é o que estiver em vigor no dia da encomenda, não incluindo os portes, que são faturados à parte. Estes eventuais custos são indicados ao Comprador durante o processo de venda e, em qualquer caso, no momento da confirmação da encomenda. O Vendedor reserva-se o direito de alterar os seus preços a qualquer momento, garantindo a aplicação do preço indicado no momento da encomenda. Quando os produtos ou serviços não são executados imediatamente, são fornecidas informações claras na página de apresentação do produto relativamente aos prazos de entrega. O cliente certifica ter recebido os detalhes dos custos de entrega, bem como as condições de pagamento, entrega e execução do contrato, e informações detalhadas sobre a identidade do vendedor e os seus contactos postais, telefónicos e eletrónicos. O Vendedor compromete-se a satisfazer a encomenda do Cliente apenas dentro dos limites dos stocks de Produtos disponíveis. Em caso de incumprimento, o Vendedor informará o Cliente; se a encomenda tiver sido efetuada e não tiver sido alcançado um acordo com o Cliente quanto a uma nova data de entrega, o Vendedor reembolsará o Cliente. As informações contratuais são apresentadas em detalhe. As partes acordam que as ilustrações ou fotografias dos produtos postos à venda não têm valor contratual. O prazo de validade da oferta de Produtos, bem como os respetivos preços, é especificado nos sites da Empresa.</p><p>Artigo 6: Conformidade</p><p>Em conformidade com a lei portuguesa de defesa do consumidor, os produtos e serviços postos à venda através destas CGV cumprem os requisitos em vigor relativos à segurança e à saúde das pessoas, à lealdade das transações comerciais e à proteção do consumidor. Independentemente de qualquer garantia comercial, o Vendedor continua a ser responsável pelas faltas de conformidade e pelos defeitos ocultos do produto.<br>O vendedor entrega bens em conformidade com o contrato e é responsável pelas faltas de conformidade existentes no momento da entrega. É também responsável pelas faltas de conformidade resultantes da embalagem, das instruções de montagem ou da instalação, quando estas lhe tenham sido atribuídas pelo contrato ou tenham sido realizadas sob a sua responsabilidade.<br>Em conformidade com as disposições legais relativas à conformidade e aos defeitos ocultos, o Vendedor reembolsará ou trocará os produtos defeituosos ou que não correspondam à encomenda. O reembolso pode ser pedido da seguinte forma: apresentando uma reclamação para {companyEmail}</p><p>Artigo 7: Cláusula de reserva de propriedade</p><p>Os produtos permanecem propriedade da Empresa até ao pagamento integral do preço.</p><p>Artigo 8: Condições de entrega</p><p>Os produtos são entregues na morada de entrega indicada no momento da encomenda, dentro do prazo indicado. Estes prazos não incluem o tempo de preparação da encomenda. Quando o Cliente encomenda vários produtos em simultâneo, estes podem ter prazos de entrega diferentes e ser entregues segundo as seguintes modalidades: entrega através de uma ou várias embalagens. Em caso de atraso no envio, deve ser apresentada uma reclamação para {companyEmail}. Em caso de entrega tardia, o Cliente tem a possibilidade de resolver o contrato nas condições e segundo os procedimentos previstos na lei de defesa do consumidor. O Vendedor procederá então ao reembolso do produto e dos portes. O Vendedor disponibiliza um contacto telefónico, indicado no e-mail de confirmação da encomenda, para o acompanhamento da encomenda. O Vendedor recorda que, quando o Cliente toma posse física dos produtos, os riscos de perda ou dano são transferidos para ele. Cabe ao Cliente comunicar à transportadora quaisquer reservas sobre o produto entregue.</p><p>Artigo 9: Disponibilidade e apresentação</p><p>Em caso de indisponibilidade de um artigo por um período superior a 30 dias úteis, o Cliente será imediatamente avisado dos atrasos de entrega previsíveis e a encomenda deste artigo poderá ser cancelada mediante simples pedido. O Cliente poderá então pedir um crédito ou o reembolso total e o cancelamento da encomenda.</p><p>Artigo 10: Pagamento</p><p>O pagamento é devido imediatamente no momento da encomenda, incluindo para produtos em pré-venda. O Cliente pode efetuar o pagamento por cartão de crédito ou cheque bancário. Os cartões emitidos por bancos domiciliados fora de Portugal devem ser cartões bancários internacionais (Mastercard ou Visa). O pagamento online seguro por cartão bancário é efetuado pelo nosso prestador de pagamentos. As informações transmitidas são encriptadas de acordo com as práticas padrão e não podem ser lidas durante a transmissão em rede. Assim que o pagamento é iniciado pelo Cliente, a transação é debitada imediatamente após a verificação das informações. Em conformidade com as disposições legais em matéria de pagamentos, o compromisso de pagar por cartão é irrevogável. Ao comunicar os seus dados bancários no momento da venda, o Cliente autoriza o Vendedor a debitar o seu cartão pelo montante do preço indicado. O Cliente confirma ser o titular legal do cartão a debitar e estar legalmente autorizado a utilizá-lo. Em caso de erro ou impossibilidade de debitar o cartão, a Venda é imediatamente cancelada de pleno direito e a encomenda é anulada.</p><p>Artigo 11: Prazo de livre resolução</p><p>Em conformidade com a lei portuguesa de defesa do consumidor, o Comprador tem o direito de resolver o contrato sem indicar qualquer motivo, no prazo de catorze (14) dias a contar da data de receção da sua encomenda. O direito de livre resolução pode ser exercido contactando a Empresa da seguinte forma: apresentando uma reclamação para {companyEmail}. Informamos os Clientes de que, nos termos da lei, este direito de livre resolução não pode ser exercido relativamente a artigos cujo processo de fabrico ou de entrega esteja em curso. Em caso de exercício do direito de livre resolução dentro do prazo acima mencionado, o preço do(s) produto(s) comprado(s) e os portes serão reembolsados, ficando os custos de devolução a cargo do Cliente. Os produtos devem ser devolvidos no seu estado original e completos (embalagem, acessórios, instruções, etc.); se possível, devem ser acompanhados de uma cópia do comprovativo de compra. Em conformidade com as disposições legais, pode pedir o formulário normalizado de livre resolução através de {companyEmail}. Procedimento de reembolso: o procedimento de reembolso pode ser efetuado após uma análise do(s) produto(s) comprado(s); mais informações apresentando uma reclamação para {companyEmail}</p><p>Artigo 12: Garantias</p><p>Em conformidade com a lei, o Vendedor assume as seguintes garantias: de conformidade e relativas aos defeitos ocultos dos produtos. O Vendedor reembolsará o comprador ou trocará os produtos aparentemente defeituosos ou que não correspondam à encomenda efetuada. O pedido de reembolso deve ser feito da seguinte forma: apresentando uma reclamação para {companyEmail}<br>O Vendedor recorda ao consumidor que: - dispõe de um prazo de 2 anos a contar da entrega dos bens para agir junto do Vendedor - pode optar entre a substituição ou a reparação dos bens, nas condições acima estabelecidas. que está dispensado de provar a existência da falta de conformidade dos bens durante os seis meses seguintes à entrega dos bens. - que, exceto para bens usados, este prazo é alargado para 24 meses a partir de 18 de março de 2016 - que o consumidor pode também invocar a garantia contra os defeitos ocultos da coisa vendida e, neste caso, pode optar entre a resolução da venda ou uma redução do preço de venda. Garantias adicionais: _ (descreva as suas garantias adicionais)</p><p>Artigo 13: Reclamações e mediação</p><p>Se necessário, o Comprador pode apresentar qualquer reclamação contactando a empresa através de uma reclamação para {companyEmail}. Em conformidade com as disposições da lei portuguesa de defesa do consumidor, o consumidor é informado de que pode recorrer a um mediador de consumo nas condições previstas. Em caso de insucesso da reclamação junto do apoio ao cliente do Vendedor, ou na ausência de resposta no prazo de dois meses, o consumidor pode submeter o litígio a um mediador, que procurará de forma independente aproximar as partes para obter uma solução amigável.</p><p>Artigo 14: Resolução do contrato</p><p>A encomenda pode ser cancelada pelo comprador nos seguintes casos: - entrega de um produto que não corresponda às características da encomenda; - entrega para além do prazo fixado no momento da encomenda ou, na falta de data, no prazo de trinta dias após o pagamento; - aumento de preço injustificado ou alteração do produto. Nestes casos, o comprador pode exigir o reembolso do sinal pago, acrescido de juros calculados à taxa legal a partir da data de cobrança do sinal.</p><p>Artigo 15: Direitos de propriedade intelectual</p><p>As marcas, nomes de domínio, produtos, software, imagens, vídeos, textos ou, de forma mais geral, quaisquer informações sujeitas a direitos de propriedade intelectual são e permanecem propriedade exclusiva do vendedor. Nenhum direito de propriedade intelectual é transferido através destas CGV. Qualquer reprodução, alteração ou utilização total ou parcial destes bens, por qualquer motivo, é estritamente proibida.</p><p>Artigo 16: Força maior</p><p>O cumprimento das obrigações do vendedor ao abrigo do presente contrato fica suspenso em caso de ocorrência de um caso fortuito ou de força maior que impeça a execução do contrato. O vendedor informará o cliente da ocorrência de tal evento o mais rapidamente possível.</p><p>Artigo 17: Invalidade e alteração do contrato</p><p>Se qualquer estipulação do presente contrato for anulada, essa nulidade não implicará a nulidade das restantes estipulações, que permanecerão em vigor entre as partes. Qualquer alteração contratual só é válida após acordo escrito e assinado pelas partes. Artigo 18: Proteção de dados pessoais Em conformidade com o Regulamento 2016/679 relativo à proteção das pessoas singulares no que diz respeito ao tratamento de dados pessoais, o Vendedor realiza um tratamento de dados pessoais que tem como finalidade a venda e a entrega dos produtos e serviços definidos neste contrato. O Comprador é informado dos seguintes elementos: - a identidade e os contactos do responsável pelo tratamento: o Vendedor, conforme indicado acima; - os contactos do encarregado da proteção de dados: …… - o fundamento jurídico do tratamento: execução do contrato - os destinatários ou categorias de destinatários dos dados pessoais: o responsável pelo tratamento, os seus departamentos de marketing, de segurança informática, de vendas e de entregas, subcontratantes e autoridades autorizadas - não está prevista qualquer transferência para fora da UE - o prazo de conservação dos dados: de acordo com a prescrição comercial - o titular dos dados tem o direito de pedir ao responsável o acesso, a retificação ou o apagamento dos dados pessoais e pode apresentar uma reclamação junto de uma autoridade de controlo - as informações pedidas no momento da encomenda são necessárias para a faturação e a entrega dos bens encomendados. Não é realizada qualquer decisão automatizada nem definição de perfis através do processo de encomenda.</p><p>Artigo 18: Lei aplicável e cláusulas</p><p>Todas as cláusulas contidas nestas condições gerais de venda, bem como todas as operações de compra e venda nelas referidas, estão sujeitas à lei portuguesa. A nulidade de uma cláusula contratual não implica a nulidade destas condições gerais de venda.</p><p>Artigo 19: Informação do consumidor</p><p>Para efeitos de informação do consumidor, reproduzem-se abaixo as disposições do código civil e da lei de defesa do consumidor: Código Civil: O vendedor está obrigado pela garantia dos defeitos ocultos da coisa vendida que a tornem imprópria para o fim a que se destina, ou que diminuam de tal forma a sua utilização que o comprador não a teria adquirido, ou teria pago um preço inferior, se os tivesse conhecido. Código Civil: A ação resultante dos defeitos deve ser intentada pelo comprador no prazo de dois anos a contar da descoberta do defeito.<br>Lei de defesa do consumidor: O vendedor entrega bens conformes com o contrato e é responsável por qualquer falta de conformidade existente no momento da entrega. É também responsável pelas faltas de conformidade resultantes da embalagem, das instruções de montagem ou da instalação, quando estas lhe tenham sido atribuídas pelo contrato ou tenham sido realizadas sob a sua responsabilidade.<br>Lei de defesa do consumidor: O bem é conforme com o contrato: 1.º Se for adequado ao uso habitualmente esperado de um bem semelhante: - se corresponder à descrição dada pelo vendedor e possuir as qualidades que este apresentou ao comprador sob a forma de amostra ou modelo; - se possuir as qualidades que um comprador pode legitimamente esperar, tendo em conta as declarações públicas do vendedor, do produtor ou do seu representante, nomeadamente na publicidade ou na rotulagem; 2.º Ou se possuir as características definidas por acordo entre as partes ou for adequado a qualquer uso especial pretendido pelo comprador<br>Lei de defesa do consumidor: A ação resultante da falta de conformidade prescreve no prazo de dois anos a contar da entrega dos bens.<br>Lei de defesa do consumidor: Quando o comprador pede ao vendedor, durante a vigência da garantia comercial concedida no momento da aquisição ou da reparação de um bem móvel, uma reparação coberta pela garantia, qualquer período de imobilização de, pelo menos, sete dias é acrescentado à duração da garantia ainda em curso. Este período conta a partir da data do pedido do comprador ou do momento em que o artigo é disponibilizado para reparação, consoante o que ocorrer mais tarde.</p><p>&nbsp;</p>"
+    }
+  },
+  "Maintenance": {
+    "metaTitle": "Manutenção programada",
+    "banner": "Manutenção programada em curso",
+    "title": "Voltamos já",
+    "message": "A nossa loja está temporariamente fechada para manutenção programada. Estamos a trabalhar para melhorar ainda mais a sua experiência de compra e voltaremos em breve. Obrigado pela sua paciência.",
+    "expectedBack": "Regresso previsto:",
+    "refreshNote": "Esta página é atualizada automaticamente.",
+    "refreshButton": "Atualizar",
+    "contactTitle": "Precisa de ajuda entretanto?",
+    "contactText": "A nossa equipa de apoio ao cliente terá todo o gosto em ajudar. Escreva-nos para",
+    "followUs": "Siga-nos"
+  },
+  "StoreUnavailable": {
+    "metaTitle": "Loja temporariamente indisponível",
+    "title": "A nossa loja abrirá em breve",
+    "message": "Estamos a preparar tudo. Volte daqui a pouco.",
+    "retry": "Tentar novamente",
+    "contact": "Precisa de ajuda? Escreva-nos para"
+  }
+}

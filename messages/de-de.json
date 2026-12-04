@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Kostenlose Lieferung bei Bestellungen über 70€. Verpassen Sie nicht den Rabatt."
+      "alert": "Kostenlose Lieferung ab einem Einkaufswert von 60€"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "Neue Weihnachts-Pyjamas {year} Kollektion hier"
+      "alert": "Erhalten Sie 10 % Willkommensrabatt mit dem Gutscheincode <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,11 +21,11 @@
         "women": "Damenmode verfügbar"
       },
       "IconMenu": {
-        "Account": "Konto",
-        "Search": "Suche",
+        "Account": "Mein Account",
+        "Search": "Ein Produkt suchen...",
         "Wishlist": "Wunschliste",
         "Cart": "Warenkorb",
-        "Help": "Hilfe",
+        "Help": "Hilfe bekommen",
         "Order": "Bestellen"
       },
       "MobileMenu": {
@@ -44,7 +44,7 @@
       "shortdescription": "Tauchen Sie in das Projekt ein und kaufen Sie fantastische Pyjamas und originelle Kleidung für Weihnachten und die Wintersaison von Hecten",
       "button": "Jetzt einkaufen",
       "imageAlt": "Grün-rote gestrickte Weihnachtsfäustlinge und Mütze mit Geschenkbox und Zuckerstangen",
-      "marketingText": "Routinen-Schöpfer",
+      "marketingText": "Ersteller von Routinen",
       "discover": "Produkte entdecken"
     },
     "Timer": {
@@ -70,7 +70,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Kostenlose Lieferung für Bestellungen über 70€",
+        "heading": "Kostenlose Lieferung für Bestellungen über 60€",
         "brief": "\"Kostenloser Versand bei jeder Bestellung. Nicht zufrieden? Senden Sie es an uns zurück.\""
       },
       "card2": {
@@ -115,12 +115,12 @@
       "viewAll": "Alle anzeigen"
     },
     "Audience": {
-      "menTitle": "Herren",
-      "menText": "Für Sie studieren wir das männliche Denken und seine Vorlieben, um Ihnen Produkte zu bieten, die auf mehr Einfachheit und Komfort im Alltag setzen",
-      "menCta": "Herrenprodukte kaufen",
-      "womenTitle": "Damen",
-      "womenText": "Für Sie haben wir die Entscheidungen und Gewohnheiten von Frauen im Alltag beobachtet, um Ihnen Produkte anzubieten, die Sie lange und in jedem Moment begleiten",
-      "womenCta": "Damenprodukte kaufen",
+      "menTitle": "Männer",
+      "menText": "Für Sie studieren wir das männliche Denken und seine Vorlieben, um Ihnen Produkte anzubieten, die sich für mehr Einfachheit und Komfort in Ihrem Alltag entscheiden.",
+      "menCta": "Kulturbeutel für Männer ansehen",
+      "womenTitle": "Frauen",
+      "womenText": "Für Sie haben wir die Entscheidungen und Gewohnheiten von Frauen in ihrem Alltag beobachtet, um Ihnen Produkte vorzuschlagen, die Sie lange und in jedem Moment begleiten werden.",
+      "womenCta": "Kulturbeutel für Frauen ansehen",
       "kidTitle": "Kinder",
       "kidText": "Für sie entwickeln wir vielseitige, verspielte und robuste Produkte, die sie auf dem Weg zu ihren Träumen begleiten und ihre Entwicklung und Kreativität fördern",
       "kidCta": "Kinderprodukte kaufen",
@@ -137,19 +137,19 @@
       "next": "Nächste Kategorien"
     },
     "StayFocus": {
-      "storyTitleLine1": "Geschichte schaut man nicht an,",
-      "storyTitleLine2": "man schreibt sie",
-      "storyText": "Produkte, die Sie im Alltag begleiten. Ein junges Team, das Produkte entwickelt, die Ihre Werte respektieren.",
+      "storyTitleLine1": "Geschichte kann man nicht betrachten,",
+      "storyTitleLine2": "sie wird erschaffen",
+      "storyText": "Produkte, die hergestellt werden, um Sie in Ihrem Alltag zu begleiten. Ein junges Team, das sich bemüht, Produkte zu schaffen, die Ihre Werte respektieren.",
       "brand": "Stay Focus®",
       "brandTagline": "Ihr Moment, Ihre Routine",
       "uniqueTitle": "Einzigartig",
-      "uniqueText": "Genießen Sie eine angenehme Routine mit Produkten, die Sie bei Ihren täglichen Herausforderungen begleiten",
+      "uniqueText": "Genießen Sie eine angenehme Routine mit Produkten, die Sie bei Ihren täglichen Herausforderungen begleiten.",
       "uniqueTag": "Ihre Routine",
       "simpleTitle": "Einfach",
-      "simpleText": "Genießen Sie die Einfachheit und den Komfort unserer Produkte und starten Sie entspannt in den Tag",
+      "simpleText": "Genießen Sie die Einfachheit und den Komfort unserer Produkte, gehen Sie Ihren Tag entspannt an.",
       "simpleTag": "Ihr Moment",
       "modernTitle": "Modern",
-      "modernText": "Ihr Wohlbefinden mit verspielten, modernen Designprodukten",
+      "modernText": "Ihr Wohlbefinden mit spielerischen und modernen Designprodukten.",
       "modernTag": "Ihr Stil"
     },
     "ProductCarousel": {
@@ -157,7 +157,7 @@
       "next": "Nächste Produkte"
     },
     "NewArrivals": {
-      "title": "Die Neuheiten"
+      "title": "Die neuesten Ergänzungen"
     }
   },
   "Footer": {
@@ -215,16 +215,16 @@
       "txt5": "werden uns bald bei Ihnen melden.",
       "successMessage": "Danke, dass Sie sich für den Newsletter angemeldet haben! Wir werden uns bald bei Ihnen melden.",
       "Placeholder": "Ihre E-Mail",
-      "title": "Abonniere unseren Newsletter",
-      "text": "Erhalte 10 % extra auf deine erste Bestellung",
+      "title": "Dem Newsletter beitreten",
+      "text": "Erhalten Sie 10% zusätzlich auf Ihre erste Bestellung",
       "emailLabel": "E-Mail",
-      "emailPlaceholder": "Deine E-Mail",
+      "emailPlaceholder": "Ihre E-Mail",
       "signUp": "Anmelden"
     },
     "Reassurance": {
-      "service": "Reaktiver, menschlicher Kundenservice 24/7",
-      "shipping": "Schneller Versand in 48 Stunden mit detaillierter Sendungsverfolgung",
-      "returns": "Kostenlose, einfache und schnelle Rücksendung innerhalb von 24 Stunden",
+      "service": "Menschlicher und reaktionsschneller Kundenservice rund um die Uhr",
+      "shipping": "Schnelle Sendungen innerhalb von 48 Stunden mit detaillierter Nachverfolgung",
+      "returns": "Kostenlose, einfache und schnelle Rücksendungen innerhalb von 24 Stunden",
       "instalments": "Ratenzahlung möglich"
     },
     "Columns": {
@@ -232,23 +232,24 @@
       "viewBasket": "Meinen Warenkorb ansehen",
       "seeWishlist": "Meine Wunschliste ansehen",
       "finalizeOrder": "Meine Bestellung abschließen",
+      "bestProducts": "Unsere besten Produkte",
       "help": "Hilfe",
       "customerService": "Kundenservice",
-      "trackOrder": "Meine Bestellung verfolgen",
+      "trackOrder": "Bestellung verfolgen",
       "delivery": "Lieferung und Rücksendung",
       "termsDelivery": "Lieferbedingungen",
-      "returns": "Rücksendungen und Erstattungen"
+      "returns": "Rückgabe und Erstattung"
     },
     "Legal": {
       "customerService": "Kundenservice",
       "contactUs": "Kontakt",
-      "changeCountry": "Land ändern",
-      "tagline": "Wir verbessern die Routine von Tausenden Männern und Frauen",
-      "termsOfUse": "Nutzungsbedingungen",
-      "privacy": "Datenschutzerklärung",
-      "termsSale": "Allgemeine Verkaufsbedingungen",
+      "changeCountry": "Land wechseln",
+      "tagline": "Wir verbessern die Routinen von Tausenden von Männern und Frauen.",
+      "termsOfUse": "Rechtliche Hinweise",
+      "privacy": "Datenschutzrichtlinie",
+      "termsSale": "Allgemeine Geschäftsbedingungen",
       "rights": "Hecten. Alle Rechte vorbehalten.",
-      "secure": "Deine Zahlungen sind sicher"
+      "secure": "Ihre Zahlungen sind sicher"
     }
   },
   "Metadata": {
@@ -257,8 +258,8 @@
       "description": "Seite nicht gefunden"
     },
     "Home": {
-      "title": "Startseite - Hecten",
-      "description": "Tauchen Sie in das Projekt ein und kaufen Sie fantastische Pyjamas und originelle Kleidung für Weihnachten und diese Wintersaison bei Hecten"
+      "title": "Hecten - Ersteller von Routinen",
+      "description": "Entdecken Sie die Hecten-Produkte zur Verbesserung Ihrer täglichen Toilettenroutine und Ihres Komforts zu Hause oder anderswo. Entwickelt, um Ihnen zu gefallen."
     },
     "Checkout": {
       "title": "Kasse - Hecten",
@@ -312,9 +313,9 @@
       "title": "Bestellung bestätigt - Hecten",
       "description": "Ihr Kauf war erfolgreich."
     },
-    "AllPyjamas": {
-      "title": "Weihnachtspyjamas - Hecten",
-      "description": "Mach beim Projekt mit und kaufe tolle Pyjamas und originelle Kleidung für Weihnachten und die Wintersaison bei Hecten"
+    "Products": {
+      "title": "Produkte - Hecten",
+      "description": "Entdecken Sie alle Hecten-Produkte: Kulturbeutel, Organizer und Accessoires, um Ihre Routinen zu gestalten und beizubehalten."
     },
     "CustomerService": {
       "title": "Kundenservice - Hecten",
@@ -365,7 +366,7 @@
     },
     "Breadcrumbs": {
       "home": "Startseite",
-      "shop": "Shop"
+      "products": "Produkte"
     },
     "thumbnailAlt": "Vorschaubild",
     "GeoSuggestion": {
@@ -834,7 +835,7 @@
       "weight": "Gewicht",
       "dimensions": "Abmessungen",
       "shippingBullet1": "Versand Ihrer Bestellung in weniger als 24 Stunden von Montag bis Samstag (außer an Feiertagen)",
-      "shippingBullet2": "Kostenlose 12-tägige Lieferung mit Sendungsverfolgung ab 70€ Einkaufswert (zu Hause)",
+      "shippingBullet2": "Kostenlose 12-tägige Lieferung mit Sendungsverfolgung ab 60€ Einkaufswert (zu Hause)",
       "shippingBullet3": "Standard verfolgte Lieferung 10 Tage für 5,90€ (zu Hause)",
       "shippingBullet4": "Verfolgen Sie Ihr Paket einfach per E-Mail und auf der Website",
       "sizeGuideDescription": "Unsere Pyjamas haben einen elastischen Bund und passen unabhängig von Ihrem Taillenumfang gut. Unsicher? Kontaktieren Sie uns.",
@@ -888,7 +889,7 @@
       "title": "Garantien",
       "item1": "Kostenloser Umtausch 14 Tage nach Lieferung",
       "item2": "Versand nach Hause ab dem nächsten Tag",
-      "item3": "Kostenlose Sendungsverfolgung ab 70€ Bestellwert",
+      "item3": "Kostenlose Sendungsverfolgung ab 60€ Bestellwert",
       "item4": "Zahlung in 4 Raten mit PayPal",
       "item5": "Doppelte Qualitätskontrolle"
     }

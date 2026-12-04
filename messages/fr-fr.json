@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Livraison gratuite pour les commandes de plus de 75 €. Ne manquez pas la réduction."
+      "alert": "Livraison offerte à partir de 60€ d’achat"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "Nouvelle collection de pyjamas de Noël {year} ici"
+      "alert": "Obtenez 10% de réduction de bienvenue avec le code promo <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,11 +21,11 @@
         "women": "taille femme disponible"
       },
       "IconMenu": {
-        "Account": "Compte",
-        "Search": "Recherche",
+        "Account": "Mon compte",
+        "Search": "Rechercher un produit...",
         "Wishlist": "Liste de souhaits",
         "Cart": "Panier",
-        "Help": "Aide",
+        "Help": "Obtenir de l’aide",
         "Order": "Commander"
       },
       "MobileMenu": {
@@ -70,7 +70,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Livraison gratuite pour les commandes de plus de 65 £",
+        "heading": "Livraison gratuite pour les commandes de plus de 60€",
         "brief": " \"Profitez de la livraison standard offerte sur chaque commande. Vous n'aimez pas ? Renvoyez-le-nous.\""
       },
       "card2": {
@@ -115,12 +115,12 @@
       "viewAll": "Tout voir"
     },
     "Audience": {
-      "menTitle": "Homme",
+      "menTitle": "Hommes",
       "menText": "Pour vous nous étudions la pensée masculine et ses goûts afin de vous offrir des produits qui optent pour plus de simplicité et de confort dans votre quotidien",
-      "menCta": "Acheter les produits hommes",
-      "womenTitle": "Femme",
+      "menCta": "Voir les trousses de toilette homme",
+      "womenTitle": "Femmes",
       "womenText": "Pour vous nous avons observé les choix et les habitudes féminines dans leur quotidien pour vous proposer des produits qui vous accompagneront longtemps et dans chacun de vos instants",
-      "womenCta": "Acheter les produits femmes",
+      "womenCta": "Voir les trousses de toilette femme",
       "kidTitle": "Enfant",
       "kidText": "Pour eux nous créons des produits polyvalents, ludiques et résistants afin de les accompagner vers leurs rêves et les soutenir dans leur développement et leur créativité",
       "kidCta": "Acheter les produits enfants",
@@ -149,7 +149,7 @@
       "simpleText": "Appréciez la simplicité et le confort d’utilisation de nos produits, abordez votre journée avec détente",
       "simpleTag": "Votre moment",
       "modernTitle": "Moderne",
-      "modernText": "Votre bien-être avec des produits design, ludiques et modernes",
+      "modernText": "Votre bien être avec des produits design, ludiques et modernes",
       "modernTag": "Votre style"
     },
     "ProductCarousel": {
@@ -157,7 +157,7 @@
       "next": "Produits suivants"
     },
     "NewArrivals": {
-      "title": "Les petits nouveaux"
+      "title": "Les derniers ajouts"
     }
   },
   "Footer": {
@@ -215,36 +215,37 @@
       "txt5": "vous contacterons bientôt.",
       "successMessage": "Merci pour votre inscription à la newsletter ! Nous vous contacterons bientôt.",
       "Placeholder": "Votre e-mail",
-      "title": "Inscrivez-vous à notre newsletter",
-      "text": "Obtenez 10 % supplémentaires sur votre première commande",
+      "title": "Rejoindre la newsletter",
+      "text": "Obtenez 10% en plus sur votre première commande",
       "emailLabel": "E-mail",
       "emailPlaceholder": "Votre e-mail",
       "signUp": "S'inscrire"
     },
     "Reassurance": {
-      "service": "Service client humain et réactif 24h/24 et 7j/7",
-      "shipping": "Livraison rapide en 48 h avec suivi détaillé",
-      "returns": "Retours gratuits, simples et rapides sous 24 h",
+      "service": "Service client humain et réactif 24h/7j",
+      "shipping": "Envois rapides en 48h avec suivi détaillé",
+      "returns": "Retours gratuits, simples et rapides sous 24h",
       "instalments": "Paiement en plusieurs fois disponible"
     },
     "Columns": {
       "usefulLinks": "Liens utiles",
       "viewBasket": "Voir mon panier",
-      "seeWishlist": "Voir ma liste d'envies",
+      "seeWishlist": "Voir ma wishlist",
       "finalizeOrder": "Finaliser ma commande",
+      "bestProducts": "Nos meilleurs produits",
       "help": "Aide",
       "customerService": "Service client",
       "trackOrder": "Suivre ma commande",
-      "delivery": "Livraison et retours",
+      "delivery": "Livraison et retour",
       "termsDelivery": "Conditions de livraison",
-      "returns": "Retours et remboursements"
+      "returns": "Retour et remboursement"
     },
     "Legal": {
       "customerService": "Service client",
-      "contactUs": "Nous contacter",
+      "contactUs": "Contacter",
       "changeCountry": "Changer de pays",
-      "tagline": "Nous améliorons le quotidien de milliers d'hommes et de femmes",
-      "termsOfUse": "Conditions d'utilisation",
+      "tagline": "Nous améliorons les routines de milliers d’hommes et de femmes",
+      "termsOfUse": "Mentions légales",
       "privacy": "Politique de confidentialité",
       "termsSale": "Conditions générales de vente",
       "rights": "Hecten. Tous droits réservés.",
@@ -257,8 +258,8 @@
       "description": "Page introuvable"
     },
     "Home": {
-      "title": "Accueil - Hecten",
-      "description": "Entrez dans le projet et achetez de superbes pyjamas et des vêtements originaux pour Noël et la saison hivernale chez Hecten"
+      "title": "Hecten - Créateur de routines",
+      "description": "Découvrez les produits Hecten pour améliorer vos routines toilette quotidiennes et votre confort chez vous ou ailleurs. Étudiés pour vous plaire."
     },
     "Checkout": {
       "title": "Paiement - Hecten",
@@ -312,9 +313,9 @@
       "title": "Commande confirmée - Hecten",
       "description": "Votre achat a été effectué avec succès."
     },
-    "AllPyjamas": {
-      "title": "Pyjamas de Noël - Hecten",
-      "description": "Participez au projet et achetez de superbes pyjamas et des vêtements originaux pour Noël et cette saison hivernale chez Hecten"
+    "Products": {
+      "title": "Produits - Hecten",
+      "description": "Découvrez tous les produits Hecten : trousses de toilette, organiseurs et accessoires pour créer et garder vos routines."
     },
     "CustomerService": {
       "title": "Service client - Hecten",
@@ -365,7 +366,7 @@
     },
     "Breadcrumbs": {
       "home": "Accueil",
-      "shop": "Boutique"
+      "products": "Produits"
     },
     "thumbnailAlt": "Vignette",
     "GeoSuggestion": {
@@ -834,8 +835,8 @@
       "weight": "Poids",
       "dimensions": "Dimensions",
       "shippingBullet1": "Expédition de votre commande en moins de 24 heures du lundi au samedi (hors jours fériés)",
-      "shippingBullet2": "Livraison avec suivi gratuite en 1 jour à partir de 70 € achats (à domicile)",
-      "shippingBullet3": "Livraison standard avec suivi 10 jours à 5 € (à domicile)",
+      "shippingBullet2": "Livraison avec suivi gratuite en 12 jours à partir de 60€ d’achat (à domicile)",
+      "shippingBullet3": "Livraison standard avec suivi 10 jours à 5,90€ (à domicile)",
       "shippingBullet4": "Suivez facilement votre colis par e-mail et sur le site Web",
       "sizeGuideDescription": "Nos pyjamas ont une taille élastique et vous iront bien quelle que soit votre morphologie. Un doute ? Contactez-nous.",
       "sizesSuffix": " tailles :",

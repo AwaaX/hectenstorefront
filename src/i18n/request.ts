@@ -8,7 +8,7 @@ export default getRequestConfig(async () => {
   const locale = cookieLocale || defaultLocale
 
   // Load messages with fallback support
-  // e.g., de-at falls back to de-de, then en-gb
+  // e.g., de-at falls back to de-de, then the default locale
   let messages
   const messageFallbacks = [locale]
 

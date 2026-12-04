@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Envío gratis en pedidos superiores a 70€. No te pierdas el descuento."
+      "alert": "Envío gratuito para pedidos superiores a 60€"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "Nueva colección de Pijamas de Navidad {year} aquí"
+      "alert": "Consigue un 10 % de descuento de bienvenida con el código promocional <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,11 +21,11 @@
         "women": "talla de mujer disponible"
       },
       "IconMenu": {
-        "Account": "Cuenta",
-        "Search": "Buscar",
+        "Account": "Mi cuenta",
+        "Search": "Buscar un producto...",
         "Wishlist": "Lista de deseos",
         "Cart": "Carrito",
-        "Help": "Ayuda",
+        "Help": "Obtener ayuda",
         "Order": "Pedir"
       },
       "MobileMenu": {
@@ -70,7 +70,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Envío gratis para pedidos superiores a 70€",
+        "heading": "Envío gratis para pedidos superiores a 60€",
         "brief": "\"Obtén envío terrestre gratuito en cada pedido. ¿No te encanta? Devuélvenoslo.\""
       },
       "card2": {
@@ -115,12 +115,12 @@
       "viewAll": "Ver todo"
     },
     "Audience": {
-      "menTitle": "Hombre",
-      "menText": "Para ti estudiamos la mentalidad masculina y sus gustos para ofrecerte productos que apuestan por más sencillez y comodidad en tu día a día",
-      "menCta": "Comprar productos para hombre",
-      "womenTitle": "Mujer",
-      "womenText": "Para ti hemos observado las elecciones y los hábitos femeninos en el día a día para ofrecerte productos que te acompañarán durante mucho tiempo y en cada uno de tus momentos",
-      "womenCta": "Comprar productos para mujer",
+      "menTitle": "Hombres",
+      "menText": "Estudiamos el pensamiento y los gustos de los hombres para ofrecerles productos que les hagan la vida cotidiana más sencilla y cómoda.",
+      "menCta": "Ver neceseres para hombre",
+      "womenTitle": "Mujeres",
+      "womenText": "Para ti, hemos observado las elecciones y los hábitos de las mujeres en su vida cotidiana para ofrecerte productos que te acompañarán durante mucho tiempo y en cada momento de tu vida.",
+      "womenCta": "Ver neceseres para mujeres",
       "kidTitle": "Niños",
       "kidText": "Para ellos creamos productos versátiles, divertidos y resistentes para acompañarlos hacia sus sueños y apoyarlos en su desarrollo y su creatividad",
       "kidCta": "Comprar productos para niños",
@@ -137,27 +137,27 @@
       "next": "Categorías siguientes"
     },
     "StayFocus": {
-      "storyTitleLine1": "La Historia no se contempla,",
+      "storyTitleLine1": "La historia no es algo que se mira,",
       "storyTitleLine2": "se crea",
-      "storyText": "Productos fabricados para acompañarte en tu día a día. Un equipo joven que se esfuerza por crear productos que respeten tus valores.",
+      "storyText": "Productos hechos para apoyarte en tu vida diaria. Un equipo joven que se esfuerza por crear productos que respeten tus valores.",
       "brand": "Stay Focus®",
       "brandTagline": "Tu momento, tu rutina",
-      "uniqueTitle": "Única",
-      "uniqueText": "Disfruta de una rutina agradable con productos que te acompañarán en tus retos diarios",
-      "uniqueTag": "Tu rutina",
-      "simpleTitle": "Sencilla",
-      "simpleText": "Aprecia la sencillez y la comodidad de uso de nuestros productos y empieza el día con tranquilidad",
-      "simpleTag": "Tu momento",
-      "modernTitle": "Moderna",
-      "modernText": "Tu bienestar con productos de diseño, divertidos y modernos",
-      "modernTag": "Tu estilo"
+      "uniqueTitle": "Único",
+      "uniqueText": "Disfruta de una rutina agradable con productos que te ayudarán a superar tus retos diarios",
+      "uniqueTag": "Su rutina",
+      "simpleTitle": "Simple",
+      "simpleText": "Disfrute de la sencillez y facilidad de uso de nuestros productos y afronte su día de forma relajada.",
+      "simpleTag": "Su momento",
+      "modernTitle": "Moderno",
+      "modernText": "Tu bienestar con productos de diseño modernos y divertidos",
+      "modernTag": "Su estilo"
     },
     "ProductCarousel": {
       "previous": "Productos anteriores",
       "next": "Productos siguientes"
     },
     "NewArrivals": {
-      "title": "Las novedades"
+      "title": "Últimas incorporaciones"
     }
   },
   "Footer": {
@@ -214,41 +214,42 @@
       "txt4": "¡Gracias por suscribirte al boletín! Nos",
       "txt5": "pondremos en contacto pronto.",
       "successMessage": "¡Gracias por suscribirte al boletín! Nos pondremos en contacto pronto.",
-      "Placeholder": "Tu correo electrónico",
-      "title": "Suscríbete a nuestra newsletter",
-      "text": "Consigue un 10 % extra en tu primer pedido",
-      "emailLabel": "Correo electrónico",
-      "emailPlaceholder": "Tu correo electrónico",
-      "signUp": "Suscribirme"
+      "Placeholder": "Tu e-mail",
+      "title": "Únete al boletín",
+      "text": "Consigue un 10% extra en tu primer pedido",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "Tu e-mail",
+      "signUp": "Inscríbete"
     },
     "Reassurance": {
-      "service": "Atención al cliente humana y receptiva 24/7",
-      "shipping": "Envío rápido en 48 horas con seguimiento detallado",
-      "returns": "Devoluciones gratuitas, simples y rápidas en 24 horas",
-      "instalments": "Pago a plazos disponible"
+      "service": "Atención al cliente humano disponible las 7d/7",
+      "shipping": "Entrega rápida en 48 horas con seguimiento detallado",
+      "returns": "Devoluciones gratuitas, sencillas y rápidas en 24 horas",
+      "instalments": "El pago puede efectuarse a plazos en la caja"
     },
     "Columns": {
       "usefulLinks": "Enlaces útiles",
       "viewBasket": "Ver mi cesta",
       "seeWishlist": "Ver mi lista de deseos",
       "finalizeOrder": "Finalizar mi pedido",
+      "bestProducts": "Nuestros mejores productos",
       "help": "Ayuda",
       "customerService": "Atención al cliente",
       "trackOrder": "Seguir mi pedido",
-      "delivery": "Envíos y devoluciones",
-      "termsDelivery": "Condiciones de envío",
+      "delivery": "Entrega y devoluciones",
+      "termsDelivery": "Condiciones de entrega",
       "returns": "Devoluciones y reembolsos"
     },
     "Legal": {
       "customerService": "Atención al cliente",
-      "contactUs": "Contáctanos",
-      "changeCountry": "Cambia tu país",
-      "tagline": "Mejoramos la rutina de miles de hombres y mujeres",
-      "termsOfUse": "Condiciones de uso",
+      "contactUs": "Contacto",
+      "changeCountry": "Cambiar de país",
+      "tagline": "Mejoramos las rutinas de miles de hombres y mujeres",
+      "termsOfUse": "Información jurídica",
       "privacy": "Política de privacidad",
       "termsSale": "Condiciones generales de venta",
       "rights": "Hecten. Todos los derechos reservados.",
-      "secure": "Tus pagos son seguros"
+      "secure": "Sus pagos son seguros"
     }
   },
   "Metadata": {
@@ -257,8 +258,8 @@
       "description": "Página no encontrada"
     },
     "Home": {
-      "title": "Inicio - Hecten",
-      "description": "Únete al proyecto y compra increíbles pijamas y ropa original para Navidad y esta temporada de invierno en Hecten"
+      "title": "Hecten - Creador de rutinas",
+      "description": "Descubra los productos Hecten para mejorar su rutina diaria de aseo y su comodidad en casa o fuera de ella. Diseñados pensando en usted."
     },
     "Checkout": {
       "title": "Pago - Hecten",
@@ -312,9 +313,9 @@
       "title": "Pedido confirmado - Hecten",
       "description": "Tu compra se ha realizado correctamente."
     },
-    "AllPyjamas": {
-      "title": "Pijamas de Navidad - Hecten",
-      "description": "Únete al proyecto y compra pijamas increíbles y ropa original para la Navidad y esta temporada de invierno en Hecten"
+    "Products": {
+      "title": "Productos - Hecten",
+      "description": "Descubre todos los productos Hecten: neceseres, organizadores y accesorios para crear y mantener tus rutinas."
     },
     "CustomerService": {
       "title": "Servicio al cliente - Hecten",
@@ -365,7 +366,7 @@
     },
     "Breadcrumbs": {
       "home": "Inicio",
-      "shop": "Tienda"
+      "products": "Productos"
     },
     "thumbnailAlt": "Miniatura",
     "GeoSuggestion": {
@@ -834,7 +835,7 @@
       "weight": "Peso",
       "dimensions": "Dimensiones",
       "shippingBullet1": "Envío de tu pedido en menos de 24 horas de lunes a sábado (excepto festivos)",
-      "shippingBullet2": "Entrega gratuita con seguimiento de 12 días en compras a partir de 70€ (en casa)",
+      "shippingBullet2": "Entrega gratuita con seguimiento de 12 días en compras a partir de 60€ (en casa)",
       "shippingBullet3": "Entrega estándar con seguimiento 10 días por 5,90€ (en casa)",
       "shippingBullet4": "Rastree su paquete fácilmente por correo electrónico y en el sitio web",
       "sizeGuideDescription": "Nuestros pijamas tienen cintura elástica y te quedarán bien sea cual sea tu talla de cintura. ¿Tienes dudas? Contáctanos.",
@@ -888,7 +889,7 @@
       "title": "Garantías",
       "item1": "Cambios gratuitos 14 días después de la entrega",
       "item2": "Envío a domicilio desde el día siguiente",
-      "item3": "Envío con seguimiento gratis a partir de 70€",
+      "item3": "Envío con seguimiento gratis a partir de 60€",
       "item4": "Pago en 4 plazos con PayPal",
       "item5": "Doble control de calidad"
     }

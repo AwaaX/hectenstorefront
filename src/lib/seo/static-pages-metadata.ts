@@ -156,7 +156,7 @@ export async function generateStaticPageJsonLd(
   locale: string
 ) {
   const baseUrl = getSiteUrl()
-  const localePrefix = locale && locale !== "en-gb" ? `/${locale}` : ""
+  const localePrefix = locale ? `/${locale}` : ""
   const config = staticPageConfigs[pageType]
   const currentUrl = `${baseUrl}${localePrefix}${getLocalizedPath(config.pathKey, locale)}`
   const [{ title, description }, companyInfo] = await Promise.all([
@@ -177,7 +177,7 @@ export async function generateStaticPageJsonLd(
         description,
         isPartOf: { "@id": `${baseUrl}/#website` },
         about: { "@id": `${baseUrl}/#organization` },
-        inLanguage: locale || "en-gb",
+        inLanguage: locale || "fr-fr",
         dateModified: new Date().toISOString(),
       },
     ],

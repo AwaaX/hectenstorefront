@@ -36,7 +36,10 @@ export const listCategories = async (query?: Record<string, any>) => {
   // override the default field set below.
   const fields = query?.fields
     ? `${query.fields},${parentCustomTranslationFields}`
-    : `*category_children, *products.id, *parent_category, *parent_category.parent_category,*product_category_image,${customTranslationFields}`
+    : // No `*products.id`: the `*` pulls every product in full (~11 MB for 34
+      // categories), too big for the fetch cache, so each render re-downloaded
+      // it and sections using it streamed in seconds late. No caller reads it.
+      `*category_children, *parent_category, *parent_category.parent_category,*product_category_image,${customTranslationFields}`
 
   return sdk.client
     .fetch<{ product_categories: HttpTypes.StoreProductCategory[] }>(

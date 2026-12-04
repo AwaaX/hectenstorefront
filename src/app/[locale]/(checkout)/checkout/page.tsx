@@ -8,13 +8,53 @@ import CheckoutForm from "@modules/checkout/templates/checkout-form"
 import CheckoutSummary from "@modules/checkout/templates/checkout-summary"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 import { getLocalizedMetadata } from "@lib/util/metadata"
+import { getSiteUrl } from "@lib/util/env"
+import {
+  buildBreadcrumbJsonLd,
+  buildWebPageJsonLd,
+} from "@lib/util/jsonld-utils"
+import JsonLd from "@modules/common/components/json-ld"
 
+// Like hecten.com's checkout: not indexed, links still followed.
 export async function generateMetadata(): Promise<Metadata> {
-  return getLocalizedMetadata("Metadata.Checkout")
+  return {
+    ...(await getLocalizedMetadata("Metadata.Checkout")),
+    robots: { index: false, follow: true },
+  }
 }
 
-export default async function Checkout() {
+async function generateCheckoutJsonLd(locale: string) {
+  const baseUrl = getSiteUrl()
+  const [t, home] = await Promise.all([
+    getTranslations("Metadata.Checkout"),
+    getTranslations("Metadata.Home"),
+  ])
+  const homeUrl = `${baseUrl}/${locale}`
+  const url = `${homeUrl}/checkout` // same path in every locale
+  const name = t("title")
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...buildWebPageJsonLd(baseUrl, url, name, t("description"), locale),
+        "@type": "CheckoutPage",
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      buildBreadcrumbJsonLd(`${url}#breadcrumb`, [
+        { name: home("title"), url: homeUrl },
+        { name: name.replace(/\s+-\s+Hecten$/, ""), url },
+      ]),
+    ],
+  }
+}
+
+export default async function Checkout(props: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await props.params
   const cart = await retrieveCart()
 
   if (!cart) {
@@ -26,6 +66,7 @@ export default async function Checkout() {
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 py-6 small:py-10">
+      <JsonLd id="checkout-jsonld" data={await generateCheckoutJsonLd(locale)} />
       <AnalyticsEvent
         eventName="begin_checkout"
         ecommerce={checkoutAnalyticsPayload}

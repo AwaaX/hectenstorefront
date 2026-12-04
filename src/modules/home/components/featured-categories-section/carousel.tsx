@@ -12,7 +12,8 @@ export type FeaturedCategory = {
   segments: string[]
 }
 
-// Hecten's featured-category colours, used in turn behind each card
+// Hecten's featured-category colours, used in turn behind cards without an
+// image (a category's thumbnail, when set, is the card background instead)
 const CARD_COLORS = ["#0693e3", "#00d084", "#ff6900", "#9b51e0", "#fcb900"]
 
 const CategoryCard = ({
@@ -27,25 +28,33 @@ const CategoryCard = ({
 
   return (
     <article
-      className="relative flex flex-col items-center justify-center gap-y-4 h-[500px] px-12 py-10 text-white text-center"
-      style={{ backgroundColor: color }}
+      className="relative isolate flex flex-col items-center justify-center gap-y-6 h-[500px] px-12 py-10 overflow-hidden text-white text-center"
+      style={category.thumbnail ? undefined : { backgroundColor: color }}
     >
-      {/* 30% black dim, as on Hecten */}
-      <div aria-hidden className="absolute inset-0 bg-black/30" />
-      <h3 className="relative text-[24px] leading-[30px] font-semibold">
-        {category.name}
-      </h3>
-      {category.thumbnail && (
-        <div className="relative w-full max-w-[260px] aspect-square">
+      {category.thumbnail ? (
+        <>
+          {/* The category image fills the card, with a dim plus a darker
+              centre so the name and button read on any photo */}
           <Image
             src={category.thumbnail}
             alt=""
             fill
             unoptimized
-            className="object-contain"
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 85vw"
+            className="-z-10 object-cover"
           />
-        </div>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-black/35 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0)_70%)]"
+          />
+        </>
+      ) : (
+        // No image: the rotating colour with a 30% black dim, as on Hecten
+        <div aria-hidden className="absolute inset-0 -z-10 bg-black/30" />
       )}
+      <h3 className="text-[24px] leading-[30px] font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
+        {category.name}
+      </h3>
       <button
         type="button"
         onClick={() =>
@@ -54,7 +63,7 @@ const CategoryCard = ({
             params: { category: category.segments },
           })
         }
-        className="relative px-[23.328px] py-[12.672px] rounded-full bg-[#32373c] font-[system-ui] text-[16px] leading-[24px] text-white hover:bg-black duration-300"
+        className="px-[23.328px] py-[12.672px] rounded-full bg-[#32373c] font-[system-ui] text-[16px] leading-[24px] text-white shadow-[0_4px_14px_rgba(0,0,0,0.3)] hover:bg-black duration-300"
       >
         {t("shop")}
       </button>

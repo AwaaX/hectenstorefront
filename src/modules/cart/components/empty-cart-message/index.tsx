@@ -18,7 +18,7 @@ const EmptyCartMessage = async () => {
 
       {/* CTA Button */}
       <LocalizedClientLink
-        href={"/shop"}
+        href={"/products"}
         className="inline-flex items-center justify-center h-[52px] px-11 mt-10 rounded-[6px] bg-[#ef7a4c] hover:bg-[#e2683a] text-[17px] font-semibold text-white duration-200"
       >
         {t("cta")}

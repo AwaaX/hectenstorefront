@@ -41,7 +41,7 @@ const Hero = async () => {
         </p>
 
         <LocalizedClientLink
-          href="/shop"
+          href="/products"
           className="inline-flex items-center h-[51px] px-[23.328px] border border-[#333] rounded-full text-[16px] leading-[24px] underline hover:bg-black hover:text-white duration-300"
         >
           {t("discover")}

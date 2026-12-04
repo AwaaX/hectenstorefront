@@ -98,7 +98,7 @@ export interface SitemapIndexEntry {
  * Configuration for a single route type in sitemap
  */
 export interface RouteConfig {
-  /** The path pattern (e.g., "/shop" for "/products/[handle]") */
+  /** The path pattern (e.g., "/products" for "/products/[handle]") */
   path: string
   /** Priority in sitemap (0.0-1.0) */
   priority: Priority

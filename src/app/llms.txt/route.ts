@@ -25,16 +25,12 @@ export async function GET(request: NextRequest) {
 
 The main site includes pricing information within product listings, showcasing various holiday apparel options.
 
-- **United Kingdom**: ${baseUrl}/en-gb/christmas-pyjamas/
 - **United States**: ${baseUrl}/en-us/christmas-pajamas/
 - **España**: ${baseUrl}/es-es/pijamas-navidenas/
 - **Italia**: ${baseUrl}/it-it/pigiami-natalizi/
-- **Ireland**: ${baseUrl}/en-ie/christmas-pajamas/
 - **Deutschland**: ${baseUrl}/de-de/weihnachtspyjama/
 - **Nederland**: ${baseUrl}/nl-nl/kerst-pyjama/
 - **Svenska**: ${baseUrl}/sv-se/julpyjamas/
-- **Canada**: ${baseUrl}/en-ca/christmas-pajamas/
-- **Australia**: ${baseUrl}/en-au/christmas-pajamas/
 
 ## Conversion and Offers
 

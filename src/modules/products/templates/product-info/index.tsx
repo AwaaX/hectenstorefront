@@ -12,7 +12,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
       <div className="flex flex-col gap-y-4  mx-auto">
         {product.collection && (
           <LocalizedClientLink
-            href="/shop"
+            href="/products"
             className="text-medium text-ui-fg-muted hover:text-ui-fg-subtle"
           >
             {product.collection.title}

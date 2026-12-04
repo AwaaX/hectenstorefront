@@ -3,7 +3,7 @@
 import { getProductReviews } from "../../../../lib/data/products"
 import { Star, StarSolid } from "@medusajs/icons"
 import { StoreProductReview } from "../../../../types/global"
-import { Button, Heading } from "@medusajs/ui"
+import { Heading } from "@medusajs/ui"
 import { useTranslations } from "next-intl"
 import { useState, useEffect } from "react"
 import ProductReviewsForm from "./form"
@@ -43,27 +43,30 @@ export default function ProductReviews({ productId, inline = false }: ProductRev
     })
   }, [page])
 
+  // Hecten theme: semibold title, orange/grey stars, #494949 body, light
+  // divider, author in small grey text.
   function Review({ review }: { review: StoreProductReview }) {
     return (
-      <div className="flex flex-col gap-y-2 text-base-regular text-ui-fg-base">
-        <div className="flex gap-x-2 items-center">
-          {review.title && <strong>{review.title}</strong>}
-          <div className="flex gap-x-1">
+      <div className="flex flex-col gap-y-2 pb-5 border-b border-[#eee]">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 items-center">
+          <div className="flex gap-x-[1px]" aria-label={`${review.rating}/5`}>
             {Array.from({ length: 5 }).map((_, index) => (
-              <span key={index}>
-                {index <= review.rating ? (
-                  <StarSolid className="text-ui-tag-orange-icon" />
-                ) : (
-                  <Star />
-                )}
-              </span>
+              <StarSolid
+                key={index}
+                className={index < review.rating ? "text-[#ff9a3c]" : "text-[#ccc]"}
+              />
             ))}
           </div>
+          {review.title && (
+            <strong className="text-[15px] leading-[22.5px] font-semibold text-[#111]">
+              {review.title}
+            </strong>
+          )}
         </div>
-        <div>{review.content}</div>
-        <div className="border-t border-ui-border-base pt-4 text-sm-regular">
+        <p className="text-[15px] leading-[22.5px] text-[#494949]">{review.content}</p>
+        <p className="text-[13px] leading-[19.5px] text-[#565656]">
           {review.first_name} {review.last_name}
-        </div>
+        </p>
       </div>
     )
   }
@@ -111,17 +114,21 @@ export default function ProductReviews({ productId, inline = false }: ProductRev
             {t("NoReviewText")}
           </p>
         )}
-      <div className="grid grid-cols-1 small:grid-cols-2 gap-x-6 gap-y-8">
+      <div className="grid grid-cols-1 small:grid-cols-2 gap-x-10 gap-y-6">
         {reviews.map((review) => (
           <Review key={review.id} review={review} />
         ))}
       </div>
 
       {hasMoreReviews && (
-        <div className="flex justify-center mt-8">
-          <Button variant="secondary" onClick={() => setPage(page + 1)}>
+        <div className={inline ? "mt-6" : "flex justify-center mt-8"}>
+          <button
+            type="button"
+            onClick={() => setPage(page + 1)}
+            className="inline-flex items-center justify-center rounded-[4px] bg-[#ff6f3c] text-white text-[15px] leading-[18px] font-semibold px-[21px] py-[12px] transition-opacity hover:opacity-90"
+          >
             {t("loadMore")}
-          </Button>
+          </button>
         </div>
       )}
 

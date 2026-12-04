@@ -33,7 +33,6 @@ export default async function Nav() {
   const top = await getTranslations("NavBar.Top")
   const middle = await getTranslations("NavBar.Middle")
   const main = await getTranslations("NavBar.Main.IconMenu")
-  const currentYear = new Date().getFullYear()
   const [regions, locales, currentLocale, siteBrandInfo, menu] =
     await Promise.all([
       listRegions().then((regions: StoreRegion[]) => regions),
@@ -156,12 +155,12 @@ export default async function Nav() {
       {/* Promo Bar */}
       <div className="bg-[#f8f8f8] text-black font-[system-ui] text-[14px] leading-[21px]">
         <div className="content-container min-h-[45px] py-3 flex items-center justify-center text-center">
-          <LocalizedClientLink
-            href="/shop"
-            className="hover:text-hoverGray duration-300"
-          >
-            {middle("alert", { year: currentYear })}
-          </LocalizedClientLink>
+          {/* Welcome-discount line, code in bold (as on hecten.com) */}
+          <p>
+            {middle.rich("alert", {
+              b: (chunks) => <strong className="font-semibold">{chunks}</strong>,
+            })}
+          </p>
         </div>
       </div>
       <SearchModalPopup />

@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { getCompanyInformation } from "@lib/data/information"
 import {
@@ -6,7 +7,7 @@ import {
   getCategoryPageData,
 } from "@lib/data/category-page"
 import type { ExtendedProductCategory } from "@lib/data/categories"
-import { getLocalizedShopPath } from "@lib/seo/shop-page"
+import { getProductsPageUrl } from "@lib/seo/products-page"
 import { getSiteUrl } from "@lib/util/env"
 import {
   buildBreadcrumbJsonLd,
@@ -84,17 +85,21 @@ export async function generateCategoryMetadata({
 export async function generateCategoryJsonLd({
   category,
   locale,
-  handle,
+  segments,
 }: {
   category: ExtendedProductCategory
   locale: string
-  handle: string
+  /** The category path as in the URL, parents first. */
+  segments: string[]
 }) {
   const baseUrl = getSiteUrl()
   const localePrefix = `/${locale}`
-  const shopUrl = `${baseUrl}${localePrefix}${getLocalizedShopPath(locale) ?? ""}`
-  const currentUrl = `${shopUrl}/${handle}`
-  const companyInfo = await getCompanyInformation()
+  const productsUrl = getProductsPageUrl(locale)
+  const currentUrl = `${baseUrl}${localePrefix}/${segments.join("/")}`
+  const [companyInfo, tCrumbs] = await Promise.all([
+    getCompanyInformation(),
+    getTranslations({ locale, namespace: "Common.Breadcrumbs" }),
+  ])
   const image = category.product_category_image?.[0]?.url
 
   return {
@@ -108,8 +113,8 @@ export async function generateCategoryJsonLd({
         locale
       ),
       buildBreadcrumbJsonLd(`${currentUrl}/#breadcrumb`, [
-        { name: "Home", url: `${baseUrl}${localePrefix}/` },
-        { name: "Christmas pyjamas", url: shopUrl },
+        { name: tCrumbs("home"), url: `${baseUrl}${localePrefix}/` },
+        { name: tCrumbs("products"), url: productsUrl },
         { name: category.name || "", url: currentUrl },
       ]),
       {
@@ -122,7 +127,7 @@ export async function generateCategoryJsonLd({
           `${category.name} - Christmas pyjamas from Hecten`,
         isPartOf: { "@id": `${baseUrl}/#website` },
         breadcrumb: { "@id": `${currentUrl}/#breadcrumb` },
-        inLanguage: locale || "en-gb",
+        inLanguage: locale || "fr-fr",
         ...(image && { image }),
       },
     ],

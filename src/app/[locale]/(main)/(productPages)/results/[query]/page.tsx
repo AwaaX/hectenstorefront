@@ -34,7 +34,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
       )}`
     }
 
-    const localizedPath = route[locale as keyof typeof route] ?? route["en-gb"]
+    const localizedPath = route[locale as keyof typeof route] ?? route["en-us"]
 
     return localizedPath
       ? `/${localizedLocale}/${localizedPath.replace(

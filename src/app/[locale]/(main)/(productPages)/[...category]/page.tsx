@@ -46,7 +46,7 @@ export default async function CategoryPage(props: Props) {
   const jsonLd = await generateCategoryJsonLd({
     category: productCategory as ExtendedProductCategory,
     locale,
-    handle,
+    segments,
   })
 
   const parents: HttpTypes.StoreProductCategory[] = []

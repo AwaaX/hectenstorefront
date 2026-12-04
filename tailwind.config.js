@@ -81,8 +81,7 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "Jost",
-          "Inter",
+          "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

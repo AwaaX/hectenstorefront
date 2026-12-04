@@ -24,7 +24,7 @@ export const getLocalizedProductSegment = (locale: string): string => {
     return "products"
   }
   const localeMapping = productPaths as Record<string, string>
-  const path = localeMapping[locale.toLowerCase()] || localeMapping["en-gb"]
+  const path = localeMapping[locale.toLowerCase()] || localeMapping["en-us"]
   return path.split("/")[1] || "products"
 }
 

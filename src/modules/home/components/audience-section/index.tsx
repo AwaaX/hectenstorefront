@@ -10,6 +10,7 @@ const Card = ({
   text,
   image,
   imagePosition,
+  imageSizes = "(min-width: 1024px) 50vw, 100vw",
   overlay,
   children,
 }: {
@@ -18,6 +19,8 @@ const Card = ({
   text: string
   image?: string
   imagePosition?: string
+  /** `sizes` for the photo; half width by default */
+  imageSizes?: string
   /** Tint over the photo, as on Hecten */
   overlay: string
   children: ReactNode
@@ -28,7 +31,7 @@ const Card = ({
         src={image}
         alt=""
         fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes={imageSizes}
         className="object-cover"
         style={{ objectPosition: imagePosition }}
       />
@@ -87,11 +90,15 @@ const AudienceSection = async () => {
         </ShopButton>
       </Card>
       <div className="lg:col-span-2">
-        {/* No kids photo on Hecten yet: dark base with the women card's tint */}
+        {/* Full-width card: kids running across a field (Unsplash License)
+            under the women card's tint */}
         <Card
           siteName={siteName}
           title={t("kidTitle")}
           text={t("kidText")}
+          image="/images/home/hecten-kids.webp"
+          imagePosition="50% 60%"
+          imageSizes="100vw"
           overlay="bg-[linear-gradient(90deg,rgba(0,0,0,0.88)_0%,rgba(227,104,7,0.5)_100%)]"
         >
           <div className="flex flex-col items-center gap-y-[10px]">

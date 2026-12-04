@@ -30,17 +30,12 @@ const StripeWrapper: React.FC<StripeWrapperProps> = ({
     appearance: {
       theme: "stripe",
       variables: {
-        fontFamily: '"Jost", sans-serif',
+        fontFamily:
+          'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
         colorText: "#424270",
         borderRadius: "6px",
       },
     },
-    fonts: [
-      {
-        cssSrc:
-          "https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap",
-      },
-    ],
   }
 
   if (!stripeKey) {

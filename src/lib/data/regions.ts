@@ -90,7 +90,15 @@ export const getRegion = async (countryCode: string) => {
       return regionMap.get(countryCode)
     }
 
-    return regionMap.get("gb") ?? null
+    // Unknown country: the configured default region, else the first one
+    // available (same fallback chain as the middleware). A hard-coded "gb"
+    // returned null in stores without a UK region.
+    const defaultCountry = process.env.NEXT_PUBLIC_DEFAULT_REGION || "gb"
+    return (
+      regionMap.get(defaultCountry) ??
+      regionMap.values().next().value ??
+      null
+    )
   } catch (e: any) {
     return null
   }

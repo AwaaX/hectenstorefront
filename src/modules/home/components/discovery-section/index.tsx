@@ -71,7 +71,7 @@ const DiscoverySection = async () => {
       productImg1,
       true,
       true,
-      "/shop",
+      "/products",
       totalProducts
     ),
     buildProductItem(getRankCategory(1), 2, productImg2, false, false),

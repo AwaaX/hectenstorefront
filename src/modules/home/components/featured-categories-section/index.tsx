@@ -36,11 +36,14 @@ const FeaturedCategoriesSection = async () => {
       segments: buildCategoryPathSegments(category),
     }))
 
+    console.log("Featured Categories:",featured)
+
   if (featured.length < MIN_CATEGORIES) return null
 
   return (
     <section className="content-container py-[30px] font-[system-ui]">
-      <h2 className="mb-4 text-center text-[24px] leading-[36px] font-semibold text-[#494949]">
+      {/* hecten.com shows no heading here; kept for screen readers */}
+      <h2 className="sr-only">
         {t("title")}
       </h2>
       <FeaturedCategoriesCarousel categories={featured} />

@@ -32,7 +32,7 @@ const SearchResultsTemplate = async ({
           </Heading>
         </div>
         <LocalizedClientLink
-          href="/shop"
+          href="/products"
           className="txt-medium text-ui-fg-subtle hover:text-ui-fg-base"
         >
           {t("clear")}

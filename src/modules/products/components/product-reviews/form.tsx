@@ -6,8 +6,7 @@ import ReCAPTCHA from "react-google-recaptcha"
 
 import { retrieveCustomer } from "../../../../lib/data/customer"
 import { HttpTypes } from "@medusajs/types"
-import { Button, Input, Label, Textarea } from "@medusajs/ui"
-import { Star, StarSolid } from "@medusajs/icons"
+import { StarSolid } from "@medusajs/icons"
 import { addProductReview } from "../../../../lib/data/products"
 import { useTranslations } from "next-intl"
 import { useRouter } from "@i18n/navigation"
@@ -139,92 +138,118 @@ export default function ProductReviewsForm({
       })
   }
 
+  // Hecten theme (as on hecten.com's review form): 15px semibold labels,
+  // white fields with a light border and 4px radius, orange 4px buttons.
+  const labelClass =
+    "block mb-[5.6px] text-[15px] leading-[22.5px] font-semibold text-[#222]"
+  const fieldClass =
+    "w-full bg-white border border-[#d2d6dc] rounded-[4px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] text-[15px] leading-[22.5px] text-black placeholder:text-[#999] outline-none focus:border-[#999] transition-colors"
+  const primaryButtonClass =
+    "inline-flex items-center justify-center rounded-[4px] bg-[#ff6f3c] text-white text-[15px] leading-[18px] font-semibold px-[21px] py-[12px] transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+  const required = (
+    <span className="text-[#df0202] text-[15px] leading-[22.5px]"> *</span>
+  )
+
   return (
-    <div
-      ref={formRef}
-      id="write-review"
-      className="product-page-constraint mt-8"
-    >
+    <div ref={formRef} id="write-review" className="mt-6">
       {!showForm && (
-        <div className="flex justify-center">
-          <Button variant="secondary" onClick={handleAddReviewClick}>
-            {t("addReview")}
-          </Button>
-        </div>
+        <button
+          type="button"
+          onClick={handleAddReviewClick}
+          className={primaryButtonClass}
+        >
+          {t("addReview")}
+        </button>
       )}
       {showForm && customer && (
-        <div className="flex flex-col gap-y-4">
-          <div className="flex flex-col gap-y-2">
-            <span className="text-xl-regular text-ui-fg-base">
-              {t("addReview")}
-            </span>
+        <div className="flex flex-col">
+          <h3 className="mb-4 text-[15px] leading-[20.25px] font-semibold text-[#111]">
+            {t("addReview")}
+          </h3>
 
-            {error && (
-              <div className="p-4 bg-christmas/15 border border-red rounded-lg">
-                <p className="text-red text-sm font-medium">{error}</p>
-              </div>
-            )}
+          {error && (
+            <div className="mb-4 px-4 py-3 border border-[#df0202] rounded-[4px] bg-[#df0202]/5">
+              <p className="text-[#df0202] text-[14px] leading-[21px]">{error}</p>
+            </div>
+          )}
 
-            {success && (
-              <div className="p-4 bg-green/15 border border-success rounded-lg">
-                <p className="text-success text-sm font-medium">
-                  {t("successDescription")}
-                </p>
-              </div>
-            )}
+          {success && (
+            <div className="mb-4 px-4 py-3 border border-[#2e7d32] rounded-[4px] bg-[#2e7d32]/5">
+              <p className="text-[#2e7d32] text-[14px] leading-[21px]">
+                {t("successDescription")}
+              </p>
+            </div>
+          )}
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-y-4">
-              <div className="flex flex-col gap-y-2">
-                <Label>{t("title")}</Label>
-                <Input
-                  name="title"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder={t("title")}
-                />
+          <form onSubmit={handleSubmit} className="flex flex-col gap-y-5">
+            <div>
+              <label htmlFor="review-rating" className={labelClass}>
+                {t("rating")}
+                {required}
+              </label>
+              <div id="review-rating" role="radiogroup" className="flex gap-x-[1px]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    role="radio"
+                    aria-checked={rating === index + 1}
+                    aria-label={`${index + 1}/5`}
+                    onClick={() => setRating(index + 1)}
+                    className="w-6 h-6 flex items-center justify-center"
+                  >
+                    <StarSolid
+                      className={
+                        rating >= index + 1 ? "text-[#ff9a3c]" : "text-[#ccc]"
+                      }
+                      style={{ width: 24, height: 24 }}
+                    />
+                  </button>
+                ))}
               </div>
-              <div className="flex flex-col gap-y-2">
-                <Label>{t("content")}</Label>
-                <Textarea
-                  name="content"
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  placeholder={t("content")}
-                />
-              </div>
-              <div className="flex flex-col gap-y-2">
-                <Label>{t("rating")}</Label>
-                <div className="flex gap-x-1">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Button
-                      key={index}
-                      variant="transparent"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        setRating(index + 1)
-                      }}
-                      className="p-0"
-                    >
-                      {rating >= index + 1 ? (
-                        <StarSolid className="text-ui-tag-orange-icon" />
-                      ) : (
-                        <Star />
-                      )}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-              <div className="">
-                <ReCAPTCHA
-                  ref={recaptchaRef}
-                  sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-                />
-              </div>
-              <Button type="submit" disabled={isLoading} variant="primary">
+            </div>
+            <div>
+              <label htmlFor="review-title" className={labelClass}>
+                {t("title")}
+              </label>
+              <input
+                id="review-title"
+                name="title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className={`${fieldClass} h-10 px-[10px]`}
+              />
+            </div>
+            <div>
+              <label htmlFor="review-content" className={labelClass}>
+                {t("content")}
+                {required}
+              </label>
+              <textarea
+                id="review-content"
+                name="content"
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                className={`${fieldClass} h-[150px] p-[11px] resize-y`}
+              />
+            </div>
+            <div>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+              />
+            </div>
+            <div>
+              <button
+                type="submit"
+                disabled={isLoading}
+                aria-busy={isLoading}
+                className={primaryButtonClass}
+              >
                 {t("submit")}
-              </Button>
-            </form>
-          </div>
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

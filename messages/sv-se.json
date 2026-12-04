@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Fri frakt på beställningar över 800kr. Missa inte rabatten."
+      "alert": "Fri frakt för beställningar över 770 SEK"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "Ny julpyjamas {year}-kollektion här"
+      "alert": "Få 10 % välkomstrabatt med kampanjkoden <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,12 +21,12 @@
         "women": "dammstorlekar tillgängliga"
       },
       "IconMenu": {
-        "Account": "Konto",
-        "Search": "Sök",
+        "Account": "Mitt konto",
+        "Search": "Sök efter en produkt...",
         "Wishlist": "Önskelista",
         "Cart": "Varukorg",
-        "Help": "Hjälp",
-        "Order": "Beställ"
+        "Help": "Få hjälp",
+        "Order": "Beställning"
       },
       "MobileMenu": {
         "menu": "Meny"
@@ -44,7 +44,7 @@
       "shortdescription": "Gå med i projektet och köp fantastiska pyjamas och originalkläder för julen och den här vintersäsongen från Hecten",
       "button": "handla nu",
       "imageAlt": "Grön- och rödstickade julvantar och mössa med presentask och polkagrisar",
-      "marketingText": "Rutinskapare",
+      "marketingText": "Rutinmässig skapare",
       "discover": "Upptäck produkterna"
     },
     "Timer": {
@@ -70,7 +70,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Fri frakt på beställningar över 800kr",
+        "heading": "Fri frakt på beställningar över 770 kr",
         "brief": "\"Få gratis markfrakt på varje beställning. Gillar du inte det? Skicka tillbaka det till oss.\""
       },
       "card2": {
@@ -115,12 +115,12 @@
       "viewAll": "Visa alla"
     },
     "Audience": {
-      "menTitle": "Herr",
-      "menText": "För dig studerar vi det manliga tänkandet och dess smak för att erbjuda dig produkter som satsar på mer enkelhet och komfort i vardagen",
-      "menCta": "Köp herrprodukter",
-      "womenTitle": "Dam",
-      "womenText": "För dig har vi studerat kvinnors val och vanor i vardagen för att erbjuda dig produkter som följer med dig länge och i varje ögonblick",
-      "womenCta": "Köp damprodukter",
+      "menTitle": "Män",
+      "menText": "Vi studerar mäns tankar och smak för att kunna erbjuda dig produkter som gör vardagen enklare och bekvämare.",
+      "menCta": "Se necessärer för män",
+      "womenTitle": "Kvinnor",
+      "womenText": "För dig har vi observerat kvinnors val och vanor i deras dagliga liv för att kunna erbjuda dig produkter som kommer att följa dig under lång tid och i varje ögonblick av ditt liv.",
+      "womenCta": "Se necessärer för kvinnor",
       "kidTitle": "Barn",
       "kidText": "För dem skapar vi mångsidiga, lekfulla och tåliga produkter som följer dem mot deras drömmar och stöttar deras utveckling och kreativitet",
       "kidCta": "Köp barnprodukter",
@@ -128,7 +128,7 @@
       "girlCta": "Köp endast flickprodukter"
     },
     "BestSellers": {
-      "title": "Populära den här veckan"
+      "title": "Hög efterfrågan denna vecka"
     },
     "FeaturedCategories": {
       "title": "Utvalda kategorier",
@@ -137,19 +137,19 @@
       "next": "Nästa kategorier"
     },
     "StayFocus": {
-      "storyTitleLine1": "Historia betraktar man inte,",
-      "storyTitleLine2": "den skapas",
-      "storyText": "Produkter gjorda för att följa dig i vardagen. Ett ungt team som skapar produkter som respekterar dina värderingar.",
+      "storyTitleLine1": "Historia är inte något man tittar på,",
+      "storyTitleLine2": "det är skapat",
+      "storyText": "Produkter som är gjorda för att stödja dig i ditt dagliga liv. Ett ungt team som strävar efter att skapa produkter som respekterar dina värderingar.",
       "brand": "Stay Focus®",
       "brandTagline": "Ditt ögonblick, din rutin",
       "uniqueTitle": "Unik",
-      "uniqueText": "Njut av en behaglig rutin med produkter som stöttar dig i vardagens utmaningar",
+      "uniqueText": "Njut av en trevlig rutin med produkter som hjälper dig att klara dina dagliga utmaningar",
       "uniqueTag": "Din rutin",
       "simpleTitle": "Enkel",
-      "simpleText": "Uppskatta enkelheten och bekvämligheten i våra produkter och börja dagen avslappnat",
+      "simpleText": "Uppskatta enkelheten och användarvänligheten hos våra produkter och ta dig an din dag på ett avslappnat sätt.",
       "simpleTag": "Ditt ögonblick",
       "modernTitle": "Modern",
-      "modernText": "Ditt välbefinnande med lekfulla, moderna designprodukter",
+      "modernText": "Ditt välbefinnande med roliga, moderna designprodukter",
       "modernTag": "Din stil"
     },
     "ProductCarousel": {
@@ -157,7 +157,7 @@
       "next": "Nästa produkter"
     },
     "NewArrivals": {
-      "title": "Nyheterna"
+      "title": "Senaste tilläggen"
     }
   },
   "Footer": {
@@ -215,39 +215,40 @@
       "txt5": "hör av oss snart.",
       "successMessage": "Tack för att du anmält dig till nyhetsbrevet! Vi hör av oss snart.",
       "Placeholder": "Din e-post",
-      "title": "Prenumerera på vårt nyhetsbrev",
-      "text": "Få 10 % extra på din första beställning",
+      "title": "Anmäl dig till nyhetsbrevet",
+      "text": "Få 10% extra på din första beställning",
       "emailLabel": "E-post",
       "emailPlaceholder": "Din e-post",
       "signUp": "Registrera dig"
     },
     "Reassurance": {
-      "service": "Lyhörd, mänsklig kundtjänst dygnet runt",
+      "service": "Lyhörd, mänsklig kundtjänst 24/7",
       "shipping": "Snabb leverans inom 48 timmar med detaljerad spårning",
-      "returns": "Gratis, enkla och snabba returer inom 24 timmar",
-      "instalments": "Delbetalning tillgänglig"
+      "returns": "Gratis, enkel och snabb retur inom 24 timmar",
+      "instalments": "Möjlighet till delbetalning"
     },
     "Columns": {
       "usefulLinks": "Användbara länkar",
-      "viewBasket": "Visa min varukorg",
-      "seeWishlist": "Visa min önskelista",
-      "finalizeOrder": "Slutför min beställning",
+      "viewBasket": "Visa min kundvagn",
+      "seeWishlist": "Se min önskelista",
+      "finalizeOrder": "Slutföra min beställning",
+      "bestProducts": "Våra bästa produkter",
       "help": "Hjälp",
-      "customerService": "Kundtjänst",
+      "customerService": "Kundservice",
       "trackOrder": "Spåra min beställning",
-      "delivery": "Leverans och returer",
+      "delivery": "Leverans och retur",
       "termsDelivery": "Leveransvillkor",
       "returns": "Returer och återbetalningar"
     },
     "Legal": {
-      "customerService": "Kundtjänst",
+      "customerService": "Kundservice",
       "contactUs": "Kontakta oss",
       "changeCountry": "Byt land",
       "tagline": "Vi förbättrar rutinerna för tusentals män och kvinnor",
-      "termsOfUse": "Användarvillkor",
+      "termsOfUse": "Juridisk information",
       "privacy": "Integritetspolicy",
-      "termsSale": "Allmänna försäljningsvillkor",
-      "rights": "Hecten. Alla rättigheter förbehållna.",
+      "termsSale": "Villkor och anvisningar för försäljning",
+      "rights": "Hecten. Alla rättigheter reserverade.",
       "secure": "Dina betalningar är säkra"
     }
   },
@@ -257,11 +258,11 @@
       "description": "Sidan hittades inte"
     },
     "Home": {
-      "title": "Hem - Hecten",
-      "description": "Kliv in i projektet och köp fantastiska pyjamasar och originalkläder för julen och denna vintersäsong från Hecten"
+      "title": "Hecten - Skapare av rutiner",
+      "description": "Upptäck Hecten-produkter för att förbättra din dagliga grooming-rutin och din komfort hemma eller på resande fot. Utformade med dig i åtanke."
     },
     "Checkout": {
-      "title": "Kassa - Hecten",
+      "title": "Betalning - Hecten",
       "description": "Granska din varukorg, frakt och betalningsuppgifter för att slutföra din beställning."
     },
     "SearchResults": {
@@ -312,9 +313,9 @@
       "title": "Beställning bekräftad - Hecten",
       "description": "Ditt köp genomfördes."
     },
-    "AllPyjamas": {
-      "title": "Julpyjamas - Hecten",
-      "description": "Var med i projektet och köp grymma pyjamasar och originella kläder för julen och vintersäsongen från Hecten"
+    "Products": {
+      "title": "Produkter - Hecten",
+      "description": "Upptäck alla Hecten-produkter: necessärer, organisatörer och tillbehör för att skapa och hålla fast vid dina rutiner."
     },
     "CustomerService": {
       "title": "Kundtjänst - Hecten",
@@ -365,7 +366,7 @@
     },
     "Breadcrumbs": {
       "home": "Hem",
-      "shop": "Butik"
+      "products": "Produkter"
     },
     "thumbnailAlt": "Miniatyr",
     "GeoSuggestion": {
@@ -834,7 +835,7 @@
       "weight": "Vikt",
       "dimensions": "Mått",
       "shippingBullet1": "Leverans av din beställning på mindre än 24 timmar från måndag till lördag (exklusive helgdagar)",
-      "shippingBullet2": "Gratis 12-dagars spårad leverans vid köp från 800kr (hemma)",
+      "shippingBullet2": "Gratis 12-dagars spårad leverans vid köp från 770 kr (hemma)",
       "shippingBullet3": "Spårad standardleverans 10 dagar för 64,90kr (hemma)",
       "shippingBullet4": "Spåra ditt paket enkelt via e-post och på webbplatsen",
       "sizeGuideDescription": "Våra pyjamasar har elastisk midja och passar bra oavsett din midjestorlek. Tveksam? Kontakta oss.",
@@ -888,7 +889,7 @@
       "title": "Garantier",
       "item1": "Fria byten 14 dagar efter leverans",
       "item2": "Hemleverans från nästa dag",
-      "item3": "Fri spårbar frakt från 800kr",
+      "item3": "Fri spårbar frakt från 770 kr",
       "item4": "Betala i 4 delar med PayPal",
       "item5": "Dubbel kvalitetskontroll"
     }

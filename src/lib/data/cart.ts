@@ -20,7 +20,7 @@ import {
   removePendingCartEmail,
   setCartId,
 } from "./cookies"
-import { getRegion } from "./regions"
+import { getRegion, retrieveRegion } from "./regions"
 import { getLocale, updateLocale, setLocaleCookie } from "@lib/data/locale-actions"
 import { isValidEmail } from "@lib/util/is-valid-email"
 import { PAYMENT_PENDING_METADATA_KEY } from "@lib/util/stripe"
@@ -703,11 +703,14 @@ export async function updateRegion(
 ) {
   const cartId = await getCartId()
 
-  const region = await getRegion(regionId)
+  // Look the region up by its id. getRegion() takes a *country code*: passing
+  // the id there never matched, fell back to "gb", and since this store has no
+  // UK region the switch failed with "Specified Region not found".
+  const region = await retrieveRegion(regionId).catch(() => null)
 
   if (!region) {
     throw new Error(
-      `Specified Region not found when switching region: ${region}`
+      `Specified Region not found when switching region: ${regionId}`
     )
   }
 

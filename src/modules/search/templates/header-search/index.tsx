@@ -49,11 +49,11 @@ const Results = ({ query, onNavigate }: { query: string; onNavigate: () => void 
   const isLoading = !results || results.query !== query
   const localized = (hit: ProductHit) => ({
     title:
-      locale === "en-gb"
+      locale === "fr-fr"
         ? hit.title
         : hit.locales?.[normalizedLocale]?.title || hit.title,
     handle:
-      locale === "en-gb"
+      locale === "fr-fr"
         ? hit.handle
         : hit.locales?.[normalizedLocale]?.handle || hit.handle,
   })
@@ -106,7 +106,7 @@ const Results = ({ query, onNavigate }: { query: string; onNavigate: () => void 
           href={
             trimmed
               ? { pathname: "/results/[query]", params: { query: trimmed } }
-              : "/shop"
+              : "/products"
           }
           onClick={onNavigate}
           className="block h-[40px] bg-[#373636] text-center text-[11px] leading-[40px] font-semibold uppercase tracking-[0.22px] text-white"

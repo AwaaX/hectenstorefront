@@ -78,21 +78,21 @@ export const sitemapConfig: Omit<SitemapConfig, "baseUrl"> = {
       priority: "1.0",
       changefreq: "daily",
     },
-    // Main collection
-    "/shop": {
-      path: "/shop",
+    // All products listing
+    "/products": {
+      path: "/products",
       priority: "0.9",
       changefreq: "weekly",
     },
     // Product pages
     "/products/[handle]": {
-      path: "/shop",
+      path: "/products",
       priority: "0.8",
       changefreq: "weekly",
     },
     // Category pages (uses catch-all [...category] route)
     "/[...category]": {
-      path: "/shop",
+      path: "/products",
       priority: "0.7",
       changefreq: "weekly",
     },

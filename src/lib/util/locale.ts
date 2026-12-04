@@ -36,7 +36,9 @@ export const getLocaleFromRegion = (
     return defaultLocale
   }
 
-  return `${metadataLocale.toLowerCase()}-${normalizedCountryCode.toLowerCase()}`
+  const locale = `${metadataLocale.toLowerCase()}-${normalizedCountryCode}`
+  // Countries whose locale the store doesn't offer get the default storefront
+  return isValidLocale(locale) ? locale : defaultLocale
 }
 
 /**
@@ -44,15 +46,21 @@ export const getLocaleFromRegion = (
  * `locale_<cc>` entry in region metadata are shipping-only: they can be used
  * in checkout addresses but don't get a storefront of their own. The default
  * locale's country always counts, as getLocaleFromRegion falls back to it.
+ * A locale the store doesn't offer (not in `locales`, e.g. "en-gb") counts
+ * as no locale.
  */
 export const hasStorefrontLocale = (
   region: HttpTypes.StoreRegion | undefined,
   countryCode: string
 ): boolean => {
   const normalizedCountryCode = countryCode.toLowerCase()
+  const language = region?.metadata?.[`locale_${normalizedCountryCode}`] as
+    | string
+    | undefined
 
   return (
-    !!region?.metadata?.[`locale_${normalizedCountryCode}`] ||
+    (!!language &&
+      isValidLocale(`${language.toLowerCase()}-${normalizedCountryCode}`)) ||
     normalizedCountryCode === extractCountryCode(defaultLocale)
   )
 }

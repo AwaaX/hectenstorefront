@@ -19,13 +19,31 @@ import AudienceSection from "@modules/home/components/audience-section"
 import BestSellersSection from "@modules/home/components/best-sellers-section"
 import ProductCarouselSkeleton from "@modules/home/components/product-carousel/skeleton"
 import FeaturedCategoriesSection from "@modules/home/components/featured-categories-section"
+import FeaturedCategoriesSkeleton from "@modules/home/components/featured-categories-section/skeleton"
 import StayFocusSection from "@modules/home/components/stay-focus-section"
 import NewArrivalsSection from "@modules/home/components/new-arrivals-section"
 
-async function generatePageJsonLd(locale: string, description: string) {
+/** "fr-fr" → "fr_FR", the Open Graph locale format. */
+const toOgLocale = (locale: string) => {
+  const [language, country] = locale.toLowerCase().split("-")
+  return country ? `${language}_${country.toUpperCase()}` : language
+}
+
+/** "fr-fr" → "fr-FR". */
+const toLanguageTag = (locale: string) => toOgLocale(locale).replace("_", "-")
+
+// The homepage's publication dates (hecten.com's homepage was published on
+// 2024-05-20; its content was last updated on 2026-12-03 to match the live site).
+const HOME_DATE_PUBLISHED = "2024-05-20T12:22:01+02:00"
+const HOME_DATE_MODIFIED = "2026-12-03T00:00:00+01:00"
+
+async function generatePageJsonLd(
+  locale: string,
+  title: string,
+  description: string
+) {
   const baseUrl = getSiteUrl()
-  const localePrefix = locale && locale !== "en" ? `/${locale}` : ""
-  const currentUrl = `${baseUrl}${localePrefix}/`
+  const currentUrl = `${baseUrl}/${locale.toLowerCase()}`
   const companyInfo = await getCompanyInformation()
 
   return {
@@ -34,16 +52,25 @@ async function generatePageJsonLd(locale: string, description: string) {
       buildOrganizationJsonLd(companyInfo, baseUrl),
       buildWebsiteJsonLd(companyInfo, baseUrl, currentUrl, locale),
       {
+        "@type": "ImageObject",
+        "@id": `${baseUrl}/og-image.jpg`,
+        url: `${baseUrl}/og-image.jpg`,
+        width: 1920,
+        height: 800,
+        inLanguage: toLanguageTag(locale),
+      },
+      {
         "@type": "WebPage",
-        "@id": `${baseUrl}/#webpage`,
+        "@id": `${currentUrl}#webpage`,
         url: currentUrl,
-        name: "Home - " + (companyInfo?.name || "Hecten"),
+        name: title,
         description,
+        datePublished: HOME_DATE_PUBLISHED,
+        dateModified: HOME_DATE_MODIFIED,
         isPartOf: { "@id": `${baseUrl}/#website` },
         about: { "@id": `${baseUrl}/#organization` },
-        inLanguage: locale || "en",
-        datePublished: "2022-09-06T14:23:20+02:00",
-        dateModified: new Date().toISOString(),
+        primaryImageOfPage: { "@id": `${baseUrl}/og-image.jpg` },
+        inLanguage: toLanguageTag(locale),
       },
     ],
   }
@@ -64,25 +91,47 @@ export async function generateMetadata(props: {
     alternates
   )
   const baseUrl = getSiteUrl()
+  const title = baseMetadata.title as string
+  const description = baseMetadata.description as string
+  const otherLocales = Object.keys(alternates.languages ?? {})
+    .filter((l) => l !== "x-default" && l.toLowerCase() !== currentLocale.toLowerCase())
+    .map(toOgLocale)
 
   return {
     ...baseMetadata,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+      },
+    },
     openGraph: {
-      title: baseMetadata.title as string,
-      description: baseMetadata.description as string,
+      type: "website",
+      locale: toOgLocale(currentLocale),
+      alternateLocale: otherLocales,
+      url: `${baseUrl}/${currentLocale.toLowerCase()}`,
+      siteName: "Hecten",
+      title,
+      description,
       images: [
         {
           url: `${baseUrl}/og-image.jpg`,
-          width: 1600,
-          height: 900,
+          width: 1920,
+          height: 800,
           type: "image/jpeg",
+          alt: title,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: baseMetadata.title as string,
-      description: baseMetadata.description as string,
+      title,
+      description,
       images: [`${baseUrl}/twitter-image.jpg`],
     },
   }
@@ -95,9 +144,7 @@ export default async function Home(props: {
   const countryCode = extractCountryCode(locale)
 
   const t = await getTranslations("Metadata.Home")
-  const description = t("description")
-
-  const jsonLd = await generatePageJsonLd(locale, description)
+  const jsonLd = await generatePageJsonLd(locale, t("title"), t("description"))
 
   return (
     <>
@@ -107,7 +154,7 @@ export default async function Home(props: {
       <Suspense fallback={<ProductCarouselSkeleton />}>
         <BestSellersSection countryCode={countryCode} />
       </Suspense>
-      <Suspense fallback={null}>
+      <Suspense fallback={<FeaturedCategoriesSkeleton />}>
         <FeaturedCategoriesSection />
       </Suspense>
       <StayFocusSection />

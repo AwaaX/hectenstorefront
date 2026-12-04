@@ -123,7 +123,7 @@ const CurrencySelect = ({
               pathname: "/products/[handle]",
               params: { handle: localizedHandle },
             }
-          : "/shop"
+          : "/products"
       } else if (
         internalPathname === "/[...category]" &&
         Array.isArray(params.category)
@@ -150,14 +150,14 @@ const CurrencySelect = ({
                 category: localizedSegments,
               },
             }
-          : "/shop"
+          : "/products"
       }
     } catch (error) {
       console.error(
         "Failed to resolve the localized path while switching region:",
         error
       )
-      href = "/shop"
+      href = "/products"
     }
 
     const target = getPathname({ locale: targetLocale, href })

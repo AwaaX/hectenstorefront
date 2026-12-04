@@ -33,7 +33,7 @@ const Hit = ({ hit }: HitProps) => {
 
   return (
     <LocalizedClientLink
-      href={{ pathname: "/products/[handle]", params: { handle: locale === "en-gb" ? hit.handle : hit.locales[normalizedLocale]?.handle || hit.handle } }}
+      href={{ pathname: "/products/[handle]", params: { handle: locale === "fr-fr" ? hit.handle : hit.locales[normalizedLocale]?.handle || hit.handle } }}
       className="group"
       data-testid="search-result"
       onClick={close}
@@ -53,7 +53,7 @@ const Hit = ({ hit }: HitProps) => {
             className="text-sm md:text-base font-medium text-gray-900 group-hover:text-black transition-colors line-clamp-2"
             data-testid="search-result-title"
           >
-            {locale === "en-gb" ? hit.title : hit.locales[normalizedLocale]?.title || hit.title}
+            {locale === "fr-fr" ? hit.title : hit.locales[normalizedLocale]?.title || hit.title}
           </h3>
         </div>
       </div>

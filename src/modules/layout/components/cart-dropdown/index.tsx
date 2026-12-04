@@ -752,7 +752,7 @@ const CartDropdown = ({
                   {/* CTA Button */}
                   <div>
                     <LocalizedClientLink
-                      href={"/shop"}
+                      href={"/products"}
                       className="inline-flex items-center justify-center h-[50px] px-10 mt-4 rounded-[6px] bg-[#ef7a4c] hover:bg-[#e2683a] text-[16px] font-semibold text-white duration-200"
                       onClick={() => setCartDropdownOpen(false)}
                     >

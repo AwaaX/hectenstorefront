@@ -23,7 +23,7 @@ button,
 input,
 select,
 textarea {
-  font-family: var(--font-jost), "Jost", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 [class^="txt-"],
@@ -36,7 +36,7 @@ textarea {
 [class*=" h3-"],
 [class^="h4-"],
 [class*=" h4-"] {
-  font-family: var(--font-jost), "Jost", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer utilities {
@@ -239,6 +239,25 @@ textarea {
 html[data-product-tabs-stuck="true"] .sticky-category-bar {
   transform: translateY(-100%);
   box-shadow: none;
+}
+
+/* Country switch progress bar (country-select): a segment sweeping across */
+@keyframes country-switch-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(calc(100vw + 100%)); }
+}
+/* Starts partway across (negative delay), so the bar is visible from the very
+   first frame even on a quick switch. */
+.country-switch-progress {
+  animation: country-switch-progress 1.4s cubic-bezier(0.65, 0, 0.35, 1) -0.45s infinite;
+}
+/* ...and the page blur behind it, faded in so a quick switch doesn't flash */
+@keyframes country-switch-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.country-switch-overlay {
+  animation: country-switch-fade-in 0.25s ease-out both;
 }
 
 @keyframes slidedown {

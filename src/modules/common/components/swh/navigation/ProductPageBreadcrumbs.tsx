@@ -30,8 +30,8 @@ const ProductPageBreadcrumbs = ({
           <nav className="link flex items-center justify-center gap-2 py-[7px] flex-wrap">
             <LocalizedClientLink href={"/"}>{t("home")}</LocalizedClientLink>
             <Icon.CaretRightIcon size={14} className="text-secondary2" />
-            <LocalizedClientLink href="/shop" className="capitalize">
-              {t(`Christmas Pyjamas`)}
+            <LocalizedClientLink href="/products" className="capitalize">
+              {t("products")}
             </LocalizedClientLink>
             <Icon.CaretRightIcon size={14} className="text-secondary2" />
             <div className="text-secondary2 capitalize text-center">

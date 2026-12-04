@@ -85,11 +85,8 @@ const STRIPE_LOCALES: Record<string, StripeElementLocale> = {
   "nl-nl": "nl",
   "sv-se": "sv",
   "fr-fr": "fr",
+  "pt-pt": "pt",
   "en-us": "en",
-  "en-ca": "en-CA",
-  "en-au": "en-AU",
-  "en-ie": "en-GB", // Stripe has no en-IE locale
-  "en-gb": "en-GB",
 }
 
 export const getStripeLocale = (locale: string): StripeElementLocale =>

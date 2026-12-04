@@ -1,5 +1,5 @@
 import { listRegions } from "@lib/data/regions"
-import { hasStorefrontLocale } from "@lib/util/locale"
+import { hasStorefrontLocale, isValidLocale } from "@lib/util/locale"
 
 /**
  * Storefront locales (e.g. "en-gb"), one per country served by a region.
@@ -26,7 +26,8 @@ export async function getStorefrontLocales(): Promise<string[]> {
       const language = region.metadata?.[`locale_${countryCode}`] as
         | string
         | undefined
-      locales.add(`${language?.toLowerCase() ?? "en"}-${countryCode}`)
+      const locale = `${language?.toLowerCase() ?? "en"}-${countryCode}`
+      if (isValidLocale(locale)) locales.add(locale)
     }
   }
 

@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Spedizione gratuita per ordini superiori a 70€. Non perdere lo sconto."
+      "alert": "Consegna gratuita per ordini superiori a 60€"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "Nuova collezione di pigiami natalizi {year} qui"
+      "alert": "Ottieni uno sconto del 10% di benvenuto con il codice promozionale <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,12 +21,12 @@
         "women": "taglia donna disponibile"
       },
       "IconMenu": {
-        "Account": "Account",
-        "Search": "Cerca",
+        "Account": "Il mio account",
+        "Search": "Ricerca di un prodotto...",
         "Wishlist": "Lista dei desideri",
         "Cart": "Carrello",
-        "Help": "Aiuto",
-        "Order": "Ordina"
+        "Help": "Ottenere aiuto",
+        "Order": "Ordine"
       },
       "MobileMenu": {
         "menu": "Menu"
@@ -70,7 +70,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Spedizione gratuita per ordini superiori a 70€",
+        "heading": "Spedizione gratuita per ordini superiori a 60€",
         "brief": "\"Ricevi la spedizione gratuita su ogni ordine. Non ti piace? Restituiscilo a noi.\""
       },
       "card2": {
@@ -115,12 +115,12 @@
       "viewAll": "Vedi tutto"
     },
     "Audience": {
-      "menTitle": "Uomo",
-      "menText": "Per te studiamo il pensiero maschile e i suoi gusti per offrirti prodotti che puntano a più semplicità e comfort nella vita di tutti i giorni",
-      "menCta": "Acquista i prodotti uomo",
-      "womenTitle": "Donna",
-      "womenText": "Per te abbiamo osservato le scelte e le abitudini femminili nella vita quotidiana per proporti prodotti che ti accompagneranno a lungo e in ogni tuo momento",
-      "womenCta": "Acquista i prodotti donna",
+      "menTitle": "Uomini",
+      "menText": "Studiamo il pensiero e i gusti degli uomini per offrirvi prodotti che rendano la vita quotidiana più semplice e confortevole.",
+      "menCta": "Vedere le beauty case, necessaire da uomo",
+      "womenTitle": "Le donne",
+      "womenText": "Per voi, abbiamo osservato le scelte e le abitudini delle donne nella loro vita quotidiana per offrirvi prodotti che vi accompagneranno a lungo e in ogni vostro momento.",
+      "womenCta": "Vedere le necessaire, borse da toilette da donna",
       "kidTitle": "Bambini",
       "kidText": "Per loro creiamo prodotti versatili, divertenti e resistenti per accompagnarli verso i loro sogni e sostenerli nel loro sviluppo e nella loro creatività",
       "kidCta": "Acquista i prodotti bambini",
@@ -137,27 +137,27 @@
       "next": "Categorie successive"
     },
     "StayFocus": {
-      "storyTitleLine1": "La Storia non si guarda,",
+      "storyTitleLine1": "La storia non è qualcosa che si guarda,",
       "storyTitleLine2": "si crea",
-      "storyText": "Prodotti realizzati per accompagnarti nella vita di tutti i giorni. Un team giovane che si impegna a creare prodotti che rispettino i tuoi valori.",
+      "storyText": "Prodotti realizzati per supportarvi nella vostra vita quotidiana. Un team giovane che si impegna a creare prodotti che rispettino i vostri valori.",
       "brand": "Stay Focus®",
       "brandTagline": "Il tuo momento, la tua routine",
-      "uniqueTitle": "Unica",
-      "uniqueText": "Goditi una routine piacevole con prodotti che ti accompagneranno nelle sfide di ogni giorno",
-      "uniqueTag": "La tua routine",
+      "uniqueTitle": "Unico",
+      "uniqueText": "Godetevi una piacevole routine con prodotti che vi aiuteranno ad affrontare le vostre sfide quotidiane",
+      "uniqueTag": "La vostra routine",
       "simpleTitle": "Semplice",
-      "simpleText": "Apprezza la semplicità e la comodità d’uso dei nostri prodotti e affronta la giornata con serenità",
-      "simpleTag": "Il tuo momento",
-      "modernTitle": "Moderna",
-      "modernText": "Il tuo benessere con prodotti di design, divertenti e moderni",
-      "modernTag": "Il tuo stile"
+      "simpleText": "Godetevi la semplicità e la facilità d’uso dei nostri prodotti e affrontate il vostro giorno in modo rilassato.",
+      "simpleTag": "Il vostro momento",
+      "modernTitle": "Moderno",
+      "modernText": "Il vostro benessere con prodotti dal design moderno e divertente",
+      "modernTag": "Il vostro stile"
     },
     "ProductCarousel": {
       "previous": "Prodotti precedenti",
       "next": "Prodotti successivi"
     },
     "NewArrivals": {
-      "title": "Le novità"
+      "title": "Ultime aggiunte"
     }
   },
   "Footer": {
@@ -214,41 +214,42 @@
       "txt4": "Grazie per esserti iscritto alla newsletter! Ti",
       "txt5": "contatteremo presto.",
       "successMessage": "Grazie per esserti iscritto alla newsletter! Ti contatteremo presto.",
-      "Placeholder": "La tua email",
-      "title": "Iscriviti alla nostra newsletter",
-      "text": "Ottieni un 10% extra sul tuo primo ordine",
+      "Placeholder": "La vostra e-mail",
+      "title": "Iscriviti alla newsletter",
+      "text": "Ottieni il 10% in più sul tuo primo ordine",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "La tua e-mail",
+      "emailPlaceholder": "La vostra e-mail",
       "signUp": "Iscriviti"
     },
     "Reassurance": {
-      "service": "Servizio clienti umano e reattivo 24/7",
-      "shipping": "Spedizione rapida in 48 ore con tracciamento dettagliato",
-      "returns": "Resi gratuiti, semplici e veloci entro 24 ore",
-      "instalments": "Pagamento a rate disponibile"
+      "service": "Servizio clienti reattivo e umano 24 ore su 24, 7 giorni su 7",
+      "shipping": "Consegna rapida in 48 ore con tracciabilità dettagliata",
+      "returns": "Restituzione gratuita, semplice e veloce entro 24 ore",
+      "instalments": "Pagamento rateale disponibile"
     },
     "Columns": {
       "usefulLinks": "Link utili",
-      "viewBasket": "Vedi il mio carrello",
+      "viewBasket": "Visualizza il mio carrello",
       "seeWishlist": "Vedi la mia lista dei desideri",
-      "finalizeOrder": "Completa il mio ordine",
+      "finalizeOrder": "Completare l’ordine",
+      "bestProducts": "I nostri migliori prodotti",
       "help": "Aiuto",
       "customerService": "Servizio clienti",
       "trackOrder": "Traccia il mio ordine",
-      "delivery": "Consegna e resi",
+      "delivery": "Consegna e restituzione",
       "termsDelivery": "Condizioni di consegna",
-      "returns": "Resi e rimborsi"
+      "returns": "Restituzioni e rimborsi"
     },
     "Legal": {
       "customerService": "Servizio clienti",
-      "contactUs": "Contattaci",
+      "contactUs": "Contatto",
       "changeCountry": "Cambia paese",
-      "tagline": "Miglioriamo la routine di migliaia di uomini e donne",
-      "termsOfUse": "Condizioni d'uso",
+      "tagline": "Stiamo migliorando la routine di migliaia di uomini e donne",
+      "termsOfUse": "Informazioni legali",
       "privacy": "Informativa sulla privacy",
-      "termsSale": "Condizioni generali di vendita",
+      "termsSale": "Termini e condizioni di vendita",
       "rights": "Hecten. Tutti i diritti riservati.",
-      "secure": "I tuoi pagamenti sono sicuri"
+      "secure": "I vostri pagamenti sono sicuri"
     }
   },
   "Metadata": {
@@ -257,11 +258,11 @@
       "description": "Pagina non trovata"
     },
     "Home": {
-      "title": "Home - Hecten",
-      "description": "Entra nel progetto e acquista fantastici pigiami e abbigliamento originale per il Natale e questa stagione invernale da Hecten"
+      "title": "Hecten - Creatore di routine",
+      "description": "Scoprite i prodotti Hecten per migliorare la vostra routine quotidiana di toelettatura e il vostro comfort a casa o fuori casa. Progettati pensando a voi."
     },
     "Checkout": {
-      "title": "Checkout - Hecten",
+      "title": "Cassa - Hecten",
       "description": "Controlla carrello, spedizione e pagamento per completare il tuo ordine."
     },
     "SearchResults": {
@@ -312,9 +313,9 @@
       "title": "Ordine confermato - Hecten",
       "description": "Il tuo acquisto è andato a buon fine."
     },
-    "AllPyjamas": {
-      "title": "Pigiama di Natale - Hecten",
-      "description": "Partecipa al progetto e acquista fantastici pigiami e capi originali per il Natale e questa stagione invernale da Hecten"
+    "Products": {
+      "title": "Prodotti - Hecten",
+      "description": "Scopri tutti i prodotti Hecten: necessaire, organizer e accessori per creare e mantenere le tue routine."
     },
     "CustomerService": {
       "title": "Servizio clienti - Hecten",
@@ -365,7 +366,7 @@
     },
     "Breadcrumbs": {
       "home": "Home",
-      "shop": "Negozio"
+      "products": "Prodotti"
     },
     "thumbnailAlt": "Anteprima",
     "GeoSuggestion": {
@@ -834,7 +835,7 @@
       "weight": "Peso",
       "dimensions": "Dimensioni",
       "shippingBullet1": "Spedizione del tuo ordine in meno di 24 ore dal lunedì al sabato (esclusi i giorni festivi)",
-      "shippingBullet2": "Consegna tracciata gratuita in 12 giorni per acquisti da 70€ (a casa)",
+      "shippingBullet2": "Consegna tracciata gratuita in 12 giorni per acquisti da 60€ (a casa)",
       "shippingBullet3": "Consegna standard tracciata 10 giorni a 5,90€ (a casa)",
       "shippingBullet4": "Traccia facilmente il tuo pacco via e-mail e sul sito web",
       "sizeGuideDescription": "I nostri pigiami hanno una vita elastica e ti vestiranno bene qualunque sia la tua misura. Hai dubbi? Contattaci.",
@@ -888,7 +889,7 @@
       "title": "Garanzie",
       "item1": "Cambi gratuiti entro 14 giorni dalla consegna",
       "item2": "Spedizione a domicilio dal giorno successivo",
-      "item3": "Consegna tracciata gratuita da 70€ di acquisto",
+      "item3": "Consegna tracciata gratuita da 60€ di acquisto",
       "item4": "Pagamento in 4 rate con PayPal",
       "item5": "Doppio controllo qualità"
     }

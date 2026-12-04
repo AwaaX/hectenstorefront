@@ -1,12 +1,12 @@
 {
   "NavBar": {
     "Top": {
-      "alert": "Gratis levering op bestellingen boven de €70. Mis de korting niet."
+      "alert": "Gratis bezorging voor bestellingen boven 60€"
     },
     "Middle": {
       "Instagram": "Instagram",
       "Tiktok": "Tiktok",
-      "alert": "Nieuwe kerstpyjama's {year} collectie hier"
+      "alert": "Ontvang 10% welkomstkorting met de promotiecode <b>BVN10</b> 🎉"
     },
     "Main": {
       "NavMenu": {
@@ -21,12 +21,12 @@
         "women": "damesmaat beschikbaar"
       },
       "IconMenu": {
-        "Account": "Account",
-        "Search": "Zoeken",
+        "Account": "Mijn account",
+        "Search": "Zoek een product...",
         "Wishlist": "Verlanglijst",
         "Cart": "Winkelwagen",
-        "Help": "Hulp",
-        "Order": "Bestellen"
+        "Help": "Hulp krijgen",
+        "Order": "Bestel"
       },
       "MobileMenu": {
         "menu": "Menu"
@@ -44,7 +44,7 @@
       "shortdescription": "Doe mee aan het project en koop geweldige pyjama's en originele kleding voor Kerstmis en dit winterseizoen bij Hecten",
       "button": "winkel nu",
       "imageAlt": "Groen-rode gebreide kerstwanten en muts met cadeaudoos en zuurstokken",
-      "marketingText": "Routinemaker",
+      "marketingText": "Routine maker",
       "discover": "Ontdek de producten"
     },
     "Timer": {
@@ -70,7 +70,7 @@
     },
     "Services": {
       "card1": {
-        "heading": "Gratis levering voor bestellingen boven de €70",
+        "heading": "Gratis levering voor bestellingen boven de €60",
         "brief": "\"Ontvang gratis verzending bij elke bestelling. Niet tevreden? Stuur het naar ons terug.\""
       },
       "card2": {
@@ -115,12 +115,12 @@
       "viewAll": "Alles bekijken"
     },
     "Audience": {
-      "menTitle": "Heren",
-      "menText": "Voor jou bestuderen we het mannelijke denken en de mannelijke smaak om je producten te bieden die kiezen voor meer eenvoud en comfort in je dagelijks leven",
-      "menCta": "Herenproducten kopen",
-      "womenTitle": "Dames",
-      "womenText": "Voor jou hebben we de keuzes en dagelijkse gewoonten van vrouwen bestudeerd om je producten te bieden die je lang en op elk moment zullen vergezellen",
-      "womenCta": "Damesproducten kopen",
+      "menTitle": "Mannen",
+      "menText": "We bestuderen de denkwijze en smaak van mannen om je producten te kunnen bieden die het dagelijks leven eenvoudiger en comfortabeler maken.",
+      "menCta": "Toilettassen voor mannen bekijken",
+      "womenTitle": "Vrouwen",
+      "womenText": "We hebben de keuzes en gewoonten van vrouwen in hun dagelijks leven geobserveerd om je producten te kunnen bieden die je lang en op elk moment van je leven zullen vergezellen.",
+      "womenCta": "Bekijk toilettassen voor vrouwen",
       "kidTitle": "Kinderen",
       "kidText": "Voor hen maken we veelzijdige, speelse en stevige producten om hen te begeleiden naar hun dromen en hen te steunen in hun ontwikkeling en creativiteit",
       "kidCta": "Kinderproducten kopen",
@@ -128,28 +128,28 @@
       "girlCta": "Alleen meisjesproducten kopen"
     },
     "BestSellers": {
-      "title": "Veel gevraagd deze week"
+      "title": "Veelgevraagd deze week"
     },
     "FeaturedCategories": {
       "title": "Uitgelichte categorieën",
-      "shop": "Kopen",
+      "shop": "Nu kopen",
       "previous": "Vorige categorieën",
       "next": "Volgende categorieën"
     },
     "StayFocus": {
-      "storyTitleLine1": "Geschiedenis bekijk je niet,",
-      "storyTitleLine2": "die maak je",
-      "storyText": "Producten gemaakt om je in je dagelijks leven te begeleiden. Een jong team dat producten maakt die jouw waarden respecteren.",
+      "storyTitleLine1": "Geschiedenis is niet iets waar je naar kijkt,",
+      "storyTitleLine2": "het wordt gecreëerd",
+      "storyText": "Producten die gemaakt zijn om je te begeleiden in je dagelijkse leven. Een jong team dat ernaar streeft producten te maken die jouw waarden respecteren.",
       "brand": "Stay Focus®",
       "brandTagline": "Jouw moment, jouw routine",
       "uniqueTitle": "Uniek",
-      "uniqueText": "Geniet van een fijne routine met producten die je bij je dagelijkse uitdagingen begeleiden",
+      "uniqueText": "Geniet van een aangename routine met producten die je ondersteunen bij je dagelijkse uitdagingen.",
       "uniqueTag": "Jouw routine",
       "simpleTitle": "Eenvoudig",
-      "simpleText": "Geniet van de eenvoud en het gebruiksgemak van onze producten en begin ontspannen aan je dag",
+      "simpleText": "Geniet van de eenvoud en het gebruiksgemak van onze producten en benader je dag op een ontspannen manier.",
       "simpleTag": "Jouw moment",
       "modernTitle": "Modern",
-      "modernText": "Jouw welzijn met speelse, moderne designproducten",
+      "modernText": "Jouw welzijn met leuke, moderne designproducten",
       "modernTag": "Jouw stijl"
     },
     "ProductCarousel": {
@@ -157,7 +157,7 @@
       "next": "Volgende producten"
     },
     "NewArrivals": {
-      "title": "De nieuwkomers"
+      "title": "Laatste toevoegingen"
     }
   },
   "Footer": {
@@ -215,40 +215,41 @@
       "txt5": "houden binnenkort contact.",
       "successMessage": "Bedankt voor het aanmelden voor de nieuwsbrief! We houden binnenkort contact.",
       "Placeholder": "Uw e-mail",
-      "title": "Schrijf je in voor onze nieuwsbrief",
-      "text": "Krijg 10% extra op je eerste bestelling",
+      "title": "Aanmelden voor de nieuwsbrief",
+      "text": "Ontvang 10% extra op je eerste bestelling",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "Je e-mail",
-      "signUp": "Inschrijven"
+      "emailPlaceholder": "Uw e-mail",
+      "signUp": "Aanmelden"
     },
     "Reassurance": {
-      "service": "Reactieve, menselijke klantenservice 24/7",
-      "shipping": "Snelle verzending binnen 48 uur met gedetailleerde tracking",
+      "service": "24/7 responsieve, menselijke klantenservice",
+      "shipping": "Snelle levering binnen 48 uur met gedetailleerde tracering",
       "returns": "Gratis, eenvoudig en snel retourneren binnen 24 uur",
-      "instalments": "Betalen in termijnen mogelijk"
+      "instalments": "Betaling in termijnen beschikbaar"
     },
     "Columns": {
-      "usefulLinks": "Handige links",
-      "viewBasket": "Bekijk mijn winkelmand",
-      "seeWishlist": "Bekijk mijn verlanglijst",
+      "usefulLinks": "Nuttige links",
+      "viewBasket": "Mijn winkelmandje bekijken",
+      "seeWishlist": "Bekijk mijn verlanglijstje",
       "finalizeOrder": "Mijn bestelling afronden",
-      "help": "Hulp",
+      "bestProducts": "Onze beste producten",
+      "help": "Help",
       "customerService": "Klantenservice",
       "trackOrder": "Mijn bestelling volgen",
-      "delivery": "Levering en retouren",
+      "delivery": "Levering en retourneren",
       "termsDelivery": "Leveringsvoorwaarden",
-      "returns": "Retouren en terugbetalingen"
+      "returns": "Retourneren en terugbetalen"
     },
     "Legal": {
       "customerService": "Klantenservice",
-      "contactUs": "Contact",
-      "changeCountry": "Wijzig je land",
-      "tagline": "Wij verbeteren de routine van duizenden mannen en vrouwen",
-      "termsOfUse": "Gebruiksvoorwaarden",
+      "contactUs": "Contacteer ons",
+      "changeCountry": "Land wijzigen",
+      "tagline": "We verbeteren de routines van duizenden mannen en vrouwen",
+      "termsOfUse": "Juridische informatie",
       "privacy": "Privacybeleid",
       "termsSale": "Algemene verkoopvoorwaarden",
       "rights": "Hecten. Alle rechten voorbehouden.",
-      "secure": "Je betalingen zijn veilig"
+      "secure": "Uw betalingen zijn veilig"
     }
   },
   "Metadata": {
@@ -257,8 +258,8 @@
       "description": "Pagina niet gevonden"
     },
     "Home": {
-      "title": "Home - Hecten",
-      "description": "Doe mee aan het project en koop geweldige pyjama's en originele kleding voor Kerstmis en dit winterseizoen bij Hecten"
+      "title": "Hecten - Routine maker",
+      "description": "Ontdek de producten van Hecten om je dagelijkse verzorgingsroutine en je comfort thuis of onderweg te verbeteren. Ontworpen om jou te bevallen."
     },
     "Checkout": {
       "title": "Afrekenen - Hecten",
@@ -312,9 +313,9 @@
       "title": "Bestelling bevestigd - Hecten",
       "description": "Je aankoop is succesvol voltooid."
     },
-    "AllPyjamas": {
-      "title": "Kerstpyjama's - Hecten",
-      "description": "Doe mee met het project en koop geweldige pyjama's en originele kleding voor Kerstmis en dit winterseizoen bij Hecten"
+    "Products": {
+      "title": "Producten - Hecten",
+      "description": "Ontdek alle Hecten-producten: toilettassen, organizers en accessoires om je routines op te bouwen en vol te houden."
     },
     "CustomerService": {
       "title": "Klantenservice - Hecten",
@@ -365,7 +366,7 @@
     },
     "Breadcrumbs": {
       "home": "Home",
-      "shop": "Winkel"
+      "products": "Producten"
     },
     "thumbnailAlt": "Miniatuur",
     "GeoSuggestion": {
@@ -834,7 +835,7 @@
       "weight": "Gewicht",
       "dimensions": "Afmetingen",
       "shippingBullet1": "Verzending van uw bestelling in minder dan 24 uur van maandag tot zaterdag (met uitzondering van feestdagen)",
-      "shippingBullet2": "Gratis 12-dag bijgehouden levering vanaf €70 aankoop (thuis)",
+      "shippingBullet2": "Gratis 12-dag bijgehouden levering vanaf €60 aankoop (thuis)",
       "shippingBullet3": "Standaard getraceerde levering 10 dagen voor €5,90 (thuis)",
       "shippingBullet4": "Volg je pakket eenvoudig per e-mail en op de website",
       "sizeGuideDescription": "Onze pyjama’s hebben een elastische tailleband en passen goed, ongeacht je taillemaat. Twijfel je? Neem contact met ons op.",
@@ -888,7 +889,7 @@
       "title": "Garanties",
       "item1": "Gratis ruilen tot 14 dagen na levering",
       "item2": "Thuisbezorging vanaf de volgende dag",
-      "item3": "Gratis verzending met track & trace vanaf €70",
+      "item3": "Gratis verzending met track & trace vanaf €60",
       "item4": "Betalen in 4 termijnen met PayPal",
       "item5": "Dubbele kwaliteitscontrole"
     }

@@ -1,5 +1,6 @@
 import { Radio as RadioGroupOption } from "@headlessui/react"
-import { Button, Text, clx } from "@medusajs/ui"
+import { Text, clx } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { useTranslations } from "next-intl"
 import React, { useContext, useMemo, useState, type JSX } from "react"
 

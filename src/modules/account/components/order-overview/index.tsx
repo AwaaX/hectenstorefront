@@ -1,7 +1,7 @@
 "use client"
 
 import { ShoppingBag } from "@medusajs/icons"
-import { Button } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 
 import OrderCard from "../order-card"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"

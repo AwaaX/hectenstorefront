@@ -17,6 +17,7 @@ import {
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
 import { useTranslations } from "next-intl"
+import { buttonVariants } from "@modules/common/components/button"
 
 type SummaryProps = {
   cart: HttpTypes.StoreCart & {
@@ -70,7 +71,7 @@ const Summary = ({ cart, shippingOptions = [] }: SummaryProps) => {
           href={{ pathname: "/checkout", query: { step } }}
           data-testid="checkout-button"
         >
-          <span className="flex items-center justify-center gap-x-2 h-[52px] w-full rounded-[6px] bg-[#ef7a4c] hover:bg-[#e2683a] text-[17px] font-semibold text-white duration-200">
+          <span className={buttonVariants({ size: "large", className: "w-full text-[17px]" })}>
             <LockClosedSolid />
             {t("checkout")}
           </span>

@@ -1,6 +1,7 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import EmptyCartIcon from "@modules/common/icons/empty-cart"
 import { getTranslations } from "next-intl/server"
+import { buttonVariants } from "@modules/common/components/button"
 
 const EmptyCartMessage = async () => {
   const t = await getTranslations("Cart.Empty")
@@ -19,7 +20,7 @@ const EmptyCartMessage = async () => {
       {/* CTA Button */}
       <LocalizedClientLink
         href={"/products"}
-        className="inline-flex items-center justify-center h-[52px] px-11 mt-10 rounded-[6px] bg-[#ef7a4c] hover:bg-[#e2683a] text-[17px] font-semibold text-white duration-200"
+        className={buttonVariants({ size: "large", className: "mt-10 px-11 text-[17px]" })}
       >
         {t("cta")}
       </LocalizedClientLink>

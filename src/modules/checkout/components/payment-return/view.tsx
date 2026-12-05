@@ -7,7 +7,8 @@ import {
   LockClosedSolid,
   XCircleSolid,
 } from "@medusajs/icons"
-import { Button, clx } from "@medusajs/ui"
+import { clx } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"

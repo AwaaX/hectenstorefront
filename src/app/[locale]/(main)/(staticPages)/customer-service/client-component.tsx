@@ -9,7 +9,7 @@ import {
     MdCheck,
 } from "react-icons/md";
 import ReCAPTCHA from "react-google-recaptcha";
-import { Button } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { Banner } from '@modules/common/components/swh/utilities';
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useTranslations } from "next-intl"

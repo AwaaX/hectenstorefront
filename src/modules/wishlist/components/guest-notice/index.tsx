@@ -1,4 +1,5 @@
 import { User } from "@medusajs/icons"
+import { buttonVariants } from "@modules/common/components/button"
 
 type GuestWishlistNoticeProps = {
   actionHref: string
@@ -29,7 +30,7 @@ export default function GuestWishlistNotice({
       </div>
       <a
         href={actionHref}
-        className="inline-flex h-11 shrink-0 items-center justify-center bg-[#ef7a4c] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#e2683a]"
+        className={buttonVariants({ className: "shrink-0" })}
       >
         {actionLabel}
       </a>

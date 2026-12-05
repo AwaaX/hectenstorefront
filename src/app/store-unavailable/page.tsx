@@ -12,6 +12,7 @@ import {
   STORE_UNAVAILABLE_HEADER,
   STORE_UNAVAILABLE_LOCALE_HEADER,
 } from "@lib/util/store-unavailable"
+import { buttonVariants } from "@modules/common/components/button"
 
 // Served by the middleware with a 503 when no region is configured, so it must
 // be rendered per request and never cached as a regular page.
@@ -127,7 +128,7 @@ export default async function StoreUnavailablePage() {
           {/* Plain link reloads the visitor's own URL, no JavaScript needed */}
           <a
             href=""
-            className="mt-8 inline-flex h-[50px] items-center justify-center rounded-[6px] bg-[#ef7a4c] px-10 text-[16px] font-semibold text-white duration-200 hover:bg-[#e2683a]"
+            className={buttonVariants({ size: "large", className: "mt-8 px-10" })}
           >
             {t("retry")}
           </a>

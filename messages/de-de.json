@@ -688,7 +688,10 @@
       "guestSavedTitle": "Im Browser gespeichert",
       "guestSavedDescription": "Dieser Artikel wird auf diesem Gerät gespeichert. Erstelle ein Konto, um ihn dauerhaft zu speichern und deine Wunschliste zu teilen.",
       "guestRemovedTitle": "Entfernt",
-      "guestRemovedDescription": "Artikel aus deiner im Browser gespeicherten Wunschliste entfernt."
+      "guestRemovedDescription": "Artikel aus deiner im Browser gespeicherten Wunschliste entfernt.",
+      "viewWishlist": "Meine Wunschliste ansehen",
+      "createAccount": "Konto erstellen",
+      "close": "Schließen"
     },
     "GuestNotice": {
       "heading": "Du bist nicht angemeldet",
@@ -1224,88 +1227,88 @@
       },
       "faqSections": [
         {
-          "eyebrow": "Erfahren Sie mehr über die Verfolgung und Zustellung Ihrer Bestellung",
-          "heading": "Lieferung und Verfolgung",
+          "eyebrow": "Erfahren Sie mehr über die Sendungsverfolgung und den Versand Ihrer Bestellung",
+          "heading": "Lieferung und Sendungsverfolgung",
           "items": [
             {
               "question": "Meine Bestellung verfolgen",
-              "answer": "Um Ihre Bestellung zu verfolgen, gehen Sie auf die Seite [Meine Bestellung verfolgen](/track-my-order) und geben Sie die Tracking-Nummer ein, die Sie in der Versand-E-Mail Ihrer Bestellung erhalten haben."
+              "answer": "Um Ihre Bestellung zu verfolgen, besuchen Sie die Seite [meine Bestellung verfolgen](/track-my-order) und geben Sie die Sendungsnummer ein, die Sie in Ihrer Versandbestätigung per E-Mail erhalten haben."
             },
             {
-              "question": "Meine Lieferadresse ändern",
-              "answer": "Sie haben 24 Stunden nach Ihrer Bestellung Zeit, uns eine Adressänderung per E-Mail an [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) mitzuteilen, danach kann keine Rücksendung oder Erstattung mehr erfolgen."
+              "question": "Lieferadresse ändern",
+              "answer": "Sie haben 24 Stunden nach Aufgabe Ihrer Bestellung Zeit, uns eine Adressänderung per E-Mail an [customer@hecten.com](mailto:customer@hecten.com) mitzuteilen. Nach Ablauf dieser Frist sind Rückgabe oder Erstattung nicht mehr möglich."
             },
             {
-              "question": "Lieferfrist",
-              "answer": "Für die Bearbeitung und den Versand Ihrer Bestellung sind 24 bis 72 Stunden erforderlich. Die Lieferzeit variiert zwischen 5 und 12 Tagen, abhängig von der Liefermethode und dem Land, in das Sie liefern."
+              "question": "Versand und Lieferzeit",
+              "answer": "Für die Bearbeitung und den Versand Ihrer Bestellung benötigen wir 24 bis 72 Stunden. Die Lieferzeit beträgt je nach Versandart und Lieferland zwischen 5 und 12 Tagen."
             },
             {
-              "question": "Ein Konto erstellen",
-              "answer": "Um ein Konto zu erstellen und von Angeboten und Gutscheinen für Ihre zukünftigen Einkäufe zu profitieren, sowie eine Übersicht über Ihre Bestellungen und direkten Zugang zu Ihren Rechnungen zu erhalten, gehen Sie auf die Seite [Mein Konto](/account)."
+              "question": "Konto bei Hecten erstellen oder anmelden",
+              "answer": "Um ein Konto zu erstellen oder sich anzumelden und Angebote, Gutscheine, Bestellverlauf sowie Rechnungen einzusehen, besuchen Sie den Bereich [Mein Konto](/account)."
             },
             {
-              "question": "Land der Lieferung",
-              "answer": "Wir liefern in alle europäischen Länder und international. Wählen Sie Ihr übliches Land im Menü oben auf der Website und wählen Sie Ihre bevorzugte Liefermethode, wenn Sie Ihre Bestellung aufgeben.\nNur für die französischen Kunden, können Sie auf unserem französischen Shop unter [www.noel-shop.fr](https://www.noel-shop.fr) bestellen."
+              "question": "Lieferländer",
+              "answer": "Wir liefern weltweit. Vergewissern Sie sich, dass Sie sich auf der richtigen Länderseite von Hecten.com befinden. Überprüfen Sie im oberen Menü, ob das Lieferland korrekt ist. Vor Abschluss der Bestellung werden Sie aufgefordert, Ihre bevorzugte Versandart auszuwählen."
             },
             {
-              "question": "Getrennte Pakete",
-              "answer": "Our products are shipped in a single package. In rare cases we may have to make a delivery in two separate packages for logistical reasons. In this case we will cover 100% of the additional cost of this second package and you will not have to pay anything."
+              "question": "Ich habe nicht alle Artikel erhalten (getrennte Pakete)",
+              "answer": "Aus logistischen Gründen kann Ihre Bestellung in zwei getrennten Paketen verschickt werden. In diesem Fall übernehmen wir die zusätzlichen Versandkosten vollständig. Wenn Ihre Bestellung mehrere Produkte enthält und Sie nicht alles erhalten haben, wurde die Lieferung möglicherweise aufgeteilt."
             },
             {
               "question": "Zollgebühren",
-              "answer": "Je nach Lieferland können Zollgebühren für die Ware anfallen. Wir laden Sie ein, sich auf der Zoll-Website Ihres Landes zu informieren, ob Sie bei der Lieferung Ihres Pakets Zollgebühren zahlen müssen oder nicht."
+              "answer": "Wir liefern weltweit und Sie müssen keine Zollgebühren zahlen – Hecten.com übernimmt alle Kosten."
             },
             {
-              "question": "Mehrwertsteuer",
-              "answer": "Zu Ihrer Erleichterung sind alle unsere Preise inklusive Mehrwertsteuer angegeben, was bedeutet, dass die Mehrwertsteuer zum Zeitpunkt der Zahlung Ihrer Bestellung in unseren Preisen enthalten ist. Wenn Sie ein Unternehmen sind, können Sie die Mehrwertsteuer abziehen lassen, indem Sie uns per E-Mail unter [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) um eine Rechnung bitten."
+              "question": "Mehrwertsteuer (MwSt.)",
+              "answer": "Alle unsere Preise enthalten die Mehrwertsteuer (MwSt.). Wenn Sie ein Unternehmen sind, können Sie eine Rechnung ohne MwSt. per E-Mail anfordern unter [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
-              "question": "Persönliche Informationen",
-              "answer": "Hecten speichert keine Zahlungs- oder Kreditkarteninformationen. Unsere Website verwendet geprüfte, autorisierte und sichere externe Zahlungsabwickler wie Paypal oder Stripe, damit Sie Ihre Bestellungen sicher online bezahlen können."
+              "question": "Persönliche Daten",
+              "answer": "Wir speichern keine Zahlungs- oder Kreditkartendaten. Unsere Website verwendet geprüfte und sichere externe Zahlungsdienstleister wie PayPal oder Stripe, damit Sie Ihre Einkäufe sicher online bezahlen können."
             }
           ]
         },
         {
-          "eyebrow": "Einen Artikel zurückgeben, umtauschen oder erstatten",
+          "eyebrow": "Einen Artikel zurückgeben, umtauschen oder eine Rückerstattung beantragen",
           "heading": "Rückgabe und Umtausch",
           "items": [
             {
-              "question": "Rückgabebedingungen",
-              "answer": "Die Frist für Rückgabe und Umtausch beträgt 14 Tage.\nUnsere vollständigen Rückgabebedingungen finden Sie im Detail in unserer [Rückgabe- und Erstattungsrichtlinie hier](/return-and-refund)."
+              "question": "Bedingungen für Rückgabe und Umtausch",
+              "answer": "Die Rückgabe- und Umtauschfrist beträgt 14 Tage.\nUnsere vollständigen Rückgabebedingungen finden Sie auf unserer Seite [Rückgabe und Erstattung](/return-and-refund)."
             },
             {
               "question": "Fehler in meiner Bestellung",
-              "answer": "Wenn Sie Ihre Bestellung erhalten haben und Ihnen ein Produkt fehlt oder Sie ein falsches Produkt erhalten haben, wenden Sie sich bitte an unseren Kundenservice unter [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "answer": "Wenn ein Produkt fehlt oder Sie einen falschen Artikel erhalten haben, wenden Sie sich bitte an unseren Kundenservice unter [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
-              "question": "Meine Bestellung kam beschädigt an",
-              "answer": "Wenn Sie Ihre Bestellung erhalten haben und die Produkte beschädigt sind, müssen Sie alle Beweise sammeln, die zeigen, dass die Produkte bei der Lieferung beschädigt worden sind.\nSchicken Sie uns so schnell wie möglich nach Erhalt Ihres Pakets Fotos der beschädigten Verpackung und des Schadens an den von Ihnen bestellten Artikeln per E-Mail an [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Meine Bestellung ist beschädigt angekommen",
+              "answer": "Wenn Ihre Bestellung beschädigt angekommen ist, sammeln Sie bitte alle Beweise (Fotos, Videos), die zeigen, dass die Artikel während des Transports beschädigt wurden.\nSenden Sie uns so schnell wie möglich nach Erhalt Fotos der beschädigten Verpackung und der Produkte per E-Mail an [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Adresse für Rückgabe und Umtausch",
-              "answer": "Rücksendungen und Umtausch von Bestellungen erfolgen am Sitz des Unternehmens unter der folgenden Adresse:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANKREICH\nKontaktieren Sie uns vor Ihrer Rückgabe oder Ihrem Umtausch per E-Mail an [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Rücksendeadresse",
+              "answer": "Rückgaben und Umtausch erfolgen an folgende Adresse:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANKREICH\nBitte kontaktieren Sie uns vorab per E-Mail unter [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Umtausch beantragen",
-              "answer": "Wenn Sie einen Umtausch wünschen, müssen Sie unseren Kundendienst unter [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) kontaktieren.\nAbhängig vom Grund Ihres Umtausches, den Versandkosten und der Anzahl der Artikel, die Sie umtauschen möchten, können die Versandkosten angeboten, mit Ihnen geteilt oder vollständig zu Ihren Lasten übernommen werden (durchschnittlich 11€ EUR)."
+              "question": "Umtausch anfordern",
+              "answer": "Wenn Sie einen Umtausch wünschen, kontaktieren Sie unseren Kundenservice unter [customer@hecten.com](mailto:customer@hecten.com).\nJe nach Grund, Transportkosten und Anzahl der Artikel können die Versandkosten kostenlos, anteilig oder vollständig zu Ihren Lasten sein."
             },
             {
-              "question": "Fehler in der Adresse",
-              "answer": "Wenn die Zustelladresse falsch ist und die 24-Stunden-Frist überschritten wird, können wir die Zustellung Ihres Pakets und dessen Rückerstattung nicht mehr garantieren, wenn wir es nicht wiederfinden können.\nSie sollten jedoch wissen, dass wir für diese Art von Problem alles tun, um eine Adressänderung direkt bei unserem Logistikpartner zu melden, damit dieser die Lieferadresse Ihres Pakets während des Transports ändern kann; diese Prozesse sind recht langwierig, daher müssen Sie uns so schnell wie möglich unter [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) kontaktieren."
+              "question": "Falsche Adresse",
+              "answer": "Wenn die Lieferadresse falsch ist und die 24-Stunden-Frist überschritten wurde, können wir die Lieferung oder Rückerstattung nicht garantieren.\nWir werden jedoch versuchen, die Adresse direkt bei unserem Logistikpartner zu ändern. Bitte kontaktieren Sie uns so schnell wie möglich unter [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Meine Bestellung ändern und/oder stornieren",
-              "answer": "Sie können eine Bestellung innerhalb von maximal 24 Stunden nach Aufgabe der Bestellung direkt stornieren oder ändern.\nKontaktieren Sie uns so schnell wie möglich unter [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com).\nWenn diese 24 Stunden verstrichen sind und Ihre Bestellung bereits versandt wurde, ist eine Stornierung oder Änderung der Bestellung nicht möglich und Sie müssen bis zum Ende des Lieferprozesses warten, um eine Rücksendung vorzunehmen oder eine neue Bestellung aufzugeben, wenn Sie weitere Artikel erhalten möchten."
+              "question": "Bestellung ändern oder stornieren",
+              "answer": "Sie können Ihre Bestellung innerhalb von 24 Stunden nach Auftragserteilung ändern oder stornieren.\nKontaktieren Sie uns schnellstmöglich unter [customer@hecten.com](mailto:customer@hecten.com).\nNach Ablauf dieser Frist und bei bereits erfolgtem Versand ist keine Änderung mehr möglich. Warten Sie die Lieferung ab und leiten Sie gegebenenfalls eine Rückgabe ein oder geben Sie eine neue Bestellung auf."
             },
             {
-              "question": "Einen nicht vorrätigen Artikel vorbestellen",
-              "answer": "Wenn Sie einen Artikel vorbestellen möchten, der nicht mehr vorrätig ist, können Sie sich unter [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) an uns wenden, um eine vorrangige Bestellung für unseren nächsten Vorrat aufzugeben."
+              "question": "Vorbestellung eines ausverkauften Artikels",
+              "answer": "Um einen ausverkauften Artikel vorzubestellen, kontaktieren Sie uns bitte unter [customer@hecten.com](mailto:customer@hecten.com), um eine Prioritätsbestellung für den nächsten Bestand aufzugeben."
             }
           ]
         }
       ],
       "form": {
-        "description": "Nutzen Sie dieses Formular, um den Kundendienst per E-Mail unter customer@thechristmasfabric.com zu kontaktieren",
+        "description": "Verwenden Sie dieses Formular, um den Kundendienst per E-Mail an customer@hecten.com zu kontaktieren",
         "heading": "Kundendienst kontaktieren",
         "firstNameLabel": "Ihr Vorname",
         "firstNamePlaceholder": "Vorname",

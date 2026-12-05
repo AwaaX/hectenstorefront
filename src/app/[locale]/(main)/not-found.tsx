@@ -4,6 +4,7 @@ import { Link } from "@i18n/routing"
 import { getTranslations } from "next-intl/server"
 import { getLocalizedMetadata } from "@lib/util/metadata"
 import { FaHome } from "react-icons/fa"
+import { buttonVariants } from "@modules/common/components/button"
 
 export async function generateMetadata(): Promise<Metadata> {
   return getLocalizedMetadata("Metadata.NotFound")
@@ -33,14 +34,14 @@ export default async function NotFound() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3 md:py-4 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition-colors duration-300 group"
+            className={buttonVariants({ size: "large", className: "group" })}
           >
             <FaHome className="text-lg" />
             <span>{t("cta")}</span>
           </Link>
           <Link
             href="/products"
-            className="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3 md:py-4 bg-gray-100 text-gray-900 font-semibold rounded-lg hover:bg-gray-200 transition-colors duration-300"
+            className={buttonVariants({ variant: "secondary", size: "large" })}
           >
             <span>Browse Products</span>
             <ArrowUpRightMini className="group-hover:rotate-45 ease-in-out duration-150" />

@@ -2,7 +2,9 @@
 
 import { generateWishlistShareUrl } from "@lib/data/wishlist"
 import { CheckCircleSolid, Link, SquareTwoStack } from "@medusajs/icons"
-import { Button, Label, clx, toast } from "@medusajs/ui"
+import { Label, clx } from "@medusajs/ui"
+import { toast } from "@modules/common/components/toast"
+import { Button } from "@modules/common/components/button"
 import { useEffect, useRef, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 

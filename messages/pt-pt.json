@@ -688,7 +688,10 @@
       "guestSavedTitle": "Guardado no seu navegador",
       "guestSavedDescription": "Este artigo fica guardado neste dispositivo. Crie uma conta para o manter permanentemente e partilhar a sua lista de desejos.",
       "guestRemovedTitle": "Removido",
-      "guestRemovedDescription": "Artigo removido da lista de desejos guardada no navegador."
+      "guestRemovedDescription": "Artigo removido da lista de desejos guardada no navegador.",
+      "viewWishlist": "Ver a minha lista de desejos",
+      "createAccount": "Criar conta",
+      "close": "Fechar"
     },
     "GuestNotice": {
       "heading": "Não iniciou sessão",
@@ -1224,88 +1227,88 @@
       },
       "faqSections": [
         {
-          "eyebrow": "Mais informações sobre o seguimento e a entrega da sua encomenda",
-          "heading": "Entrega e seguimento",
+          "eyebrow": "Saiba mais sobre o envio e o acompanhamento da sua encomenda",
+          "heading": "Envio e acompanhamento",
           "items": [
             {
-              "question": "Seguir a minha encomenda",
-              "answer": "Para acompanhar a sua encomenda, aceda à página [seguir a minha encomenda](/track-my-order) e introduza o número de seguimento que recebeu no e-mail de envio da encomenda."
+              "question": "Acompanhar a minha encomenda",
+              "answer": "Para acompanhar a sua encomenda, aceda à página [acompanhar a minha encomenda](/track-my-order) e insira o número de rastreamento que recebeu no e-mail de expedição."
             },
             {
-              "question": "Alterar a minha morada de entrega",
-              "answer": "Dispõe de 24 horas após efetuar a encomenda para nos comunicar uma alteração de morada por e-mail para [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com). Após este prazo, não será possível qualquer devolução ou reembolso."
+              "question": "Alterar o meu endereço de entrega",
+              "answer": "Tem 24 horas após efetuar a encomenda para nos comunicar uma alteração de morada por e-mail para [customer@hecten.com](mailto:customer@hecten.com). Após esse prazo, não será possível efetuar reembolsos ou devoluções."
             },
             {
-              "question": "Prazo de entrega",
-              "answer": "São necessárias 24 a 72 horas para processar e enviar a sua encomenda. O prazo de entrega varia entre 5 e 12 dias, consoante o método de entrega e o país de entrega."
+              "question": "Envio e prazo de entrega",
+              "answer": "São necessárias entre 24 e 72 horas para processar e expedir a sua encomenda. O prazo de entrega varia entre 5 a 12 dias, dependendo do método de envio e do país de destino."
             },
             {
-              "question": "Criar uma conta",
-              "answer": "Para criar uma conta e beneficiar de ofertas e cupões nas suas próximas compras, bem como de um histórico das suas encomendas e acesso direto às suas faturas, aceda à página [a minha conta](/account)."
+              "question": "Criar ou aceder à minha conta Hecten",
+              "answer": "Para criar ou aceder à sua conta e beneficiar de ofertas, cupões, histórico de encomendas e acesso direto às suas faturas, visite [a página Minha Conta](/account)."
             },
             {
-              "question": "País de entrega",
-              "answer": "Enviamos para todos os países europeus e a nível internacional. Escolha o seu país habitual no menu no topo do site e escolha o método de entrega que preferir ao efetuar a encomenda.\nApenas para clientes franceses: pode encomendar na nossa loja francesa em [www.noel-shop.fr](https://www.noel-shop.fr)"
+              "question": "Países de entrega",
+              "answer": "Entregamos em todo o mundo. Verifique se está no site Hecten.com correspondente ao seu país. Confirme no menu superior se o país de entrega está correto. Antes do pagamento, poderá escolher o método de envio preferido."
             },
             {
-              "question": "Embalagens separadas",
-              "answer": "Os nossos produtos são enviados numa única embalagem. Mais raramente, por razões logísticas, podemos ter de fazer a entrega em duas embalagens separadas. Nesse caso, suportamos 100% do custo adicional desta segunda embalagem e não terá de pagar nada."
+              "question": "Não recebi toda a minha encomenda (enviada em pacotes separados)",
+              "answer": "Por motivos logísticos, a sua encomenda poderá ser enviada em dois pacotes separados. Neste caso, a Hecten suporta totalmente os custos adicionais. Se a sua encomenda tiver vários produtos e não tiver recebido todos, poderá ter sido dividida em várias remessas."
             },
             {
-              "question": "Taxas aduaneiras",
-              "answer": "Consoante o país de entrega, podem ser aplicadas taxas aduaneiras sobre a mercadoria. Recomendamos que consulte o site das alfândegas do seu país para saber se terá de pagar taxas aduaneiras na entrega da sua encomenda."
+              "question": "Taxas alfandegárias",
+              "answer": "Entregamos em todo o mundo e não terá de pagar quaisquer taxas alfandegárias – tudo é tratado pela Hecten.com."
             },
             {
-              "question": "Imposto sobre o valor acrescentado",
-              "answer": "Para sua comodidade, todos os nossos preços são apresentados com IVA incluído, o que significa que o Imposto sobre o Valor Acrescentado (IVA) está incluído nos nossos preços no momento do pagamento da sua encomenda. Se for uma empresa, pode deduzir o IVA pedindo-nos uma fatura por e-mail para [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Imposto sobre o Valor Acrescentado (IVA)",
+              "answer": "Para sua conveniência, todos os nossos preços incluem IVA. Se for uma empresa, pode solicitar uma fatura sem IVA enviando um e-mail para [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
-              "question": "Informações pessoais",
-              "answer": "A Hecten não armazena quaisquer informações de pagamento ou de cartão de crédito. O nosso site utiliza processadores de pagamento externos verificados, autorizados e seguros, como o Paypal ou o Stripe, para que possa pagar as suas encomendas online em segurança."
+              "question": "Dados pessoais",
+              "answer": "Não armazenamos dados de pagamento ou de cartões de crédito. O nosso site utiliza processadores de pagamento externos verificados e seguros, como PayPal ou Stripe, para garantir que pode pagar as suas encomendas online com segurança."
             }
           ]
         },
         {
-          "eyebrow": "Devolver um artigo, fazer uma troca ou obter um reembolso",
-          "heading": "Devolução e troca",
+          "eyebrow": "Devolver um artigo, solicitar uma troca ou reembolso",
+          "heading": "Devoluções e trocas",
           "items": [
             {
-              "question": "Condições de devolução",
-              "answer": "O prazo para devoluções e trocas é de 14 dias.\nPode consultar a nossa política de devoluções completa e detalhada na nossa [política de devoluções e reembolsos aqui](/return-and-refund)."
+              "question": "Condições de devolução e troca",
+              "answer": "O prazo para devoluções e trocas é de 14 dias.\nPode consultar a nossa política completa de devolução na página [devolução e reembolso](/return-and-refund)."
             },
             {
               "question": "Erro na minha encomenda",
-              "answer": "Se recebeu a sua encomenda e falta algum produto ou recebeu um produto errado, contacte o nosso apoio ao cliente em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "answer": "Se recebeu a sua encomenda e está em falta um produto ou recebeu o artigo errado, contacte o nosso apoio ao cliente em [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
               "question": "A minha encomenda chegou danificada",
-              "answer": "Se recebeu a sua encomenda e os produtos estão danificados, deve reunir todas as provas que demonstrem que os produtos foram danificados durante a entrega.\nEnvie-nos, o mais rapidamente possível após receber a encomenda, fotografias da embalagem danificada e dos danos nos artigos encomendados por e-mail para [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "answer": "Se a sua encomenda chegou danificada, recolha todas as provas (fotos, vídeos) que mostrem os danos ocorridos durante o transporte.\nEnvie-nos o mais rapidamente possível as fotos da embalagem danificada e dos produtos afetados para [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
               "question": "Morada para devoluções e trocas",
-              "answer": "As devoluções e trocas de encomendas são feitas na sede da empresa, na seguinte morada\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANÇA\nContacte-nos por e-mail antes da sua devolução ou troca em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "answer": "As devoluções e trocas devem ser enviadas para a sede da empresa no seguinte endereço:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANÇA\nContacte-nos por e-mail antes de proceder à devolução ou troca: [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Obter uma troca",
-              "answer": "Se pretender uma troca, deve contactar o nosso apoio ao cliente em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com).\nConsoante o motivo da troca, o custo do envio e o número de artigos que pretende trocar, os portes podem ser oferecidos, partilhados consigo ou totalmente a seu cargo (em média 11€ EUR)."
+              "question": "Solicitar uma troca",
+              "answer": "Se deseja solicitar uma troca, contacte o nosso apoio ao cliente através de [customer@hecten.com](mailto:customer@hecten.com).\nConsoante o motivo da troca, o custo do transporte e o número de artigos, os portes podem ser gratuitos, partilhados ou totalmente suportados por si."
             },
             {
-              "question": "Erro na morada",
-              "answer": "Se a morada de entrega estiver incorreta e o prazo de comunicação de 24 horas tiver sido ultrapassado, já não podemos garantir a entrega da sua encomenda nem o seu reembolso caso não a consigamos recuperar.\nNo entanto, saiba que fazemos todos os possíveis para comunicar este tipo de problema e a alteração de morada diretamente ao nosso parceiro logístico, para que possa alterar a morada de entrega da sua encomenda durante o transporte; estes processos são bastante demorados, pelo que deve contactar-nos o mais rapidamente possível em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Erro no endereço",
+              "answer": "Se o endereço de entrega estiver incorreto e o prazo de 24 horas já tiver passado, não poderemos garantir a entrega nem o reembolso caso o pacote não possa ser recuperado.\nFaremos o possível para comunicar a alteração de morada ao nosso parceiro logístico. Contacte-nos o mais rapidamente possível através de [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Alterar e/ou cancelar a minha encomenda",
-              "answer": "Pode cancelar ou alterar uma encomenda diretamente no prazo máximo de 24 horas após a ter efetuado.\nContacte-nos o mais rapidamente possível em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)\nSe este prazo de 24 horas tiver passado e a sua encomenda já tiver sido enviada, não será possível cancelá-la ou alterá-la, e terá de aguardar o fim do processo de entrega para proceder a uma devolução ou efetuar uma nova encomenda, se pretender receber mais artigos."
+              "question": "Modificar ou cancelar a minha encomenda",
+              "answer": "Pode cancelar ou modificar a sua encomenda num prazo máximo de 24 horas após a realização.\nContacte-nos o mais cedo possível em [customer@hecten.com](mailto:customer@hecten.com).\nSe este prazo for ultrapassado e a encomenda já tiver sido expedida, não será possível anulá-la ou alterá-la. Terá de esperar pela entrega e depois iniciar um processo de devolução ou efetuar uma nova encomenda."
             },
             {
-              "question": "Encomendar antecipadamente um artigo esgotado",
-              "answer": "Para encomendar antecipadamente um artigo esgotado, pode contactar-nos em [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) para fazer uma encomenda prioritária no nosso próximo stock."
+              "question": "Pré-encomendar um artigo esgotado",
+              "answer": "Para pré-encomendar um artigo esgotado, contacte-nos através de [customer@hecten.com](mailto:customer@hecten.com) para garantir uma reserva prioritária no próximo stock."
             }
           ]
         }
       ],
       "form": {
-        "description": "Utilize este formulário para contactar o apoio ao cliente por e-mail em customer@thechristmasfabric.com",
+        "description": "Utilize este formulário para contactar o apoio ao cliente por e-mail através de customer@hecten.com",
         "heading": "Contactar o apoio ao cliente",
         "firstNameLabel": "O seu nome",
         "firstNamePlaceholder": "Nome",

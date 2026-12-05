@@ -3,6 +3,7 @@
 import React, { Fragment } from "react"
 import { Dialog, Transition, TransitionChild } from "@headlessui/react"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
+import { buttonVariants } from "@modules/common/components/button"
 
 interface ResponsiveFilterPanelProps {
   isOpen: boolean
@@ -138,7 +139,7 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
                 {isMobile && (
                   <button
                     onClick={onClose}
-                    className="w-full py-3 bg-black text-white rounded-lg font-medium hover:bg-gray-800 transition-colors duration-200"
+                    className={buttonVariants({ size: "large", className: "w-full" })}
                   >
                     Done
                   </button>

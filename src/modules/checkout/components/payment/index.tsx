@@ -7,7 +7,8 @@ import { PAYPAL_CLIENT_ID, getPaypalSessionData } from "@lib/util/paypal"
 import { getStripeMethodLabel } from "@lib/util/stripe"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CreditCard } from "@medusajs/icons"
-import { Button, Container, Text } from "@medusajs/ui"
+import { Container, Text } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import ErrorMessage from "@modules/checkout/components/error-message"
 import PaymentContainer, {
   StripePaymentContainer,

@@ -39,7 +39,7 @@ The main site includes pricing information within product listings, showcasing v
 ## Additional Resources
 
 - **Sitemap**: ${sitemapUrl}
-- **Contact**: customer@thechristmasfabric.com
+- **Contact**: customer@hecten.com
 `
 
   return new Response(content, {

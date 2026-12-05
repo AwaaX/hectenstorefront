@@ -3,7 +3,7 @@
 import { useRouter } from "@i18n/navigation"
 import { placeOrder } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js"
 import { useTranslations } from "next-intl"
 import { isRedirectError } from "next/dist/client/components/redirect-error"

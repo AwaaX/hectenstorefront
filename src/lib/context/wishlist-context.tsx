@@ -8,9 +8,17 @@ import {
   readGuestWishlist,
   removeGuestWishlistEntry,
 } from "@lib/util/guest-wishlist"
-import { Toaster, toast } from "@medusajs/ui"
+import { getWishlistSession } from "@lib/data/wishlist-session"
+import { Toaster, toast } from "@modules/common/components/toast"
+import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
-import React, { createContext, useContext, useEffect, useState } from "react"
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react"
 import { StoreWishlist } from "types/global"
 
 type WishlistContextValue = {
@@ -40,6 +48,10 @@ export const WishlistProvider = ({
   initialWishlist,
 }: WishlistProviderProps) => {
   const t = useTranslations("Wishlist.Toast")
+  const pathname = usePathname()
+  // Starts from the layout's server check, but layouts persist across client
+  // navigations: after signing in, the provider may still hold "guest".
+  const [hasCustomer, setHasCustomer] = useState(initialHasCustomer)
   const [wishlistItemIdsByVariantId, setWishlistItemIdsByVariantId] = useState(
     () => getWishlistItemIdMap(initialWishlist)
   )
@@ -51,12 +63,35 @@ export const WishlistProvider = ({
   )
 
   useEffect(() => {
+    setHasCustomer(initialHasCustomer)
     setWishlistItemIdsByVariantId(getWishlistItemIdMap(initialWishlist))
     setPendingVariantIds(new Set())
   }, [initialHasCustomer, initialWishlist])
 
+  /** Re-checks the session; switches to the account wishlist if signed in. */
+  const refreshSession = useCallback(async () => {
+    try {
+      const session = await getWishlistSession()
+      if (session.hasCustomer) {
+        setHasCustomer(true)
+        setWishlistItemIdsByVariantId(getWishlistItemIdMap(session.wishlist))
+      }
+      return session.hasCustomer
+    } catch {
+      return false
+    }
+  }, [])
+
+  // While we think this is a guest, re-check on every page change (cheap: no
+  // backend call when there is no auth cookie).
   useEffect(() => {
-    if (initialHasCustomer) {
+    if (!hasCustomer) {
+      refreshSession()
+    }
+  }, [pathname, hasCustomer, refreshSession])
+
+  useEffect(() => {
+    if (hasCustomer) {
       return
     }
 
@@ -76,7 +111,7 @@ export const WishlistProvider = ({
         syncGuestWishlist
       )
     }
-  }, [initialHasCustomer])
+  }, [hasCustomer])
 
   const syncWishlist = (wishlist: StoreWishlist | null) => {
     setWishlistItemIdsByVariantId(getWishlistItemIdMap(wishlist))
@@ -92,6 +127,8 @@ export const WishlistProvider = ({
 
     toast.success(t("guestSavedTitle"), {
       description: t("guestSavedDescription"),
+      icon: "heart",
+      action: { label: t("createAccount"), href: "/account" },
     })
 
     return true
@@ -109,15 +146,16 @@ export const WishlistProvider = ({
       return next
     })
 
-    toast.success(t("guestRemovedTitle"), {
+    toast.info(t("guestRemovedTitle"), {
       description: t("guestRemovedDescription"),
+      icon: "heart-off",
     })
 
     return true
   }
 
   const addToWishlist = async (variantId: string, productId?: string) => {
-    if (!initialHasCustomer) {
+    if (!hasCustomer && !(await refreshSession())) {
       return addToGuestWishlist(variantId, productId)
     }
 
@@ -141,6 +179,8 @@ export const WishlistProvider = ({
 
       toast.success(t("savedTitle"), {
         description: t("savedDescription"),
+        icon: "heart",
+        action: { label: t("viewWishlist"), href: "/account/wishlist" },
       })
 
       return true
@@ -161,7 +201,7 @@ export const WishlistProvider = ({
   }
 
   const removeFromWishlist = async (variantId: string, productId?: string) => {
-    if (!initialHasCustomer) {
+    if (!hasCustomer) {
       return removeFromGuestWishlist(variantId)
     }
 
@@ -182,8 +222,9 @@ export const WishlistProvider = ({
 
       syncWishlist(wishlist)
 
-      toast.success(t("removedTitle"), {
+      toast.info(t("removedTitle"), {
         description: t("removedDescription"),
+        icon: "heart-off",
       })
 
       return true
@@ -204,7 +245,7 @@ export const WishlistProvider = ({
   }
 
   const toggleWishlist = async (variantId: string, productId?: string) => {
-    const isSaved = initialHasCustomer
+    const isSaved = hasCustomer
       ? wishlistItemIdsByVariantId.has(variantId)
       : guestVariantIds.has(variantId)
 
@@ -219,11 +260,11 @@ export const WishlistProvider = ({
     <WishlistContext.Provider
       value={{
         addToWishlist,
-        hasCustomer: initialHasCustomer,
+        hasCustomer,
         isInWishlist: (variantId) =>
           Boolean(
             variantId &&
-              (initialHasCustomer
+              (hasCustomer
                 ? wishlistItemIdsByVariantId.has(variantId)
                 : guestVariantIds.has(variantId))
           ),
@@ -231,13 +272,13 @@ export const WishlistProvider = ({
           Boolean(variantId && pendingVariantIds.has(variantId)),
         removeFromWishlist,
         toggleWishlist,
-        wishlistCount: initialHasCustomer
+        wishlistCount: hasCustomer
           ? wishlistItemIdsByVariantId.size
           : guestVariantIds.size,
       }}
     >
       {children}
-      <Toaster />
+      <Toaster closeLabel={t("close")} />
     </WishlistContext.Provider>
   )
 }

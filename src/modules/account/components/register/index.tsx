@@ -9,6 +9,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { signup } from "@lib/data/customer"
 import { useTranslations } from "next-intl"
 import ReCAPTCHA from "react-google-recaptcha"
+import { buttonVariants } from "@modules/common/components/button"
 
 type Props = {
   redirectTo: string
@@ -40,7 +41,7 @@ const Register = ({ redirectTo, setCurrentView }: Props) => {
         <p className="text-[15px] text-gray-600 text-center mb-6">{t("successMessage")}</p>
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="w-full min-h-[48px] flex items-center justify-center bg-[#ef7a4c] hover:bg-[#e2683a] text-[16px] font-semibold text-white duration-200"
+          className={buttonVariants({ size: "large", className: "w-full" })}
         >
           {t("goToLogin")}
         </button>

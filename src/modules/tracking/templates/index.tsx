@@ -10,6 +10,7 @@ import {
   TrackingResult,
 } from "@lib/data/tracking"
 import TrackingDetails from "@modules/tracking/components/tracking-details"
+import { buttonVariants } from "@modules/common/components/button"
 
 const TABS = ["orderDetails", "trackingNumbers"] as const
 
@@ -196,7 +197,7 @@ const OrderTracking = () => {
 
               <div className="block-button md:mt-7 mt-8">
                 <button
-                  className="swh-btn bg-black text-white"
+                  className={buttonVariants({ size: "large", className: "px-10" })}
                   type="submit"
                   disabled={isPending}
                 >

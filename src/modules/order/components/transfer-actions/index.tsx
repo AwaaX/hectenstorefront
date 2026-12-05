@@ -1,7 +1,8 @@
 "use client"
 
 import { acceptTransferRequest, declineTransferRequest } from "@lib/data/orders"
-import { Button, Text } from "@medusajs/ui"
+import { Text } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 

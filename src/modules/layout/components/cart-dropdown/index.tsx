@@ -23,6 +23,7 @@ import * as Icon from "@phosphor-icons/react/dist/ssr"
 import { getCheckoutStep } from "@modules/cart/templates/summary"
 import { CartIcon } from "@modules/common/icons/header-icons"
 import { RxCross2 } from "react-icons/rx"
+import { buttonVariants } from "@modules/common/components/button"
 
 const CartDropdown = ({
   cart: cartState,
@@ -587,14 +588,14 @@ const CartDropdown = ({
                   <div className="flex flex-col gap-y-3 p-6">
                     <LocalizedClientLink
                       href={"/cart"}
-                      className="flex items-center justify-center h-[50px] border border-[#ccc] rounded-[6px] text-[16px] text-black hover:border-black duration-200"
+                      className={buttonVariants({ variant: "secondary", size: "large", className: "w-full" })}
                       onClick={() => setCartDropdownOpen(false)}
                     >
                       {t("viewBasket")}
                     </LocalizedClientLink>
                     <LocalizedClientLink
                       href={{ pathname: "/checkout", query: { step } }}
-                      className="flex items-center justify-center gap-x-2 h-[50px] rounded-[6px] bg-[#ef7a4c] hover:bg-[#e2683a] text-[17px] font-semibold text-white duration-200"
+                      className={buttonVariants({ size: "large", className: "w-full text-[17px]" })}
                       onClick={() => setCartDropdownOpen(false)}
                     >
                       <Icon.LockSimpleIcon size={18} weight="fill" />
@@ -624,7 +625,7 @@ const CartDropdown = ({
                     </div>
                     <div className="block-button text-center p-6 ">
                       <div
-                        className="swh-btn bg-black text-white text-[16px] font-normal"
+                        className={buttonVariants({ size: "large", className: "w-full cursor-pointer" })}
                         onClick={() => setActiveTab("")}
                       >
                         {t("save")}
@@ -676,7 +677,7 @@ const CartDropdown = ({
                             couponSuccess ||
                             !couponCode.trim()
                           }
-                          className="px-6 py-3 bg-black text-white font-medium rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-800 flex items-center justify-center min-w-[120px] relative"
+                          className={buttonVariants({ size: "large", className: "min-w-[120px]" })}
                         >
                           {isApplyingCoupon ? (
                             <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -753,7 +754,7 @@ const CartDropdown = ({
                   <div>
                     <LocalizedClientLink
                       href={"/products"}
-                      className="inline-flex items-center justify-center h-[50px] px-10 mt-4 rounded-[6px] bg-[#ef7a4c] hover:bg-[#e2683a] text-[16px] font-semibold text-white duration-200"
+                      className={buttonVariants({ size: "large", className: "mt-4 px-10" })}
                       onClick={() => setCartDropdownOpen(false)}
                     >
                       {t("returnToShop")}

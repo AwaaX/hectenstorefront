@@ -8,7 +8,8 @@ import {
   StoreCartShippingOption,
   StorePrice,
 } from "@medusajs/types"
-import { Button, clx } from "@medusajs/ui"
+import { clx } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
@@ -215,7 +216,8 @@ function FreeShippingPopup({
     >
       <div>
         <Button
-          className="rounded-full bg-neutral-900 shadow-none outline-none border-none text-[15px] p-2"
+          variant="transparent"
+          className="h-auto rounded-full bg-neutral-900 p-2 text-[15px] text-white hover:bg-black"
           onClick={() => setIsClosed(true)}
         >
           <XMark />

@@ -5,7 +5,7 @@ export function getCompanyInfoForTranslation(
 ): Record<string, string> {
   return {
     companyName: companyInfo?.name || "Hecten",
-    companyEmail: companyInfo?.email || "customer@thechristmasfabric.com",
+    companyEmail: companyInfo?.email || "customer@hecten.com",
     companyAddress: companyInfo?.address || "19 Allee de Brienne",
     companyCity: companyInfo?.city || "Toulouse",
     companyZip: companyInfo?.zip || "31000",

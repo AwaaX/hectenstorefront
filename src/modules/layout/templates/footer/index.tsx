@@ -11,19 +11,28 @@ import {
   FaPhone,
   FaTruckFast,
 } from "react-icons/fa6"
-import {
-  AmexLogo,
-  ApplePayLogo,
-  GooglePayLogo,
-  MastercardLogo,
-  PayPalLogo,
-  VisaLogo,
-} from "@modules/common/icons/payment-logos"
 import { RegionSelector } from "@modules/common/components/swh"
 import NewsLetterEmail from "@modules/common/components/news-letter-email"
 import FooterAccordionWrapper, {
   type FooterColumn,
 } from "@modules/layout/components/footer-accordion-wrapper"
+
+// The payment icons of hecten.com's footer, in its order (SVGs copied from
+// hecten.com into public/images/payments). The last one is the "secure" shield.
+const PAYMENT_ICONS = [
+  { file: "visa", name: "Visa" },
+  { file: "apple-pay", name: "Apple Pay" },
+  { file: "paypal", name: "PayPal" },
+  { file: "mastercard", name: "Mastercard" },
+  { file: "diners", name: "Diners Club" },
+  { file: "google-pay", name: "Google Pay" },
+  { file: "discover", name: "Discover" },
+  { file: "link", name: "Link" },
+  { file: "stripe", name: "Stripe" },
+  { file: "bancontact", name: "Bancontact" },
+  { file: "klarna", name: "Klarna" },
+  { file: "secure", name: "" },
+]
 
 export default async function Footer() {
   const [regions, siteBrandInfo, t] = await Promise.all([
@@ -172,14 +181,21 @@ export default async function Footer() {
                 <p className="text-[20.8px] leading-[31.2px] font-semibold">
                   {t("Legal.secure")}
                 </p>
-                <div className="flex flex-wrap items-center gap-[12px]">
-                  <VisaLogo className="h-[32px] w-[48px]" />
-                  <MastercardLogo className="h-[32px] w-[48px]" />
-                  <AmexLogo className="h-[32px] w-[48px]" />
-                  <PayPalLogo className="h-[32px] w-[48px]" />
-                  <ApplePayLogo className="h-[32px] w-[48px]" />
-                  <GooglePayLogo className="h-[32px] w-[48px]" />
-                </div>
+                <ul className="flex flex-wrap items-center gap-[12px]">
+                  {PAYMENT_ICONS.map(({ file, name }) => (
+                    <li key={file}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/images/payments/${file}.svg`}
+                        alt={name}
+                        width={32}
+                        height={32}
+                        loading="lazy"
+                        className="block h-[32px] w-[32px]"
+                      />
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

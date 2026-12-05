@@ -1,5 +1,6 @@
 import { Disclosure } from "@headlessui/react"
-import { Badge, Button, clx } from "@medusajs/ui"
+import { Badge, clx } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { CheckCircleSolid, ExclamationCircle } from "@medusajs/icons"
 import { useEffect } from "react"
 
@@ -68,7 +69,8 @@ const AccountInfo = ({
         <div className="shrink-0">
           <Button
             variant="secondary"
-            className="min-h-[32px] w-[100px] py-1"
+            size="small"
+            className="w-[100px]"
             onClick={handleToggle}
             type={state ? "reset" : "button"}
             data-testid="edit-button"

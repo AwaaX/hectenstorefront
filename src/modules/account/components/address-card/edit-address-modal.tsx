@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState, useActionState } from "react"
 import { MapPin, PencilSquare as Edit, Trash } from "@medusajs/icons"
-import { Button, Heading, Text, clx } from "@medusajs/ui"
+import { Heading, Text, clx } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 
 import useToggleState from "@lib/hooks/use-toggle-state"
 import { useTranslations } from "next-intl"
@@ -249,12 +250,11 @@ const EditAddress: React.FC<EditAddressProps> = ({
                 type="reset"
                 variant="secondary"
                 onClick={close}
-                className="h-10"
                 data-testid="cancel-button"
               >
                 {t("cancel")}
               </Button>
-              <SubmitButton data-testid="save-button">{t("save")}</SubmitButton>
+              <SubmitButton size="base" data-testid="save-button">{t("save")}</SubmitButton>
             </div>
           </Modal.Footer>
         </form>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { Button } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import Modal from "@modules/common/components/modal"
 import { GEO_SUGGESTION_COOKIE, GeoSuggestion } from "@lib/util/geo-suggestion"
 import { extractLanguageCode } from "@lib/util/locale"

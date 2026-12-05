@@ -5,6 +5,7 @@ import OrderStatusBadge from "@modules/account/components/order-status-badge"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { getLocale, getTranslations } from "next-intl/server"
+import { buttonVariants } from "@modules/common/components/button"
 
 type OverviewProps = {
   customer: HttpTypes.StoreCustomer | null
@@ -200,7 +201,7 @@ const Overview = async ({ customer, orders }: OverviewProps) => {
               </p>
               <LocalizedClientLink
                 href="/"
-                className="rounded-lg bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green hover:text-black"
+                className={buttonVariants({})}
               >
                 {tOrders("continueShopping")}
               </LocalizedClientLink>

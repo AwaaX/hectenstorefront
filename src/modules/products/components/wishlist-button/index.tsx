@@ -3,7 +3,8 @@
 import { useWishlist } from "@lib/context/wishlist-context"
 import { useRouter } from "@i18n/navigation"
 import { Heart } from "@medusajs/icons"
-import { Button, clx } from "@medusajs/ui"
+import { clx } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { useTranslations } from "next-intl"
 
 type WishlistButtonProps = {

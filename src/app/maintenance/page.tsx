@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic"
 
 const FALLBACK_BRAND_NAME = "Hecten"
 const FALLBACK_LOGO = "/logo.jpg"
-const FALLBACK_EMAIL = "customer@thechristmasfabric.com"
+const FALLBACK_EMAIL = "customer@hecten.com"
 // The page must render even when the backend is slow or down.
 const BACKEND_TIMEOUT_MS = 2000
 

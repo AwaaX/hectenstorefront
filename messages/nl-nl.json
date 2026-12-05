@@ -688,7 +688,10 @@
       "guestSavedTitle": "Opgeslagen in je browser",
       "guestSavedDescription": "Dit item wordt op dit apparaat opgeslagen. Maak een account aan om het permanent te bewaren en je verlanglijst te delen.",
       "guestRemovedTitle": "Verwijderd",
-      "guestRemovedDescription": "Item verwijderd uit je in de browser opgeslagen verlanglijst."
+      "guestRemovedDescription": "Item verwijderd uit je in de browser opgeslagen verlanglijst.",
+      "viewWishlist": "Bekijk mijn verlanglijstje",
+      "createAccount": "Account aanmaken",
+      "close": "Sluiten"
     },
     "GuestNotice": {
       "heading": "Je bent niet ingelogd",
@@ -1224,88 +1227,88 @@
       },
       "faqSections": [
         {
-          "eyebrow": "Meer informatie over het volgen en de levering van uw bestelling",
-          "heading": "Levering en volgen",
+          "eyebrow": "Meer informatie over het volgen en leveren van uw bestelling",
+          "heading": "Verzending en tracking",
           "items": [
             {
               "question": "Mijn bestelling volgen",
-              "answer": "Om uw bestelling te volgen, gaat u naar de pagina [Volg mijn bestelling](/track-my-order) en voert u het volgnummer in dat u in de verzendingsmail van uw bestelling hebt ontvangen."
+              "answer": "Om uw bestelling te volgen, gaat u naar de pagina [mijn bestelling volgen](/track-my-order) en voert u het trackingnummer in dat u per e-mail heeft ontvangen bij de verzendbevestiging."
             },
             {
-              "question": "Mijn leveringsadres wijzigen",
-              "answer": "U heeft 24 uur na het plaatsen van uw bestelling de tijd om een adreswijziging door te geven per e-mail aan [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com). Na deze tijd kan er geen retourzending of terugbetaling plaatsvinden."
+              "question": "Mijn afleveradres wijzigen",
+              "answer": "U heeft 24 uur na het plaatsen van uw bestelling om ons per e-mail op de hoogte te stellen van een adreswijziging via [customer@hecten.com](mailto:customer@hecten.com). Na deze termijn kunnen wij geen retourzending of terugbetaling meer garanderen."
             },
             {
-              "question": "Levertijd",
-              "answer": "Er is 24 tot 72 uur nodig om uw bestelling te verwerken en te verzenden. De levertijd varieert van 5 tot 12 dagen, afhankelijk van uw leveringsmethode en het land van levering."
+              "question": "Verzending en levertijd",
+              "answer": "We hebben 24 tot 72 uur nodig om uw bestelling te verwerken en te verzenden. De levertijd varieert van 5 tot 12 dagen, afhankelijk van de verzendmethode en het land van levering."
             },
             {
-              "question": "Een account aanmaken",
-              "answer": "Om een account aan te maken en te profiteren van aanbiedingen en coupons op uw toekomstige aankopen, evenals een geschiedenis van uw bestellingen en directe toegang tot uw facturen, gaat u naar de pagina [Mijn account](/account)."
+              "question": "Account aanmaken of inloggen bij Hecten",
+              "answer": "Om een account aan te maken of in te loggen en te profiteren van aanbiedingen, kortingsbonnen, bestelgeschiedenis en directe toegang tot uw facturen, ga naar [mijn account](/account)."
             },
             {
-              "question": "Land van levering",
-              "answer": "Wij leveren in alle Europese landen en internationaal. Kies uw land in het menu bovenaan de site en kies de leveringswijze van uw voorkeur wanneer u uw bestelling plaatst.\nAlleen voor de Franse klanten, kunt u bestellen op onze Franse winkel op [www.noel-shop.fr](https://www.noel-shop.fr)"
+              "question": "Verzendlanden",
+              "answer": "Wij leveren wereldwijd. Zorg ervoor dat u op de juiste landversie van Hecten.com zit. Controleer in het menu bovenaan de site of het afleverland correct is. Voor het afrekenen wordt u gevraagd uw gewenste verzendmethode te kiezen."
             },
             {
-              "question": "Afzonderlijke pakketten",
-              "answer": "Onze producten worden in één pakket verzonden. Zelden kan het voorkomen dat wij om logistieke redenen een levering in twee aparte pakketten moeten doen. In dat geval nemen wij 100% van de extra kosten van dit tweede pakket voor onze rekening en hoeft u niets te betalen."
+              "question": "Ik heb niet mijn volledige bestelling ontvangen (gescheiden pakketten)",
+              "answer": "Om logistieke redenen kan uw bestelling in twee afzonderlijke pakketten worden verzonden. In dat geval nemen wij 100% van de extra kosten voor onze rekening. Als uw bestelling meerdere producten bevatte en u niet alles heeft ontvangen, is het mogelijk dat uw bestelling is opgesplitst."
             },
             {
               "question": "Douanekosten",
-              "answer": "Afhankelijk van uw land van levering kunnen er douanekosten op de koopwaar van toepassing zijn. Wij nodigen u uit om bij de douane van uw land na te gaan of u al dan niet douanekosten moet betalen bij levering van uw pakket."
+              "answer": "Wij leveren wereldwijd en u hoeft geen douanekosten te betalen. Alles wordt volledig verzorgd door Hecten.com."
             },
             {
-              "question": "Belasting op de toegevoegde waarde",
-              "answer": "Voor uw gemak worden al onze prijzen weergegeven inclusief BTW, wat betekent dat de belasting over de toegevoegde waarde (BTW) bij de betaling van uw bestelling in onze prijzen is inbegrepen. Als u een bedrijf bent kunt u de BTW laten aftrekken door ons een factuur te vragen per e-mail op [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Belasting over de toegevoegde waarde (btw)",
+              "answer": "Voor uw gemak zijn al onze prijzen inclusief btw. Als u een bedrijf bent, kunt u een factuur zonder btw aanvragen via [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
-              "question": "Persoonlijke informatie",
-              "answer": "Hecten slaat geen betalings- of creditcardgegevens op. Onze site gebruikt geverifieerde, erkende en veilige externe betalingsverwerkers zoals Paypal of Stripe, zodat u veilig online voor uw bestellingen kunt betalen."
+              "question": "Persoonlijke gegevens",
+              "answer": "Wij bewaren geen betaal- of creditcardgegevens. Onze website maakt gebruik van geverifieerde en beveiligde externe betalingsverwerkers zoals PayPal of Stripe, zodat u uw bestellingen veilig online kunt betalen."
             }
           ]
         },
         {
-          "eyebrow": "Een artikel terugsturen, ruilen of terugbetalen",
-          "heading": "Retourneren en ruilen",
+          "eyebrow": "Een artikel retourneren, omruilen of een terugbetaling aanvragen",
+          "heading": "Retourneren en omruilen",
           "items": [
             {
-              "question": "Retourneren en ruilen",
-              "answer": "De termijn voor retourneren en ruilen is 14 dagen.\nU vindt ons volledige retourbeleid in detail op ons [retour- en restitutiebeleid hier](/return-and-refund)."
+              "question": "Retour- en omruilvoorwaarden",
+              "answer": "U heeft 14 dagen de tijd om een artikel te retourneren of te ruilen.\nBekijk ons volledig retourbeleid op onze pagina [retourneren en terugbetalen](/return-and-refund)."
             },
             {
               "question": "Fout in mijn bestelling",
-              "answer": "Als u uw bestelling hebt ontvangen en u mist een product of u hebt het verkeerde product ontvangen, nodigen wij u uit contact op te nemen met onze klantenservice op [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "answer": "Als er een product ontbreekt of u het verkeerde product hebt ontvangen, neem dan contact op met onze klantenservice via [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
-              "question": "Mijn bestelling kwam beschadigd aan",
-              "answer": "Als u uw bestelling hebt ontvangen en uw producten zijn beschadigd, moet u alle bewijzen verzamelen waaruit blijkt dat de producten tijdens de levering zijn beschadigd.\nStuur ons zo snel mogelijk na ontvangst van uw pakket foto’s van de beschadigde verpakking en de schade aan de door u bestelde artikelen per e-mail naar [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "question": "Mijn bestelling is beschadigd aangekomen",
+              "answer": "Als uw bestelling beschadigd is aangekomen, verzamel dan bewijsmateriaal (foto’s, video’s) dat de schade tijdens de levering aantoont.\nStuur ons zo snel mogelijk na ontvangst foto’s van de beschadigde verpakking en producten via e-mail naar [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Adres voor retourzendingen en omruilingen",
-              "answer": "Retourneren en ruilen van bestellingen gebeurt op het hoofdkantoor van het bedrijf op het volgende adres:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANKRIJK\nContacteer ons per e-mail voor uw terugzending of omruiling op [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Retouradres",
+              "answer": "Retourneren en omruilen kan naar het hoofdkantoor van het bedrijf op het volgende adres:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANKRIJK\nNeem contact met ons op via e-mail voordat u iets terugstuurt of omruilt op [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Krijg een uitwisseling",
-              "answer": "Als u een omruiling wenst, moet u contact opnemen met onze klantendienst op [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com).\nAfhankelijk van de reden van uw ruil, de verzendkosten en het aantal artikelen dat u wilt ruilen, kunnen de verzendkosten worden aangeboden, met u worden gedeeld of geheel voor uw rekening komen (gemiddeld 11€ EUR)."
+              "question": "Omruiling aanvragen",
+              "answer": "Als u een artikel wilt omruilen, neem dan contact op met onze klantenservice via [customer@hecten.com](mailto:customer@hecten.com).\nAfhankelijk van de reden voor de omruiling, de transportkosten en het aantal artikelen kunnen de verzendkosten gratis, gedeeld of volledig voor uw rekening zijn."
             },
             {
               "question": "Fout in het adres",
-              "answer": "Als het leveringsadres onjuist is en de meldingsperiode van 24 uur wordt overschreden, kunnen wij de levering van uw pakket en de terugbetaling ervan niet meer garanderen als wij het niet kunnen terughalen.\nU moet echter weten dat wij voor dit soort problemen alles in het werk stellen om een adreswijziging direct bij onze logistieke partner te melden zodat deze het afleveradres van uw pakket tijdens het transport kan wijzigen; deze processen duren vrij lang, dus u moet zo snel mogelijk contact met ons opnemen via [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "answer": "Als het afleveradres onjuist is en de 24 uur termijn is verstreken, kunnen we de levering of terugbetaling niet garanderen.\nWe doen ons best om het gewijzigde adres door te geven aan onze logistieke partner terwijl het pakket onderweg is. Neem zo snel mogelijk contact met ons op via [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
               "question": "Mijn bestelling wijzigen en/of annuleren",
-              "answer": "U kunt een bestelling direct annuleren of wijzigen binnen maximaal 24 uur na het plaatsen van de bestelling.\nNeem zo snel mogelijk contact met ons op via [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)\nAls deze periode van 24 uur is verstreken en uw bestelling al is verzonden, is een annulering of wijziging van de bestelling niet mogelijk en moet u wachten tot het einde van het leveringsproces om over te gaan tot een retourzending of een nieuwe bestelling te doen als u meer artikelen wilt ontvangen."
+              "answer": "U kunt uw bestelling annuleren of wijzigen binnen maximaal 24 uur na plaatsing.\nNeem zo snel mogelijk contact met ons op via [customer@hecten.com](mailto:customer@hecten.com).\nAls de 24 uur verstreken zijn en uw bestelling is al verzonden, is annulering of wijziging niet meer mogelijk. U kunt dan een retour aanvragen of een nieuwe bestelling plaatsen."
             },
             {
-              "question": "Een artikel dat niet op voorraad is vooraf bestellen",
-              "answer": "Om een out-of-stock artikel vooraf te bestellen kunt u contact met ons opnemen via [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) om met voorrang te bestellen op onze volgende voorraad."
+              "question": "Artikel in voorverkoop bestellen",
+              "answer": "Om een uitverkocht artikel in voorverkoop te bestellen, neem contact op via [customer@hecten.com](mailto:customer@hecten.com) om een prioriteitsbestelling te plaatsen."
             }
           ]
         }
       ],
       "form": {
-        "description": "Gebruik dit formulier om de klantenservice per e-mail te contacteren via customer@thechristmasfabric.com",
+        "description": "Gebruik dit formulier om de klantenservice te contacteren via e-mail op customer@hecten.com",
         "heading": "Contacteer de klantenservice",
         "firstNameLabel": "Je voornaam",
         "firstNamePlaceholder": "Voornaam",

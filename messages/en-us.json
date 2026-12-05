@@ -686,7 +686,10 @@
       "guestSavedTitle": "Saved to your browser",
       "guestSavedDescription": "This item is saved on this device. Create an account to keep it permanently and share your wishlist.",
       "guestRemovedTitle": "Removed",
-      "guestRemovedDescription": "Item removed from your browser wishlist."
+      "guestRemovedDescription": "Item removed from your browser wishlist.",
+      "viewWishlist": "See my wishlist",
+      "createAccount": "Create an account",
+      "close": "Close"
     },
     "GuestNotice": {
       "heading": "You're not signed in",
@@ -1222,88 +1225,88 @@
       },
       "faqSections": [
         {
-          "eyebrow": "Learn more about the tracking and delivery of your order",
-          "heading": "Delivery and tracking",
+          "eyebrow": "Learn more about tracking and shipping your order",
+          "heading": "Shipping and Tracking",
           "items": [
             {
               "question": "Track my order",
-              "answer": "To track your order go to the [track my order](/track-my-order) page and insert the tracking number you received in your order shipping email."
+              "answer": "To track your order, go to the page [track my order](/track-my-order) and enter the tracking number you received in your shipping confirmation email."
             },
             {
               "question": "Change my delivery address",
-              "answer": "You have 24 hours after placing your order to notify us of a change of address by e-mail to [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) after this time no return or refund can be granted."
+              "answer": "You have 24 hours after placing your order to notify us of an address change via email at [customer@hecten.com](mailto:customer@hecten.com). After this time, no return or refund can be granted."
             },
             {
-              "question": "Delivery time",
-              "answer": "24 to 72 hours are necessary to process and ship your order. The delivery time varies from 5 to 12 days depending on your delivery method and your country of delivery."
+              "question": "Shipping and delivery time",
+              "answer": "24 to 72 hours are required to process and ship your order. Delivery time ranges from 5 to 12 days depending on your shipping method and destination country."
             },
             {
-              "question": "Create an account",
-              "answer": "To create an account and benefit from offers and coupons on your future purchases as well as a history of your orders and direct access to your invoices go to [my account](/account) page."
+              "question": "Create or log in to my Hecten account",
+              "answer": "To create or log in to your account and enjoy offers, coupons, order history, and direct access to your invoices, visit the [My Account area](/account)."
             },
             {
-              "question": "Country of delivery",
-              "answer": "We deliver to all European countries and internationally. Choose your usual country in the menu at the top of the site and choose your preferred delivery method when placing your order.\nOnly for the French customers, you can order on our french shop at [www.noel-shop.fr](https://www.noel-shop.fr)"
+              "question": "Delivery countries",
+              "answer": "We deliver worldwide. Check that you are on Hecten.com in the right country. Check that the country (the country to which you will be delivered) is correct in the menu at the top of the site. Before you pay for your order, you can choose your preferred delivery method."
             },
             {
-              "question": "Separate packages",
-              "answer": "Our products are sent in a single package. More rarely, for logistical reasons, we may have to make a delivery in two separate packages. If this is the case, we assume 100% of the additional cost of this second package and you do not have to pay anything."
+              "question": "I haven’t received my full order (split parcels)",
+              "answer": "For logistical reasons, we may deliver your order in two separate packages. If so, we fully cover the additional shipping cost. If your order included several items and not all have arrived, it may have been split into multiple shipments."
             },
             {
               "question": "Customs fees",
-              "answer": "Depending on your country of delivery, customs fees on the merchandise may apply. We invite you to check with the customs website of your country to find out if you will have to pay customs fees upon delivery of your package or not."
+              "answer": "We deliver worldwide, and you don’t have to pay any customs fees—everything is covered by Hecten.com."
             },
             {
-              "question": "Value Added Tax",
-              "answer": "For your convenience, all our prices are displayed including VAT, which means that the Value Added Tax (VAT) is included in our prices at the time of payment of your order. If you are a company you can have the VAT deducted by asking us for an invoice by e-mail at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Value Added Tax (VAT)",
+              "answer": "For your convenience, all our prices include VAT. If you are a business, you can request a VAT-exempt invoice by emailing [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
               "question": "Personal information",
-              "answer": "Hecten does not store any payment or credit card information. Our site uses verified, authorized and secure external payment processors such as Paypal or Stripe so that you can safely pay for your orders online."
+              "answer": "We do not store any payment or credit card data. Our site uses certified and secure external payment processors such as PayPal or Stripe so you can shop safely online."
             }
           ]
         },
         {
-          "eyebrow": "Return an item, make an exchange or a refund",
-          "heading": "Return and exchange",
+          "eyebrow": "Return an item, request an exchange or a refund",
+          "heading": "Returns and Exchanges",
           "items": [
             {
-              "question": "Return conditions",
-              "answer": "The deadline for returns and exchanges is 14 days.\nYou can find our complete return policy in detail on our [return and refund policy here](/return-and-refund)."
+              "question": "Return and exchange conditions",
+              "answer": "The return and exchange period is 14 days.\nYou can find all our detailed return conditions on our [return and refund policy page](/return-and-refund)."
             },
             {
-              "question": "Error in my order",
-              "answer": "If you have received your order and you are missing a product or you have received the wrong product we invite you to contact our customer service at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Order mistake",
+              "answer": "If you received your order and an item is missing or incorrect, please contact our customer service at [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
               "question": "My order arrived damaged",
-              "answer": "If you have received your order and your products are damaged, you need to gather all the evidence that shows that the products have been damaged during delivery.\nSend us as soon as possible after receiving your package photos of the damaged packaging and the damage to the items you ordered by email to [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "answer": "If your order arrived damaged, collect all proof that shows the items were damaged during delivery. Prepare photos and videos.\nSend us photos of the damaged packaging and the affected products as soon as you receive the package by email at [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Address for returns and exchanges",
-              "answer": "Returns and exchanges of orders are made at the headquarters of the company at the following address:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANCE\nContact us by email before your return or exchange at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Return and exchange address",
+              "answer": "Returns and exchanges should be sent to the company headquarters at the following address:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANCE\nPlease contact us by email before sending back your item at [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Get an exchange",
-              "answer": "If you wish to obtain an exchange you must contact our customer service at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)\nDepending on the reason for your exchange, the cost of shipping and the number of items you wish to exchange, the shipping costs can be offered, shared with you or totally at your expense (on average 10$ USD)."
+              "question": "Request an exchange",
+              "answer": "If you want to request an exchange, contact our customer service at [customer@hecten.com](mailto:customer@hecten.com).\nDepending on the reason, shipping cost, and number of items, shipping fees may be offered, shared, or fully at your expense."
             },
             {
-              "question": "Error in the address",
-              "answer": "If the delivery address is incorrect and the 24-hour reporting period is exceeded, we can no longer guarantee the delivery of your package and its reimbursement if we are unable to recover it.\nHowever, you should know that we do everything possible for this kind of problem to report a change of address directly with our logistics partner so that it can change the delivery address of your package during transport; these processes are quite long so you must contact us as soon as possible at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "question": "Wrong address",
+              "answer": "If the shipping address is incorrect and the 24-hour notice period has passed, we can no longer guarantee delivery or a refund if the parcel cannot be retrieved.\nHowever, we do everything possible to notify our logistics partner of the address change during transit. This process takes time, so please contact us as soon as possible at [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Modify and/or cancel my order",
-              "answer": "You can cancel or modify an order directly within a maximum of 24 hours after placing the order.\nContact us as soon as possible at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)\nIf this 24 hour period has passed and your order has already been shipped, a cancellation or modification of the order will not be possible and you will have to wait until the end of the delivery process to proceed with a return or make a new order if you wish to receive more items."
+              "question": "Change and/or cancel my order",
+              "answer": "You can cancel or modify an order within 24 hours of placing it.\nContact us as soon as possible at [customer@hecten.com](mailto:customer@hecten.com).\nIf the 24-hour period has passed and your order has been shipped, cancellation or modification is no longer possible. You’ll need to wait for delivery to initiate a return or place a new order if needed."
             },
             {
               "question": "Pre-order an out-of-stock item",
-              "answer": "To pre-order an out-of-stock item you can contact us at [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) to place a priority order on our next stock."
+              "answer": "To pre-order an out-of-stock item, contact us at [customer@hecten.com](mailto:customer@hecten.com) to place a priority order for our next stock."
             }
           ]
         }
       ],
       "form": {
-        "description": "Use this form to contact customer service by email at customer@thechristmasfabric.com",
+        "description": "Use this form to contact customer service via email at customer@hecten.com",
         "heading": "Contact customer service",
         "firstNameLabel": "Your first name",
         "firstNamePlaceholder": "First Name",

@@ -688,7 +688,10 @@
       "guestSavedTitle": "Sparad i din webbläsare",
       "guestSavedDescription": "Den här varan sparas på den här enheten. Skapa ett konto för att spara den permanent och dela din önskelista.",
       "guestRemovedTitle": "Borttagen",
-      "guestRemovedDescription": "Varan borttagen från din webbläsarsparade önskelista."
+      "guestRemovedDescription": "Varan borttagen från din webbläsarsparade önskelista.",
+      "viewWishlist": "Se min önskelista",
+      "createAccount": "Skapa konto",
+      "close": "Stäng"
     },
     "GuestNotice": {
       "heading": "Du är inte inloggad",
@@ -1224,88 +1227,88 @@
       },
       "faqSections": [
         {
-          "eyebrow": "Läs mer om spårning och leverans av din beställning",
+          "eyebrow": "Läs mer om hur du spårar och tar emot din beställning",
           "heading": "Leverans och spårning",
           "items": [
             {
               "question": "Spåra min beställning",
-              "answer": "För att spåra din beställning går du till sidan [Spåra min beställning](/track-my-order) och anger det spårningsnummer som du fick i e-postmeddelandet om leverans av din beställning."
+              "answer": "För att spåra din beställning, gå till [spårningssidan](/track-my-order) och ange det spårningsnummer du fått via e-post när beställningen skickades."
             },
             {
               "question": "Ändra min leveransadress",
-              "answer": "Du har 24 timmar på dig efter att du har gjort din beställning för att meddela oss om en adressändring via e-post till [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com). Efter denna tid kan ingen retur eller återbetalning beviljas."
+              "answer": "Du har 24 timmar efter att du lagt din beställning på dig att meddela oss en adressändring via e-post på [customer@hecten.com](mailto:customer@hecten.com). Efter den tiden kan vi inte garantera retur eller återbetalning."
             },
             {
-              "question": "Leveranstid",
-              "answer": "Det tar 24 till 72 timmar att behandla och skicka din beställning. Leveranstiden varierar mellan 5 och 12 dagar beroende på leveransmetod och leveransland."
+              "question": "Leverans och leveranstid",
+              "answer": "Det tar 24 till 72 timmar att behandla och skicka din beställning. Leveranstiden varierar mellan 5 och 12 dagar beroende på leveranssätt och destinationsland."
             },
             {
-              "question": "Skapa ett konto",
-              "answer": "Om du vill skapa ett konto och dra nytta av erbjudanden och kuponger på dina framtida inköp samt en historik över dina beställningar och direkt tillgång till dina fakturor går du till sidan [Mitt konto](/account)."
+              "question": "Skapa eller logga in på mitt Hecten-konto",
+              "answer": "För att skapa eller logga in på ditt konto och ta del av erbjudanden, rabattkoder, din orderhistorik och direkt tillgång till dina fakturor, gå till [Mitt konto](/account)."
             },
             {
-              "question": "Leveransland",
-              "answer": "Vi levererar till alla europeiska länder och internationellt. Välj ditt vanliga land i menyn högst upp på webbplatsen och välj önskat leveranssätt när du gör din beställning.\nEndast för franska kunder kan du beställa i vår franska butik på [www.noel-shop.fr](https://www.noel-shop.fr)."
+              "question": "Leveransländer",
+              "answer": "Vi levererar över hela världen. Kontrollera att du befinner dig på rätt landversion av Hecten.com. Se till att rätt leveransland är valt i menyn högst upp på sidan. Innan du betalar kommer du att få välja din föredragna leveransmetod."
             },
             {
-              "question": "Separata paket",
-              "answer": "Våra produkter skickas i ett enda paket. Mer sällan, av logistiska skäl, kan det hända att vi måste leverera i två separata paket. Om så är fallet tar vi på oss 100 % av tilläggskostnaden för detta andra paket och du behöver inte betala något."
+              "question": "Jag har inte fått hela min beställning (separata paket)",
+              "answer": "Av logistiska skäl kan din beställning delas upp i två olika försändelser. I sådana fall står vi för kostnaderna för det extra paketet. Om du beställt flera produkter och inte fått alla kan din beställning ha delats upp."
             },
             {
               "question": "Tullavgifter",
-              "answer": "Beroende på ditt leveransland kan det tillkomma tullavgifter för varan. Vi uppmanar dig att kontrollera på tullens webbplats i ditt land för att ta reda på om du måste betala tullavgifter vid leverans av ditt paket eller inte."
+              "answer": "Vi levererar över hela världen och du betalar inga tullavgifter – allt hanteras av Hecten.com."
             },
             {
-              "question": "Mervärdesskatt",
-              "answer": "För din bekvämlighet visas alla våra priser inklusive moms, vilket innebär att mervärdesskatten ingår i våra priser när du betalar din beställning. Om du är ett företag kan du få momsen avdragen genom att be oss om en faktura via e-post på [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "question": "Mervärdesskatt (moms)",
+              "answer": "För din bekvämlighet är alla våra priser inklusive moms. Om du är ett företag kan du begära en faktura utan moms genom att kontakta oss på [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
               "question": "Personlig information",
-              "answer": "Hecten lagrar inga betalnings- eller kreditkortsuppgifter. Vår webbplats använder verifierade, auktoriserade och säkra externa betalningsprocessorer som Paypal eller Stripe så att du kan betala dina beställningar online på ett säkert sätt."
+              "answer": "Vi sparar inga betalnings- eller kortuppgifter. Vår webbplats använder verifierade och säkra externa betalningslösningar som PayPal eller Stripe så att du kan betala dina beställningar tryggt online."
             }
           ]
         },
         {
-          "eyebrow": "Återlämna en vara, göra ett byte eller en återbetalning",
-          "heading": "Returnering och utbyte",
+          "eyebrow": "Returnera en vara, begära ett byte eller återbetalning",
+          "heading": "Returer och byten",
           "items": [
             {
-              "question": "Villkor för återlämning",
-              "answer": "Tidsfristen för returer och byten är 14 dagar.\nDu kan hitta vår fullständiga returpolicy i detalj på vår[retur- och återbetalningspolicy här](/return-and-refund)."
+              "question": "Villkor för returer och byten",
+              "answer": "Du har 14 dagar på dig att returnera eller byta en vara.\nDu hittar vår fullständiga returpolicy på sidan [Retur och återbetalning](/return-and-refund)."
             },
             {
               "question": "Fel i min beställning",
-              "answer": "Om du har fått din beställning och saknar en produkt eller har fått fel produkt kan du kontakta vår kundtjänst på [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "answer": "Om du fått fel produkt eller saknar en vara, vänligen kontakta vår kundtjänst på [customer@hecten.com](mailto:customer@hecten.com)"
             },
             {
-              "question": "Min beställning anlände skadad",
-              "answer": "Om du har fått din beställning och produkterna är skadade måste du samla in alla bevis som visar att produkterna har skadats under leveransen.\nSkicka oss så snart som möjligt efter mottagandet av paketet bilder på den skadade förpackningen och skadorna på de varor du beställt via e-post till [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "question": "Min beställning kom fram skadad",
+              "answer": "Om dina produkter är skadade, samla bevis (bilder, videor) som visar att skadorna uppstod under leveransen.\nSkicka dessa så snart som möjligt till oss via e-post till [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
               "question": "Adress för returer och byten",
-              "answer": "Returer och byten av beställningar görs på företagets huvudkontor på följande adress:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANKRIKE\nKontakta oss via e-post innan du returnerar eller byter till [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)"
+              "answer": "Returer och byten skickas till vårt huvudkontor på följande adress:\nSASU OVOORO\n19 ALLÉE DE BRIENNE\n31000\nTOULOUSE\nFRANKRIKE\nKontakta oss via e-post innan du skickar tillbaka något på [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Få ett utbyte",
-              "answer": "Om du vill få ett utbyte måste du kontakta vår kundtjänst på [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com).\nBeroende på orsaken till ditt byte, fraktkostnaden och antalet artiklar du vill byta kan fraktkostnaderna erbjudas, delas med dig eller helt och hållet betalas av dig (i genomsnitt 10$ USD)."
+              "question": "Begära ett byte",
+              "answer": "Om du vill byta en vara, kontakta vår kundtjänst via [customer@hecten.com](mailto:customer@hecten.com).\nBeroende på orsaken till bytet, fraktkostnaden och antalet produkter kan frakten vara gratis, delad eller helt på din bekostnad."
             },
             {
-              "question": "Fel i adressen",
-              "answer": "Om leveransadressen är felaktig och 24-timmarsperioden överskrids kan vi inte längre garantera att paketet levereras och att det ersätts om vi inte kan återfå det.\nDu bör dock veta att vi gör allt vi kan för denna typ av problem för att rapportera en adressändring direkt till vår logistikpartner så att denne kan ändra leveransadressen för ditt paket under transporten; dessa processer är ganska långa så du måste kontakta oss så snart som möjligt på [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)."
+              "question": "Fel adress",
+              "answer": "Om leveransadressen är fel och 24-timmarsfristen har passerat, kan vi inte garantera leverans eller återbetalning.\nVi gör vårt bästa för att uppdatera adressen med vår logistikpartner medan paketet är på väg. Kontakta oss så snabbt som möjligt på [customer@hecten.com](mailto:customer@hecten.com)."
             },
             {
-              "question": "Ändra och/eller avbryta min beställning",
-              "answer": "Du kan avbryta eller ändra en beställning direkt inom högst 24 timmar efter beställningen.\nKontakta oss så snart som möjligt på [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com)\nOm denna 24-timmarsperiod har gått ut och din beställning redan har skickats, är det inte möjligt att avbryta eller ändra beställningen och du måste vänta tills leveransprocessen är avslutad för att gå vidare med en retur eller göra en ny beställning om du vill få fler artiklar."
+              "question": "Ändra och/eller avboka min beställning",
+              "answer": "Du kan ändra eller avboka din beställning inom högst 24 timmar efter att den har lagts.\nKontakta oss så snart som möjligt på [customer@hecten.com](mailto:customer@hecten.com).\nOm beställningen redan har skickats kan den inte längre avbrytas. Du kan då returnera den efter mottagandet eller göra en ny beställning."
             },
             {
-              "question": "Förbeställa en artikel som inte finns i lager",
-              "answer": "Om du vill förbeställa en artikel som inte finns i lager kan du kontakta oss på [customer@thechristmasfabric.com](mailto:customer@thechristmasfabric.com) för att göra en prioriterad beställning på vårt nästa lager."
+              "question": "Förhandsbeställa en slutsåld vara",
+              "answer": "För att förhandsbeställa en vara som är slutsåld, kontakta oss på [customer@hecten.com](mailto:customer@hecten.com) så bokar vi en plats åt dig i nästa lagerleverans."
             }
           ]
         }
       ],
       "form": {
-        "description": "Använd formuläret för att kontakta kundtjänst via e-post på customer@thechristmasfabric.com",
+        "description": "Använd detta formulär för att kontakta kundtjänst via e-post på customer@hecten.com",
         "heading": "Kontakta kundtjänst",
         "firstNameLabel": "Ditt förnamn",
         "firstNamePlaceholder": "Förnamn",

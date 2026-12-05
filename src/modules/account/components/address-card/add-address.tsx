@@ -1,7 +1,8 @@
 "use client"
 
 import { Plus } from "@medusajs/icons"
-import { Button, Heading } from "@medusajs/ui"
+import { Heading } from "@medusajs/ui"
+import { Button } from "@modules/common/components/button"
 import { useEffect, useState, useActionState } from "react"
 
 import useToggleState from "@lib/hooks/use-toggle-state"
@@ -159,12 +160,11 @@ const AddAddress = ({
                 type="reset"
                 variant="secondary"
                 onClick={close}
-                className="h-10"
                 data-testid="cancel-button"
               >
                 {t("cancel")}
               </Button>
-              <SubmitButton data-testid="save-button">{t("save")}</SubmitButton>
+              <SubmitButton size="base" data-testid="save-button">{t("save")}</SubmitButton>
             </div>
           </Modal.Footer>
         </form>

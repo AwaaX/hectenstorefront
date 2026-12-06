@@ -3,6 +3,14 @@
 import { clx } from "@medusajs/ui"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa6"
+
+// Hecten theme: square buttons with 6px corners, the current page in orange
+const itemClass =
+  "min-w-[44px] h-[44px] px-3 flex items-center justify-center rounded-[6px] border border-[#ddd] bg-white text-[15px] font-medium text-[#111] hover:border-[#ef7a4c] hover:text-[#ef7a4c] duration-200 ease-in-out"
+const currentClass =
+  "!border-[#ef7a4c] !bg-[#ef7a4c] !text-white font-semibold pointer-events-none"
 
 export function Pagination({
   page,
@@ -13,6 +21,7 @@ export function Pagination({
   totalPages: number
   "data-testid"?: string
 }) {
+  const t = useTranslations("Common.Pagination")
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
@@ -38,12 +47,8 @@ export function Pagination({
       key={p}
       href={getPageHref(p)}
       aria-current={isCurrent ? "page" : undefined}
-      className={clx(
-        "w-12 h-12 flex items-center justify-center border rounded-full border-gray-300 hover:bg-black hover:text-white duration-200 ease-in-out",
-        {
-          " bg-black text-white": isCurrent,
-        }
-      )}
+      aria-label={t("page", { page: p })}
+      className={clx(itemClass, isCurrent && currentClass)}
     >
       {label}
     </Link>
@@ -53,9 +58,10 @@ export function Pagination({
   const renderEllipsis = (key: string) => (
     <span
       key={key}
-      className="txt-xlarge-plus text-ui-fg-muted items-center cursor-default"
+      aria-hidden
+      className="min-w-[24px] h-[44px] flex items-center justify-center text-[15px] text-[#999] cursor-default"
     >
-      ...
+      …
     </span>
   )
 
@@ -113,16 +119,17 @@ export function Pagination({
   return (
     <nav
       className="flex justify-center w-full py-12"
-      aria-label="Pagination"
+      aria-label={t("label")}
     >
-      <div className="flex gap-3 items-end" data-testid={dataTestid}>
+      <div className="flex flex-wrap justify-center gap-2 items-center" data-testid={dataTestid}>
         {page > 1 && (
           <Link
             href={getPageHref(page - 1)}
             rel="prev"
-            className="w-12 h-12 flex items-center justify-center border rounded-full border-gray-300 hover:bg-black hover:text-white duration-200 ease-in-out"
+            aria-label={t("previous")}
+            className={itemClass}
           >
-            Prev
+            <FaChevronLeft className="h-3 w-3" aria-hidden />
           </Link>
         )}
         {renderPageButtons()}
@@ -130,9 +137,10 @@ export function Pagination({
           <Link
             href={getPageHref(page + 1)}
             rel="next"
-            className="w-12 h-12 flex items-center justify-center border rounded-full border-gray-300 hover:bg-black hover:text-white duration-200 ease-in-out"
+            aria-label={t("next")}
+            className={itemClass}
           >
-            Next
+            <FaChevronRight className="h-3 w-3" aria-hidden />
           </Link>
         )}
       </div>

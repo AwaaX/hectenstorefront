@@ -27,13 +27,6 @@ import { buildCategoryPathSegments } from "@lib/util/category-path"
 
 const sortOptions: SortOptions[] = ["created_at", "price_asc", "price_desc"]
 
-const gridColsMap: Record<number, string> = {
-  2: "lg:grid-cols-2",
-  3: "lg:grid-cols-3",
-  4: "lg:grid-cols-4",
-  5: "lg:grid-cols-5",
-}
-
 /** Props for ProductsListingsPage component */
 interface ProductsListingsPageProps {
   /** Current sort option */
@@ -76,15 +69,9 @@ const ProductsListingsPage = ({
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const [layoutCol, setLayoutCol] = useState<number | null>(4)
-  const [layoutType, setLayoutType] = useState<"grid" | "list">("grid")
   const [isSortPanelOpen, setIsSortPanelOpen] = useState(false)
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
-
-  const handleLayoutCol = (col: number) => {
-    setLayoutCol(col)
-  }
 
   const FromProductNo = 12 * (page - 1)
   const ToProductNo = products.length + 12 * (page - 1)
@@ -221,80 +208,6 @@ const ProductsListingsPage = ({
               activeFiltersCount={activeFiltersCount}
               sortLabel={selectedValue || undefined}
             />
-            <div
-              className={`item two-col p-2 border border-line rounded flex items-center justify-center cursor-pointer ${
-                layoutType === "grid" && layoutCol === 2 ? "active" : ""
-              }`}
-              onClick={() => {
-                handleLayoutCol(2)
-                setLayoutType("grid")
-              }}
-            >
-              <div className="flex items-center gap-0.5">
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-              </div>
-            </div>
-            <div
-              className={`max-md:hidden item three-col p-2 border border-line rounded flex items-center justify-center cursor-pointer ${
-                layoutType === "grid" && layoutCol === 3 ? "active" : ""
-              }`}
-              onClick={() => {
-                handleLayoutCol(3)
-                setLayoutType("grid")
-              }}
-            >
-              <div className="flex items-center gap-0.5">
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-              </div>
-            </div>
-            <div
-              className={`max-md:hidden item four-col p-2 border border-line rounded flex items-center justify-center cursor-pointer ${
-                layoutType === "grid" && layoutCol === 4 ? "active" : ""
-              }`}
-              onClick={() => {
-                handleLayoutCol(4)
-                setLayoutType("grid")
-              }}
-            >
-              <div className="flex items-center gap-0.5">
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-              </div>
-            </div>
-            <div
-              className={`max-md:hidden item five-col p-2 border border-line rounded flex items-center justify-center cursor-pointer ${
-                layoutType === "grid" && layoutCol === 5 ? "active" : ""
-              }`}
-              onClick={() => {
-                handleLayoutCol(5)
-                setLayoutType("grid")
-              }}
-            >
-              <div className="flex items-center gap-0.5">
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-secondary2 rounded-sm"></span>
-              </div>
-            </div>
-            <div
-              className={`item row w-8 h-8 border border-line rounded flex items-center justify-center cursor-pointer ${
-                layoutType === "list" ? "active" : ""
-              }`}
-              onClick={() => setLayoutType("list")}
-            >
-              <div className="flex flex-col items-center gap-0.5">
-                <span className="w-4 h-[3px] bg-secondary2 rounded-sm"></span>
-                <span className="w-4 h-[3px] bg-secondary2 rounded-sm"></span>
-                <span className="w-4 h-[3px] bg-secondary2 rounded-sm"></span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -483,19 +396,13 @@ const ProductsListingsPage = ({
       </ResponsiveFilterPanel>
 
       <ul
-        className={`grid mt-7 ${
-          layoutType === "list"
-            ? "flex flex-col gap-8"
-            : `${
-                gridColsMap[layoutCol!]
-              } sm:grid-cols-3 grid-cols-2 sm:gap-[30px] gap-[20px]`
-        } w-full gap-x-6 gap-y-8`}
+        className="grid mt-7 lg:grid-cols-4 sm:grid-cols-3 grid-cols-2 sm:gap-[30px] gap-[20px] w-full gap-x-6 gap-y-8"
         data-testid="products-list"
       >
         {products.map((p) => {
           return (
             <li key={p.id}>
-              <ProductGridCard data={p} type={layoutType} />
+              <ProductGridCard data={p} type="grid" />
             </li>
           )
         })}

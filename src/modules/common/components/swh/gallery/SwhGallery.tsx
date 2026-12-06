@@ -1,6 +1,7 @@
 "use client"
 import React, { useState, useCallback, useRef, useEffect } from "react"
 import Image from "next/image"
+import { createPortal } from "react-dom"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
 import DynamicImage from "../utilities/DynamicImage"
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6"
@@ -37,6 +38,8 @@ const SwhGallery = ({
   const [currentIndex, setCurrentIndex] = useState(0)
   const [direction, setDirection] = useState(0)
   const [isPopupOpen, setIsPopupOpen] = useState(false)
+  // Width / height of the image shown in the popup, so its white box fits it
+  const [popupRatio, setPopupRatio] = useState(1)
   const [isHovering, setIsHovering] = useState(false)
   const [touchStart, setTouchStart] = useState(0)
   const [touchEnd, setTouchEnd] = useState(0)
@@ -352,10 +355,13 @@ const SwhGallery = ({
         )}
       </div>
 
-      {/* Popup Modal Gallery */}
-      {isPopupOpen && (
+      {/* Popup Modal Gallery: portalled to <body> and above everything,
+          header search (z-70) and mobile menu (z-110) included */}
+      {isPopupOpen && createPortal(
         <div
-          className="fixed inset-0 z-50 bg-[#000] flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[1000] bg-[#000] flex items-center justify-center"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -368,17 +374,34 @@ const SwhGallery = ({
           </button>
 
           <div className="relative w-full h-full flex items-center justify-center">
-            <Image
-              src={images[currentIndex].url}
-              alt={
-                images[currentIndex].alt ||
-                `${productTitle} - Image ${currentIndex + 1}`
-              }
-              fill
-              className="w-full h-full object-contain"
-              sizes="100vw"
-              onClick={(e) => e.stopPropagation()}
-            />
+            {/* Black sides, the image itself on white (product photos are
+                often transparent PNGs), sized to the image's own ratio */}
+            <div
+              className="relative bg-white"
+              style={{
+                aspectRatio: popupRatio,
+                width: `min(calc(100vw - 140px), calc((100vh - 100px) * ${popupRatio}))`,
+              }}
+            >
+              <Image
+                key={images[currentIndex].url}
+                src={images[currentIndex].url}
+                alt={
+                  images[currentIndex].alt ||
+                  `${productTitle} - Image ${currentIndex + 1}`
+                }
+                fill
+                className="object-contain"
+                sizes="100vw"
+                onLoad={(e) => {
+                  const img = e.currentTarget
+                  if (img.naturalWidth && img.naturalHeight) {
+                    setPopupRatio(img.naturalWidth / img.naturalHeight)
+                  }
+                }}
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
 
             {/* Popup Navigation */}
             {images.length > 1 && (
@@ -386,26 +409,27 @@ const SwhGallery = ({
                 <button
                   onClick={handlePrevious}
                   aria-label="Previous image"
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-12 h-12 bg-black  text-white rounded-full transition-colors"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-12 h-12 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors"
                 >
                   <FaArrowLeft />
                 </button>
                 <button
                   onClick={handleNext}
                   aria-label="Next image"
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-12 h-12 bg-black  text-white rounded-full transition-colors"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-12 h-12 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors"
                 >
                   <FaArrowRight />
                 </button>
 
                 {/* Popup Counter */}
-                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black text-white px-4 py-2 rounded-full text-sm">
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/10 text-white px-4 py-2 rounded-full text-sm">
                   {currentIndex + 1} / {images.length}
                 </div>
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )

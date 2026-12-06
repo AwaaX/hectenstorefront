@@ -37,7 +37,9 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
 }) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
-      <Dialog as="div" className="relative z-50" onClose={onClose}>
+      {/* z-100 like the cart drawer and mobile menu: above the header search
+          (z-70), which must stay above the sticky menu bar */}
+      <Dialog as="div" className="relative z-[100]" onClose={onClose}>
         {/* Backdrop */}
         <TransitionChild
           as={Fragment}

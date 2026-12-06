@@ -7,7 +7,7 @@ import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
 import CheckoutForm from "@modules/checkout/templates/checkout-form"
 import CheckoutSummary from "@modules/checkout/templates/checkout-summary"
 import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { redirect } from "@i18n/navigation"
 import { getTranslations } from "next-intl/server"
 import { getLocalizedMetadata } from "@lib/util/metadata"
 import { getSiteUrl } from "@lib/util/env"
@@ -57,8 +57,10 @@ export default async function Checkout(props: {
   const { locale } = await props.params
   const cart = await retrieveCart()
 
-  if (!cart) {
-    return notFound()
+  // Nothing to check out (no cart, or an empty one): show the cart page,
+  // which says the cart is empty, instead of a 404.
+  if (!cart?.items?.length) {
+    return redirect({ href: "/cart", locale })
   }
 
   const customer = await retrieveCustomer()

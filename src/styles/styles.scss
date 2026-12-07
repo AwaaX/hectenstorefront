@@ -209,11 +209,10 @@ textarea {
 .nav-menu > li {
   transition: opacity 0.2s;
 }
-.nav-menu:hover > li {
+/* Only while an item itself is hovered: the list spans the whole bar, so
+   ":hover" on it would also fade everything over the empty space */
+.nav-menu:has(> li:hover) > li:not(:hover) {
   opacity: 0.25;
-}
-.nav-menu > li:hover {
-  opacity: 1;
 }
 .nav-underline {
   position: relative;

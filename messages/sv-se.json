@@ -29,7 +29,20 @@
         "Order": "Beställning"
       },
       "MobileMenu": {
-        "menu": "Meny"
+        "menu": "Meny",
+        "open": "Öppna menyn",
+        "close": "Stäng menyn",
+        "youAndHecten": "Du & Hecten",
+        "myAccount": "Mitt konto",
+        "trackOrder": "Spåra min beställning",
+        "customerService": "Kundtjänst",
+        "hoursTitle": "Öppettider för service",
+        "hoursDays": "Måndag till fredag",
+        "hoursTime": "från kl. 10.00 till kl. 14.00 CET",
+        "email": "customer@hecten.com",
+        "phone": "",
+        "phoneHref": "",
+        "socialTitle": "Sociala nätverk"
       }
     },
     "LanguageSelect": {
@@ -646,7 +659,8 @@
       "viewAll": "Visa alla"
     },
     "Dropdown": {
-      "viewAll": "Se alla"
+      "viewAll": "Se alla",
+      "searching": "Söker…"
     }
   },
   "Wishlist": {

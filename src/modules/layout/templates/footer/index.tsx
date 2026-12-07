@@ -119,7 +119,7 @@ export default async function Footer() {
 
         {/* Brand, legal, contact, country and payments */}
         <div className="border-t border-[#ccc]">
-          <div className="content-container flex flex-col-reverse lg:flex-row lg:items-end lg:justify-between gap-y-10 gap-x-10 py-10">
+          <div className="content-container flex flex-col-reverse lg:flex-row lg:items-end lg:justify-between gap-y-14 gap-x-10 py-10">
             <div className="flex flex-col gap-y-[18px]">
               <div>
                 {siteBrandInfo?.logo && (
@@ -131,7 +131,7 @@ export default async function Footer() {
                     className="w-[123px] h-auto"
                   />
                 )}
-                <p className="flex items-start gap-x-[5px] text-[13.6px] leading-[20.4px]">
+                <p className="mt-[10px] flex items-start gap-x-[5px] text-[13.6px] leading-[20.4px]">
                   <FaHeart aria-hidden className="shrink-0 mt-[5px] text-[11px]" />
                   {t("Legal.tagline")}
                 </p>
@@ -154,25 +154,27 @@ export default async function Footer() {
             </div>
 
             <div className="flex flex-col lg:items-end gap-y-10">
-              <div className="flex flex-wrap gap-y-8">
-                <div className="min-[400px]:pr-[26px] min-[400px]:mr-[26px] min-[400px]:border-r border-[#ccc]">
-                  <p className="mb-[14px] text-[20.8px] leading-[31.2px] font-semibold">
+              {/* Two equal columns (phones: side by side, full width; desktop:
+                  190px each with a divider), controls of identical size */}
+              <div className="grid grid-cols-2 gap-x-4 lg:flex lg:gap-x-0">
+                <div className="min-w-0 lg:w-[190px] lg:pr-[26px] lg:mr-[26px] lg:box-content lg:border-r border-[#ccc]">
+                  <p className="mb-[12px] text-[17px] leading-[24px] lg:text-[20.8px] lg:leading-[31.2px] font-semibold">
                     {t("Legal.customerService")}
                   </p>
                   <LocalizedClientLink
                     href="/customer-service"
-                    className="inline-flex items-center gap-x-[8px] h-[45px] px-[24px] border border-[#ccc] rounded-[6px] text-[12.96px] leading-[19.44px] hover:border-[#999] duration-300"
+                    className="flex items-center justify-center gap-x-[8px] h-[45px] w-full px-3 bg-white border border-[#ccc] rounded-[6px] text-[13.33px] leading-[19.44px] hover:border-[#999] duration-300"
                   >
                     <FaPhone aria-hidden className="text-[15px]" />
                     {t("Legal.contactUs")}
                   </LocalizedClientLink>
                 </div>
-                <div>
-                  <p className="mb-[14px] text-[20.8px] leading-[31.2px] font-semibold">
+                <div className="min-w-0 lg:w-[190px]">
+                  <p className="mb-[12px] text-[17px] leading-[24px] lg:text-[20.8px] lg:leading-[31.2px] font-semibold">
                     {t("Legal.changeCountry")}
                   </p>
-                  {/* Same select as the header, at Hecten's footer height */}
-                  <div className="[&_select]:h-[40px] [&_select]:min-w-[132px] [&_select]:bg-transparent [&_select]:text-[13.33px]">
+                  {/* Same select as the header, sized like the contact button */}
+                  <div className="[&>div]:w-full [&>div>div]:flex-1 [&>div>div]:w-full [&_select]:h-[45px] [&_select]:w-full [&_select]:bg-white [&_select]:border-[#ccc] [&_select]:rounded-[6px] [&_select]:shadow-none [&_select]:text-[13.33px]">
                     <RegionSelector regions={regions} variant="native" />
                   </div>
                 </div>

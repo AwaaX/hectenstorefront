@@ -68,7 +68,7 @@ export default async function Nav() {
         <nav className="content-container flex items-center h-[40px] lg:h-[77px] gap-x-4">
           {/* Mobile Menu */}
           <div className="flex-1 basis-0 flex items-center lg:hidden">
-            <MobileMenu menu={menuItems} />
+            <MobileMenu menu={menuItems} regions={regions} />
           </div>
 
           {/* Logo */}

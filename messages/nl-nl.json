@@ -29,7 +29,20 @@
         "Order": "Bestel"
       },
       "MobileMenu": {
-        "menu": "Menu"
+        "menu": "Menu",
+        "open": "Menu openen",
+        "close": "Menu sluiten",
+        "youAndHecten": "Jij & Hecten",
+        "myAccount": "Mijn account",
+        "trackOrder": "Mijn bestelling volgen",
+        "customerService": "Klantenservice",
+        "hoursTitle": "Onze service-uren",
+        "hoursDays": "Maandag tot Vrijdag",
+        "hoursTime": "van 10.00 tot 14.00 uur CET",
+        "email": "customer@hecten.com",
+        "phone": "",
+        "phoneHref": "",
+        "socialTitle": "Volg ons op de netwerken"
       }
     },
     "LanguageSelect": {
@@ -646,7 +659,8 @@
       "viewAll": "Alles bekijken"
     },
     "Dropdown": {
-      "viewAll": "Bekijk alles"
+      "viewAll": "Bekijk alles",
+      "searching": "Bezig met zoeken…"
     }
   },
   "Wishlist": {

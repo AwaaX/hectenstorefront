@@ -34,7 +34,33 @@ const Thumb = ({ url, alt }: { url: string; alt: string }) => {
   )
 }
 
-const Results = ({ query, onNavigate }: { query: string; onNavigate: () => void }) => {
+// Grey rows shaped like results, while the first results load
+const ResultsSkeleton = ({ label }: { label: string }) => (
+  <div role="status" aria-label={label}>
+    {Array.from({ length: 3 }, (_, i) => (
+      <div key={i} className="flex p-[10px] border-b border-[#eee] last:border-b-0">
+        <div className="shrink-0 w-[55px] h-[55px] animate-pulse bg-[#f2f2f2]" />
+        <div className="flex-1 flex flex-col justify-center gap-y-2 px-[10px]">
+          <div className="h-[12px] w-3/5 animate-pulse rounded bg-[#ececec]" />
+          <div className="h-[10px] w-4/5 animate-pulse rounded bg-[#f2f2f2]" />
+        </div>
+      </div>
+    ))}
+  </div>
+)
+
+const panelClass =
+  "absolute left-0 right-0 top-full mt-[6px] bg-white border border-[#e5e5e5] rounded-[6px] overflow-hidden shadow-[0_12px_28px_-10px_rgba(0,0,0,0.18)] font-[system-ui]"
+
+const Results = ({
+  query,
+  onNavigate,
+  onLoadingChange,
+}: {
+  query: string
+  onNavigate: () => void
+  onLoadingChange: (loading: boolean) => void
+}) => {
   const t = useTranslations("Search")
   const locale = useLocale()
   const normalizedLocale = normalizeLocaleToApi(locale)
@@ -46,7 +72,17 @@ const Results = ({ query, onNavigate }: { query: string; onNavigate: () => void 
   }, [query, refine])
 
   const trimmed = query.trim()
-  const isLoading = !results || results.query !== query
+  // Before the first response, InstantSearch hands back placeholder results
+  // flagged `__isArtificial` (query "", no hits): that is still loading, so
+  // the first focus shows the skeleton instead of nothing
+  const isLoading =
+    !results ||
+    Boolean((results as { __isArtificial?: boolean }).__isArtificial) ||
+    results.query !== query
+
+  useEffect(() => {
+    onLoadingChange(isLoading)
+  }, [isLoading, onLoadingChange])
   const localized = (hit: ProductHit) => ({
     title:
       locale === "fr-fr"
@@ -58,16 +94,38 @@ const Results = ({ query, onNavigate }: { query: string; onNavigate: () => void 
         : hit.locales?.[normalizedLocale]?.handle || hit.handle,
   })
 
-  if (!isLoading && trimmed && hits.length === 0) {
+  // First load: skeleton rows instead of an empty, collapsed panel
+  if (isLoading && hits.length === 0) {
     return (
-      <p className="py-8 text-center text-[13px] leading-[20px] text-[#323232]">
-        {t("ShowAll.noResults")}
-      </p>
+      <div className={panelClass}>
+        <ResultsSkeleton label={t("Dropdown.searching")} />
+      </div>
     )
   }
 
+  if (!isLoading && trimmed && hits.length === 0) {
+    return (
+      <div className={panelClass}>
+        <p className="py-8 text-center text-[13px] leading-[20px] text-[#323232]">
+          {t("ShowAll.noResults")}
+        </p>
+      </div>
+    )
+  }
+
+  // Nothing to show: no panel at all (no empty bordered strip)
+  if (hits.length === 0) return null
+
   return (
-    <>
+    // The panel stays solid white; only the previous results fade (behind a
+    // white veil) while the next ones load, so the page never shows through
+    <div className={panelClass} aria-busy={isLoading}>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 z-10 bg-white transition-opacity duration-200 ${
+          isLoading ? "opacity-50" : "opacity-0"
+        }`}
+      />
       <ul>
         {hits.slice(0, MAX_HITS).map((hit) => {
           const { title, handle } = localized(hit)
@@ -114,7 +172,7 @@ const Results = ({ query, onNavigate }: { query: string; onNavigate: () => void 
           {t("Dropdown.viewAll")}
         </LocalizedClientLink>
       )}
-    </>
+    </div>
   )
 }
 
@@ -129,6 +187,7 @@ export default function HeaderSearch({ compact = false }: { compact?: boolean })
   const [value, setValue] = useState("")
   const [open, setOpen] = useState(false)
   const [activated, setActivated] = useState(false)
+  const [loading, setLoading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -176,7 +235,15 @@ export default function HeaderSearch({ compact = false }: { compact?: boolean })
           }}
           className={`flex items-center gap-x-[14px] ${compact ? "h-[44px]" : "h-[55px]"} pl-[18px] pr-[10px] bg-[#f8f8f8] border border-[#f8f8f8] rounded-[4.8px] focus-within:border-[#999] focus-within:shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]`}
         >
-          <SearchIcon className="shrink-0 text-[#ccc]" />
+          {/* Spinner in place of the search icon while results load */}
+          {open && loading ? (
+            <span
+              aria-hidden
+              className="shrink-0 h-[16px] w-[16px] rounded-full border-2 border-[#e2e2e2] border-t-[#ef7a4c] animate-spin"
+            />
+          ) : (
+            <SearchIcon className="shrink-0 text-[#ccc]" />
+          )}
           <input
             ref={inputRef}
             type="search"
@@ -209,16 +276,18 @@ export default function HeaderSearch({ compact = false }: { compact?: boolean })
         </form>
 
         {activated && (
-          <div
-            className={`absolute left-0 right-0 top-full bg-white border border-[#d6d6d6] font-[system-ui] ${
-              open ? "" : "hidden"
-            }`}
-          >
+          // The panel's frame lives in <Results>, so it only appears with
+          // something in it (skeleton, results or "no results")
+          <div className={open ? "" : "hidden"}>
             <InstantSearch
               indexName={SEARCH_INDEX_NAME}
               searchClient={searchClient}
             >
-              <Results query={value} onNavigate={onNavigate} />
+              <Results
+                query={value}
+                onNavigate={onNavigate}
+                onLoadingChange={setLoading}
+              />
             </InstantSearch>
           </div>
         )}

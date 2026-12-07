@@ -30,10 +30,7 @@ export default function FooterAccordionWrapper({
       {columns.map((column, index) => {
         const open = openIndex === index
         return (
-          <div
-            key={column.title}
-            className="max-md:border-b max-md:border-[#e5e5e5]"
-          >
+          <div key={column.title}>
             {/* Mobile: tap the title to show the links */}
             <button
               type="button"

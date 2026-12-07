@@ -29,7 +29,20 @@
         "Order": "Encomendar"
       },
       "MobileMenu": {
-        "menu": "Menu"
+        "menu": "Menu",
+        "open": "Abrir o menu",
+        "close": "Fechar o menu",
+        "youAndHecten": "Tu & Hecten",
+        "myAccount": "Minha conta",
+        "trackOrder": "Seguir a minha encomenda",
+        "customerService": "Serviço ao cliente",
+        "hoursTitle": "Horas de serviço",
+        "hoursDays": "Segunda-feira a sexta-feira",
+        "hoursTime": "das 10h00 às 14h00 CET",
+        "email": "customer@hecten.com",
+        "phone": "",
+        "phoneHref": "",
+        "socialTitle": "Redes sociais"
       }
     },
     "LanguageSelect": {
@@ -646,7 +659,8 @@
       "viewAll": "Ver tudo"
     },
     "Dropdown": {
-      "viewAll": "Ver tudo"
+      "viewAll": "Ver tudo",
+      "searching": "A pesquisar…"
     }
   },
   "Wishlist": {

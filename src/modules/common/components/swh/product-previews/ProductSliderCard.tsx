@@ -161,9 +161,9 @@ const ProductSliderCard = ({
 
                 {/* Details */}
                 <div className="flex flex-col items-start justify-center  w-3/4">
-                  <div className="product-name heading6 inline-block duration-300 max-md:!text-sm">
+                  <h3 className="product-name heading6 inline-block duration-300 max-md:!text-sm">
                     {data.title}
-                  </div>
+                  </h3>
 
                   <div className="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
                     <div className="product-price text-title">

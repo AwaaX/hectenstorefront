@@ -27,7 +27,8 @@ const ProductCarouselSkeleton = () => (
           <div className="flex h-[24px] items-center">
             <div className="w-[60px] h-[13px] rounded bg-[#e8e8e8]" />
           </div>
-          <div className="mt-[14px] h-[50px]" />
+          {/* Same height as the card's colour thumbnails (3.5 / 4.5 / 5.5 per row) */}
+          <div className="mt-[14px] aspect-square w-[calc((100%-24px)/3.5)] sm:w-[calc((100%-32px)/4.5)] lg:w-[calc((100%-40px)/5.5)]" />
         </li>
       ))}
     </ul>

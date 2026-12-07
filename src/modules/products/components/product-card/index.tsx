@@ -74,30 +74,41 @@ const WishlistToggle = ({
 const Stars = ({ rating }: { rating: ProductRating }) => {
   const t = useTranslations("Product.Card")
   const rounded = Math.round(rating.average)
+  const label = `${t("rating", { rating: rating.average.toFixed(1) })}, ${t("reviews", { count: rating.count })}`
   return (
-    <span className="flex shrink-0 items-center gap-x-[6px] text-[12px] leading-[18px] text-[#494949]">
-      <span
-        role="img"
-        aria-label={t("rating", { rating: rating.average.toFixed(1) })}
-        className="flex gap-x-[2px] text-[#ff9a3c]"
-      >
-        {Array.from({ length: 5 }, (_, i) => (
-          <Icon.StarIcon
-            key={i}
-            size={13}
-            weight={i < rounded ? "fill" : "regular"}
-          />
-        ))}
+    <span
+      role="img"
+      aria-label={label}
+      className="flex shrink-0 items-center text-[12px] leading-[18px] text-[#494949]"
+    >
+      {/* Phones: one star, the average and the count, e.g. "★ 4.8 (12)" */}
+      <span aria-hidden className="flex items-center gap-x-[3px] sm:hidden">
+        <Icon.StarIcon size={13} weight="fill" className="text-[#ff9a3c]" />
+        <span className="font-medium text-[#222]">{rating.average.toFixed(1)}</span>
+        <span>({rating.count})</span>
       </span>
-      <span>({t("reviews", { count: rating.count })})</span>
+      {/* Wider screens: five stars and "(12 reviews)" */}
+      <span aria-hidden className="max-sm:hidden flex items-center gap-x-[6px]">
+        <span className="flex gap-x-[2px] text-[#ff9a3c]">
+          {Array.from({ length: 5 }, (_, i) => (
+            <Icon.StarIcon
+              key={i}
+              size={13}
+              weight={i < rounded ? "fill" : "regular"}
+            />
+          ))}
+        </span>
+        <span>({t("reviews", { count: rating.count })})</span>
+      </span>
     </span>
   )
 }
 
 /**
  * Hecten product card: product on a light grey tile (products are shot on
- * transparent backgrounds), one-line title, price, and a row of square
- * colour thumbnails. Hovering a colour previews it; clicking selects it.
+ * transparent backgrounds), one-line title, price (rating wrapping below
+ * it when space is short), and a sideways-scrolling row of square colour
+ * thumbnails. Hovering a colour previews it; clicking selects it.
  * Rows have fixed heights so cards (and loading skeletons) line up.
  */
 export default function ProductCard({
@@ -143,14 +154,16 @@ export default function ProductCard({
       </LocalizedClientLink>
       <WishlistToggle product={product} variantId={wishlistVariantId} />
 
-      <h3 className="mt-4 truncate text-[16px] leading-[24px] font-medium">
-        <LocalizedClientLink href={href} className="hover:underline">
+      {/* The link wraps the heading, so the title text is the <h3> itself */}
+      <LocalizedClientLink href={href} className="mt-4 block hover:underline">
+        <h3 className="truncate text-[16px] leading-[24px] font-medium">
           {product.title}
-        </LocalizedClientLink>
-      </h3>
+        </h3>
+      </LocalizedClientLink>
+      {/* Price and rating on one line (the rating is compact on phones) */}
       <div className="flex h-[24px] items-center justify-between gap-x-2">
         {cheapestPrice && (
-          <p className="text-[15px] leading-[24px]">
+          <p className="min-w-0 truncate text-[15px] leading-[24px]">
             {cheapestPrice.price_type === "sale" && (
               <s className="mr-2 text-[#999]">{cheapestPrice.original_price}</s>
             )}
@@ -160,8 +173,10 @@ export default function ProductCard({
         {rating && <Stars rating={rating} />}
       </div>
 
-      {/* Square colour thumbnails; the row clips rather than wraps */}
-      <div className="mt-[14px] h-[50px] overflow-hidden">
+      {/* Square colour thumbnails, scrolling sideways. Sized from the card
+          width so 3.5 / 4.5 / 5.5 fit (phones / tablets / desktop): the cut
+          one shows there are more to scroll */}
+      <div className="mt-[14px] overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {swatches.length > 0 && (
           <ul
             aria-label={t("colors")}
@@ -171,7 +186,10 @@ export default function ProductCard({
             {swatches.map((s) => {
               const active = selected?.label === s.label
               return (
-                <li key={s.label} className="shrink-0">
+                <li
+                  key={s.label}
+                  className="shrink-0 snap-start w-[calc((100%-24px)/3.5)] sm:w-[calc((100%-32px)/4.5)] lg:w-[calc((100%-40px)/5.5)]"
+                >
                   <button
                     type="button"
                     title={s.label}
@@ -181,7 +199,7 @@ export default function ProductCard({
                     onFocus={() => setHovered(s)}
                     onBlur={() => setHovered(null)}
                     onClick={() => setSelected(active ? null : s)}
-                    className={`relative block w-[50px] h-[50px] overflow-hidden bg-[#f0f0f0] border ${
+                    className={`relative block w-full aspect-square overflow-hidden bg-[#f0f0f0] border ${
                       active ? "border-black" : "border-[#ccc] hover:border-[#888]"
                     } duration-200`}
                     style={s.image ? undefined : { backgroundColor: s.color! }}
@@ -191,7 +209,7 @@ export default function ProductCard({
                         src={s.image}
                         alt=""
                         fill
-                        sizes="50px"
+                        sizes="60px"
                         className="object-contain p-[3px]"
                       />
                     )}

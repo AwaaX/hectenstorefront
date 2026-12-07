@@ -9,6 +9,10 @@ const FeaturedCategoriesSkeleton = () => (
     aria-busy
     className="content-container py-[30px] font-[system-ui] animate-pulse"
   >
+    {/* Heading placeholder (24px / 36px line + 16px gap, like the real one) */}
+    <div className="mb-4 flex h-[36px] items-center justify-center">
+      <div className="h-[20px] w-[220px] rounded bg-[#e8e8e8]" />
+    </div>
     <ul className="flex gap-[10px] overflow-hidden">
       {Array.from({ length: 3 }, (_, i) => (
         <li

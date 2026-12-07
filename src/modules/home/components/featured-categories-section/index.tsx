@@ -42,8 +42,8 @@ const FeaturedCategoriesSection = async () => {
 
   return (
     <section className="content-container py-[30px] font-[system-ui]">
-      {/* hecten.com shows no heading here; kept for screen readers */}
-      <h2 className="sr-only">
+      {/* Same heading style as the other homepage carousels */}
+      <h2 className="mb-4 text-center text-[24px] leading-[36px] font-semibold text-[#494949]">
         {t("title")}
       </h2>
       <FeaturedCategoriesCarousel categories={featured} />

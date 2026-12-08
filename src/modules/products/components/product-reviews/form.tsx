@@ -46,8 +46,13 @@ export default function ProductReviewsForm({
       : null
   const countryCode = locale ? extractCountryCode(locale) : null
 
+  // Kept so a click made before the sign-in check finishes can wait for it
+  // (otherwise a signed-in customer would be sent to the login page)
+  const customerCheck = useRef<Promise<HttpTypes.StoreCustomer | null> | null>(null)
+
   useEffect(() => {
-    retrieveCustomer()
+    customerCheck.current = retrieveCustomer().catch(() => null)
+    customerCheck.current
       .then(setCustomer)
       .finally(() => setAuthChecked(true))
   }, [])
@@ -75,8 +80,9 @@ export default function ProductReviewsForm({
     return () => window.cancelAnimationFrame(frame)
   }, [authChecked, customer, searchParams])
 
-  const handleAddReviewClick = () => {
-    if (customer) {
+  const handleAddReviewClick = async () => {
+    const current = authChecked ? customer : await customerCheck.current
+    if (current) {
       setShowForm(true)
       return
     }

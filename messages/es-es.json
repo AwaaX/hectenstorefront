@@ -847,7 +847,8 @@
       "optionValueWomen": "Mujer",
       "optionValueMen": "Hombre",
       "chooseBelow": "Elige a continuación",
-      "clearSelection": "Borrar"
+      "clearSelection": "Borrar",
+      "close": "Cerrar"
     },
     "Tabs": {
       "sizeGuide": "Guía de tallas",

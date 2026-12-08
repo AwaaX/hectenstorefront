@@ -2,7 +2,6 @@
 
 import React from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import * as Icon from "@phosphor-icons/react/dist/ssr"
 import { useTranslations } from "next-intl"
 
 interface BreadcrumbsNavigationProps {
@@ -30,48 +29,45 @@ const BreadcrumbsNavigation: React.FC<BreadcrumbsNavigationProps> = ({
 
 
 
+  // hecten.com's breadcrumb: 12-13.5px (scales with the viewport), grey with
+  // dark links, " > " separators. Desktop: one line with an ellipsis when too
+  // long; mobile/tablet: wraps so the whole path stays readable.
+  const sep = <span aria-hidden className="text-[#666]"> &gt; </span>
+  const linkClass = "text-[#111] hover:text-[#ff9a3c] duration-200"
+
   return (
     <div className="breadcrumb-block style-img">
       <div className="breadcrumb-main overflow-hidden">
-        <nav className=" container relative">
-          <div className="link flex items-center justify-start gap-2 py-[14px]  flex-wrap">
-            {/* Home Link */}
-            <LocalizedClientLink href={"/"}>{t("home")}</LocalizedClientLink>
-
-
-
+        <nav aria-label="Breadcrumb" className="container relative font-[system-ui]">
+          <p className="py-4 lg:overflow-hidden lg:text-ellipsis lg:whitespace-nowrap break-words text-[#666] text-[clamp(12px,calc(10.475px+0.3049vw),13.5px)] !leading-[1.5] [&_*]:!leading-[1.5] [&_*]:![font-size:inherit]">
+            <LocalizedClientLink href={"/"} className={linkClass}>
+              {t("home")}
+            </LocalizedClientLink>
             {parents?.map((parent) => {
               const segments = parent.handle.split("/").filter(Boolean)
               // "/pijamas-navidenas/familiar" -> ["pijamas-navidenas", "familiar"]
-
               return (
-                <span
-                  key={parent.handle}
-                  className="flex items-center justify-center gap-2 flex-wrap"
-                >
-                  <Icon.CaretRightIcon size={14} className="text-secondary2" />
+                <React.Fragment key={parent.handle}>
+                  {sep}
                   <LocalizedClientLink
                     href={{
                       pathname: "/[...category]",
                       params: { category: segments },
                     }}
+                    className={linkClass}
                   >
                     {parent.name}
                   </LocalizedClientLink>
-                </span>
+                </React.Fragment>
               )
             })}
-
-            {/* Category Link */}
             {currentPageTitle && (
               <>
-                <Icon.CaretRightIcon size={14} className="text-secondary2" />
-                <div className="text-secondary2 capitalize text-center">
-                  {currentPageTitle}
-                </div>
+                {sep}
+                <span aria-current="page">{currentPageTitle}</span>
               </>
             )}
-          </div>
+          </p>
 
           {/* Page Heading */}
           {!hideMainTitle && (

@@ -116,7 +116,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
     return (
       <div className="flex flex-col gap-y-[6px]">
         {label}
-        <div className="flex flex-wrap gap-2" data-testid={dataTestId}>
+        <div className="flex flex-wrap gap-[5px]" data-testid={dataTestId}>
           {filteredOptions.map((v) => {
             const text = formatValue ? formatValue(v) : v
             return (
@@ -130,19 +130,22 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                 disabled={disabled}
                 data-testid="option-button"
                 className={clx(
-                  "relative w-[60px] h-[60px] border border-transparent p-0 disabled:cursor-not-allowed",
-                  // Selected: thin dark frame drawn over the image.
-                  v === current &&
-                    "before:content-[''] before:absolute before:inset-0 before:border before:border-[#353c4e] before:pointer-events-none"
+                  // As on hecten.com: 60px tiles on light grey with a 1px #ccc
+                  // frame drawn over the image; the selected one turns dark
+                  "relative w-[60px] h-[60px] p-0 bg-[#f0f0f0] disabled:cursor-not-allowed",
+                  "before:content-[''] before:absolute before:inset-0 before:z-[1] before:border before:pointer-events-none before:transition-colors",
+                  v === current
+                    ? "before:border-[#353c4e]"
+                    : "before:border-[#ccc] hover:before:border-[#888]"
                 )}
               >
                 <Image
                   src={swatchImages[v]}
                   alt=""
-                  width={58}
-                  height={58}
-                  sizes="58px"
-                  className="w-[58px] h-[58px] object-cover"
+                  width={60}
+                  height={60}
+                  sizes="60px"
+                  className="w-[60px] h-[60px] object-contain p-[2px]"
                 />
               </button>
             )

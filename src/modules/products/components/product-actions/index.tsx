@@ -35,6 +35,27 @@ type ProductActionsProps = {
   disabled?: boolean
   /** Site wordmark, shown in the "Guarantees" block. */
   brandLogo?: string | null
+  /** Review summary; the rating row only shows when there are reviews. */
+  rating?: { average: number; count: number } | null
+}
+
+/** Five stars filled to the average (e.g. 4.6 -> 92%), hecten.com orange. */
+const StarRow = ({ average }: { average: number }) => {
+  const stars = (weight: "fill" | "regular") =>
+    Array.from({ length: 5 }, (_, i) => (
+      <Icon.StarIcon key={i} size={17} weight={weight} className="shrink-0" />
+    ))
+  return (
+    <span aria-hidden className="relative inline-flex text-[#ff6f3c]">
+      <span className="flex opacity-40">{stars("regular")}</span>
+      <span
+        className="absolute inset-y-0 left-0 flex overflow-hidden"
+        style={{ width: `${Math.max(0, Math.min(5, average)) * 20}%` }}
+      >
+        {stars("fill")}
+      </span>
+    </span>
+  )
 }
 
 const optionsAsKeymap = (
@@ -51,8 +72,10 @@ export default function ProductActions({
   region,
   disabled,
   brandLogo,
+  rating,
 }: ProductActionsProps) {
   const t = useTranslations("Product.Actions")
+  const tCard = useTranslations("Product.Card")
   const g = useTranslations("Product.Guarantees")
   const intlLocale = useLocale()
   const [options, setOptions] = useState<Record<string, string>>({})
@@ -112,6 +135,16 @@ export default function ProductActions({
   useEffect(() => {
     publishOptions?.(options)
   }, [options, publishOptions])
+
+  // ...and follow a choice made elsewhere (the sticky bar's variant panel)
+  const sharedOptions = selectedOptions?.options
+  useEffect(() => {
+    if (!sharedOptions) return
+    setOptions((prev) => {
+      const next = { ...prev, ...sharedOptions } as Record<string, string>
+      return isEqual(next, prev) ? prev : next
+    })
+  }, [sharedOptions])
 
   // ...and the quantity, for the sticky tabs' "Add to cart"
   const publishQuantity = selectedOptions?.setQuantity
@@ -428,6 +461,30 @@ export default function ProductActions({
             {parse(product.subtitle)}
           </div>
         )}
+        {/* Rating, as on hecten.com; hidden until the product has reviews */}
+        {rating && rating.count > 0 && (
+          <div className="-mt-2 mb-5 flex items-center gap-x-[10px]">
+            <span
+              role="img"
+              aria-label={tCard("rating", { rating: rating.average.toFixed(1) })}
+              className="inline-flex"
+            >
+              <StarRow average={rating.average} />
+            </span>
+            <a
+              href="#tab-reviews"
+              onClick={(e) => {
+                const el = document.getElementById("tab-reviews")
+                if (!el) return
+                e.preventDefault()
+                window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 50, behavior: "smooth" })
+              }}
+              className="text-[13px] !leading-none text-[#333] hover:text-[#ff6f3c] duration-200"
+            >
+              ({tCard("reviews", { count: rating.count })})
+            </a>
+          </div>
+        )}
       </div>
 
       <div ref={actionsRef}>
@@ -525,10 +582,17 @@ export default function ProductActions({
             onClick={handleAddToCart}
             disabled={!inStock || !variant || !!disabled || isAdding}
             aria-busy={isAdding}
-            className="flex-1 rounded-[4px] bg-[#ff6f3c] text-white text-[18px] leading-[52px] font-semibold tracking-[-0.3px] px-[25px] transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90"
+            className={clx(
+              "relative flex-1 rounded-[4px] bg-[#ff6f3c] text-white text-[18px] leading-[52px] font-semibold tracking-[-0.3px] px-[25px] transition-opacity hover:opacity-90",
+              // While adding: full colour + spinner (not the faded disabled look)
+              isAdding ? "cursor-progress" : "disabled:opacity-30 disabled:cursor-not-allowed"
+            )}
             data-testid="add-product-button"
           >
-            {variant && !inStock ? t("outOfStock") : t("addToCart")}
+            <span className={isAdding ? "invisible" : undefined}>
+              {variant && !inStock ? t("outOfStock") : t("addToCart")}
+            </span>
+            {isAdding && (<span aria-hidden className="absolute inset-0 flex items-center justify-center"><span className="h-[20px] w-[20px] rounded-full border-2 border-white/40 border-t-white animate-spin" /></span>)}
           </button>
         </div>
         {showAlert && (

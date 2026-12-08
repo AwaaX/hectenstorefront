@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { indexableRobots } from "@lib/seo/noindex"
 import { Suspense } from "react"
 import { getTranslations } from "next-intl/server"
 import {
@@ -99,17 +100,7 @@ export async function generateMetadata(props: {
 
   return {
     ...baseMetadata,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-snippet": -1,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-      },
-    },
+    ...indexableRobots(),
     openGraph: {
       type: "website",
       locale: toOgLocale(currentLocale),

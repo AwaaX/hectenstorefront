@@ -58,7 +58,7 @@ const CheckoutStepper = ({ cart }: { cart: HttpTypes.StoreCart }) => {
 
   return (
     <nav aria-label={tLayout("progress")} className="mb-6 small:mb-8">
-      <ol className="mx-auto flex max-w-2xl items-center justify-center">
+      <ol className="mx-auto flex items-center justify-center">
         {STEP_IDS.map((id, index) => {
           const isComplete = index < currentIndex
           const isCurrent = index === currentIndex
@@ -83,7 +83,7 @@ const CheckoutStepper = ({ cart }: { cart: HttpTypes.StoreCart }) => {
                   {isComplete ? <CheckMini /> : index + 1}
                 </span>
                 <span
-                  className={clx("text-small-regular", {
+                  className={clx("text-small-regular whitespace-nowrap !leading-[20px]", {
                     // only the current label on very small screens
                     "hidden xsmall:inline": !isCurrent,
                     "font-semibold text-ui-fg-base": isCurrent,
@@ -99,7 +99,7 @@ const CheckoutStepper = ({ cart }: { cart: HttpTypes.StoreCart }) => {
                 <span
                   aria-hidden="true"
                   className={clx(
-                    "mx-2 h-px w-4 xsmall:mx-3 xsmall:w-10 small:w-14",
+                    "mx-2 h-px w-4 shrink xsmall:mx-3 xsmall:w-8 small:w-10 medium:w-14",
                     index < currentIndex
                       ? "bg-ui-tag-green-icon"
                       : "bg-ui-border-strong"

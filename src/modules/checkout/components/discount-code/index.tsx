@@ -1,28 +1,14 @@
 "use client"
 
-import { Badge, Heading, Input, Label, Text } from "@medusajs/ui"
+import { Badge, Heading } from "@medusajs/ui"
 import React from "react"
 
 import { applyPromotions } from "@lib/data/cart"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
-import Trash from "@modules/common/icons/trash"
-import ErrorMessage from "../error-message"
-import { SubmitButton } from "../submit-button"
+import { Button } from "@modules/common/components/button"
 import { useLocale, useTranslations } from "next-intl"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
-
-/** Restyles the "add promo code" toggle as a full-width outlined button when
- *  the component sits inside a summary card (checkout and cart pages). */
-export const discountCodeCardClass =
-  "[&_[data-testid='add-discount-button']]:w-full " +
-  "[&_[data-testid='add-discount-button']]:rounded-xl " +
-  "[&_[data-testid='add-discount-button']]:border " +
-  "[&_[data-testid='add-discount-button']]:border-ui-border-strong " +
-  "[&_[data-testid='add-discount-button']]:px-4 " +
-  "[&_[data-testid='add-discount-button']]:py-3 " +
-  "[&_[data-testid='add-discount-button']]:text-ui-fg-base " +
-  "[&_[data-testid='add-discount-button']:hover]:bg-ui-bg-subtle"
 
 type DiscountCodeProps = {
   cart: HttpTypes.StoreCart & {
@@ -55,7 +41,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
         validPromotions.filter((p) => p.code !== undefined).map((p) => p.code!)
       )
 
-      setSuccessMessage("Coupon removed successfully")
+      setSuccessMessage(t("couponRemoved"))
       if (successTimeoutRef.current) {
         clearTimeout(successTimeoutRef.current)
       }
@@ -73,9 +59,9 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     setErrorMessage("")
     setSuccessMessage("")
 
-    const code = formData.get("code")
+    const code = formData.get("code")?.toString().trim()
     if (!code) {
-      setErrorMessage("Please enter a coupon code")
+      setErrorMessage(t("enterCode"))
       return
     }
 
@@ -92,7 +78,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 
       await applyPromotions(codes)
 
-      setSuccessMessage("Coupon applied successfully!")
+      setSuccessMessage(t("couponApplied"))
       if (input) {
         input.value = ""
       }
@@ -120,80 +106,73 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
   }, [])
 
   return (
-    <div className="w-full bg-white flex flex-col gap-y-6">
-      {/* Add Discount Button */}
+    <div className="w-full flex flex-col gap-y-6">
+      {/* Toggle + form, one block */}
       <div className="flex flex-col gap-y-3">
         <button
           onClick={() => promotions.length === 0 && setIsOpen(!isOpen)}
           type="button"
-          className={`flex items-center gap-2 txt-medium transition-colors ${
+          aria-expanded={isOpen}
+          className={`flex w-full items-center gap-x-2.5 min-h-[48px] py-2 px-3.5 rounded-[6px] border bg-white text-left text-[14px] leading-[20px] transition-colors ${
             promotions.length > 0
-              ? "text-ui-fg-disabled opacity-40 cursor-not-allowed"
-              : "text-ui-fg-interactive hover:text-ui-fg-interactive-hover cursor-pointer"
+              ? "border-[#e5e5e5] text-[#999] cursor-not-allowed"
+              : isOpen
+                ? "border-[#111] text-[#111]"
+                : "border-[#ddd] text-[#111] hover:border-[#111]"
           }`}
           disabled={promotions.length > 0}
-          title={promotions.length > 0 ? (t("couponAlreadyApplied") || "A coupon is already applied. Remove it first to apply a new one.") : undefined}
+          title={promotions.length > 0 ? t("couponAlreadyApplied") : undefined}
           data-testid="add-discount-button"
         >
-          <Icon.Tag size={18} weight="bold" />
-          {t("addPromotionCodes")}
+          <Icon.Tag size={18} weight="regular" className="shrink-0" />
+          <span className="flex-1 min-w-0 !leading-[20px]">{t("addPromotionCodes")}</span>
+          <Icon.CaretDown
+            size={16}
+            weight="bold"
+            aria-hidden
+            className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+          />
         </button>
 
-        {/* Input Section */}
         {isOpen && (
-          <form action={(a) => addPromotionCode(a)} className="w-full">
-            <div className="flex w-full gap-x-2 mb-3">
-              <div className="flex-1">
-                <Input
-                  className="size-full h-[37px]"
-                  id="promotion-input"
-                  name="code"
-                  type="text"
-                  placeholder="Enter coupon code"
-                  autoFocus={true}
-                  disabled={isApplying}
-                  data-testid="discount-input"
-                />
-              </div>
-              <SubmitButton
+          <form action={(a) => addPromotionCode(a)} className="w-full flex flex-col gap-y-3">
+            <div className="flex w-full gap-x-2">
+              <input
+                className="flex-1 min-w-0 h-[44px] px-3 rounded-[6px] border border-[#ccc] bg-white text-[15px] text-[#111] uppercase placeholder:normal-case placeholder:text-[#999] outline-none focus:border-[#111] disabled:opacity-60"
+                id="promotion-input"
+                name="code"
+                type="text"
+                placeholder={t("enterCode")}
+                aria-label={t("enterCode")}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                autoFocus
+                disabled={isApplying}
+                data-testid="discount-input"
+              />
+              <Button
+                type="submit"
                 variant="secondary"
+                isLoading={isApplying}
                 data-testid="discount-apply-button"
-                className="min-w-[120px]"
+                className="h-[44px] shrink-0 px-5"
               >
-                {isApplying ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  t("apply")
-                )}
-              </SubmitButton>
+                {t("apply")}
+              </Button>
             </div>
 
-            {/* Error Message */}
             {errorMessage && (
-              <div className="flex gap-2 items-start p-3 bg-red-50 border border-red-200 rounded-lg mb-3">
-                <Icon.WarningCircle
-                  size={18}
-                  weight="fill"
-                  className="text-red-600 flex-shrink-0 mt-0.5"
-                />
-                <p className="text-sm font-medium text-red-600">
-                  {errorMessage}
-                </p>
-              </div>
+              <p role="alert" className="flex gap-2 items-start px-3 py-2.5 rounded-[6px] bg-red-50 text-[14px] font-medium text-red-600">
+                <Icon.WarningCircle size={18} weight="fill" className="flex-shrink-0 mt-px" />
+                {errorMessage}
+              </p>
             )}
-
-            {/* Success Message */}
             {successMessage && (
-              <div className="flex gap-2 items-start p-3 bg-green-50 border border-green-200 rounded-lg mb-3">
-                <Icon.CheckCircle
-                  size={18}
-                  weight="fill"
-                  className="text-green-600 flex-shrink-0 mt-0.5"
-                />
-                <p className="text-sm font-medium text-green-600">
-                  {successMessage}
-                </p>
-              </div>
+              <p role="status" className="flex gap-2 items-start px-3 py-2.5 rounded-[6px] bg-green-50 text-[14px] font-medium text-green-700">
+                <Icon.CheckCircle size={18} weight="fill" className="flex-shrink-0 mt-px" />
+                {successMessage}
+              </p>
             )}
           </form>
         )}

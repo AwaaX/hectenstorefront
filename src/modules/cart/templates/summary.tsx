@@ -3,9 +3,7 @@
 import { LockClosedSolid } from "@medusajs/icons"
 
 import CartTotals from "@modules/common/components/cart-totals"
-import DiscountCode, {
-  discountCodeCardClass,
-} from "@modules/checkout/components/discount-code"
+import DiscountCode from "@modules/checkout/components/discount-code"
 import {
   AmexLogo,
   ApplePayLogo,
@@ -56,7 +54,7 @@ const Summary = ({ cart, shippingOptions = [] }: SummaryProps) => {
       </div>
 
       <div
-        className={`border-t border-[#e1e1e1] px-5 py-4 small:px-7 ${discountCodeCardClass}`}
+        className="border-t border-[#e1e1e1] px-5 py-4 small:px-7"
       >
         <DiscountCode cart={cart} />
       </div>

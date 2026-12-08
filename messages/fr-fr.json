@@ -847,7 +847,8 @@
       "optionValueWomen": "Femme",
       "optionValueMen": "Homme",
       "chooseBelow": "Choisissez ci-dessous",
-      "clearSelection": "Effacer"
+      "clearSelection": "Effacer",
+      "close": "Fermer"
     },
     "Tabs": {
       "sizeGuide": "Guide des tailles",
@@ -889,7 +890,7 @@
       "loadMore": "Charger plus d'avis"
     },
     "Related": {
-      "heading": "Produits associés",
+      "heading": "Produits similaires",
       "description": "Vous pourriez aussi vouloir découvrir ces produits."
     },
     "Onboarding": {

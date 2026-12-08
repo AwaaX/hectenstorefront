@@ -847,7 +847,8 @@
       "optionValueWomen": "Dames",
       "optionValueMen": "Heren",
       "chooseBelow": "Kies hieronder",
-      "clearSelection": "Wissen"
+      "clearSelection": "Wissen",
+      "close": "Sluiten"
     },
     "Tabs": {
       "sizeGuide": "Maattabel",

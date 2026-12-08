@@ -166,8 +166,9 @@ const CartDropdown = ({
     const previousTotal = itemRef.current
     const itemsAdded = totalItems > previousTotal
 
+    // The drawer is a fixed overlay: open it where the visitor is, without
+    // scrolling the page back to the top
     if (itemsAdded && !pathname.includes("/cart")) {
-      window.scrollTo({ top: 0, behavior: "smooth" })
       timedOpen()
     }
 
@@ -179,8 +180,12 @@ const CartDropdown = ({
   useEffect(() => {
     if (!cartDropdownOpen) return
     document.body.style.overflow = "hidden"
+    // Lets other overlays (e.g. the product variant panel) see the cart is
+    // open, so they don't unlock the page scroll behind it when they close
+    document.body.dataset.cartOpen = "true"
     return () => {
       document.body.style.overflow = ""
+      delete document.body.dataset.cartOpen
     }
   }, [cartDropdownOpen])
 

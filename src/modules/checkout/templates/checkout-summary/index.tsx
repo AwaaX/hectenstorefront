@@ -1,8 +1,6 @@
 import { convertToLocale } from "@lib/util/money"
 import ItemsPreviewTemplate from "@modules/cart/templates/preview"
-import DiscountCode, {
-  discountCodeCardClass,
-} from "@modules/checkout/components/discount-code"
+import DiscountCode from "@modules/checkout/components/discount-code"
 import SummaryCard from "@modules/checkout/components/summary-card"
 import CartTotals from "@modules/common/components/cart-totals"
 import { getLocale, getTranslations } from "next-intl/server"
@@ -31,7 +29,7 @@ const CheckoutSummary = async ({ cart }: { cart: any }) => {
       {/* The promo code component is shared with the cart page, so it is
           restyled from here instead of being changed. */}
       <div
-        className={`border-t border-ui-border-base px-5 py-4 small:px-7 ${discountCodeCardClass}`}
+        className="border-t border-ui-border-base px-5 py-4 small:px-7"
       >
         <DiscountCode cart={cart} />
       </div>

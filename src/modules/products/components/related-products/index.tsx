@@ -1,34 +1,41 @@
-import { PRODUCT_CARD_FIELDS } from "@lib/data/product-fields"
-import { listProducts } from "@lib/data/products"
+import { getLocale } from "@lib/data/locale-actions"
+import { getProductRatings, listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { HttpTypes } from "@medusajs/types"
 import { getTranslations } from "next-intl/server"
-import Product from "../product-preview"
-import { ProductGridCard } from "@modules/common/components/swh/product-previews"
-import SwhProductSliderUI from "@modules/layout/components/product-slider-ui"
-import { Heading } from "@medusajs/ui"
+import ProductCarousel from "@modules/home/components/product-carousel"
 
 type RelatedProductsProps = {
   product: HttpTypes.StoreProduct
   countryCode: string
 }
 
+const MAX_RELATED = 8
+
+/**
+ * "Similar products" under the product page, as on hecten.com: a left-aligned
+ * heading over the site's product cards (4 per view on desktop, 2 on phones),
+ * from the product's categories (else its collection).
+ */
 export default async function RelatedProducts({
   product,
   countryCode,
 }: RelatedProductsProps) {
   const region = await getRegion(countryCode)
-
   if (!region) {
     return null
   }
 
-
-  // edit this function to define your related products logic
-  const queryParams: HttpTypes.StoreProductListParams = {}
-  if (region?.id) {
-    queryParams.region_id = region.id
-  }
+  const locale = await getLocale()
+  const queryParams: HttpTypes.StoreProductListParams = {
+    region_id: region.id,
+    is_giftcard: false,
+    limit: MAX_RELATED + 1,
+    // Same fields as the homepage carousels (prices, swatches, translations)
+    fields: `*variants.calculated_price,*variants.options,*variants.images,*options.values,${
+      locale ? `*custom_translation.${locale}` : "*custom_translation"
+    }`,
+  } as HttpTypes.StoreProductListParams
   if (product.categories && product.categories.length > 0) {
     queryParams.category_id = product.categories
       .map((c) => c.id)
@@ -36,44 +43,29 @@ export default async function RelatedProducts({
   } else if (product.collection_id) {
     queryParams.collection_id = [product.collection_id]
   }
-  if (product.tags) {
-    queryParams.tag_id = product.tags
-      .map((t) => t.id)
-      .filter(Boolean) as string[]
-  }
-  queryParams.is_giftcard = false
-  queryParams.fields = PRODUCT_CARD_FIELDS
 
-  const products = await listProducts({
-    queryParams,
-    countryCode,
-  }).then(({ response }) => {
-    return response.products.filter(
-      (responseProduct) => responseProduct.id !== product.id
-    )
-  })
+  const products = await listProducts({ queryParams, countryCode }).then(
+    ({ response }) =>
+      response.products
+        .filter((p) => p.id !== product.id)
+        .slice(0, MAX_RELATED)
+  )
 
   if (!products.length) {
     return null
   }
 
-  const t = await getTranslations("Product.Related")
+  const [t, ratings] = await Promise.all([
+    getTranslations("Product.Related"),
+    getProductRatings(products.map((p) => p.id)),
+  ])
 
   return (
-    <div className="product-page-constraint">
-      <div className="flex flex-col items-center text-center mb-16">
-           <div className="text-center">
-            <Heading
-              level="h2"
-              className="text-[24px] md:text-[42px] leading-normal  font-normal "
-            >
-              {t("heading")}
-            </Heading>
-            <p className="christmas-font ">{t("description")}</p>
-          </div>
-      </div>
-
-      <SwhProductSliderUI products={products} />
-    </div>
+    <section className="font-[system-ui]">
+      <h2 className="mb-6 text-[24px] leading-[36px] font-semibold text-black">
+        {t("heading")}
+      </h2>
+      <ProductCarousel products={products} ratings={ratings} />
+    </section>
   )
 }

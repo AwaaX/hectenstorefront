@@ -506,3 +506,73 @@ a:hover{
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
+
+
+/* Product descriptions imported from hecten.com (WordPress / Spectra blocks).
+   hecten.com lays them out with per-block CSS (.uagb-block-xxxx) that isn't
+   imported, so the same layout is rebuilt from the block structure:
+   sections are rows (text | images), text blocks are columns, image groups
+   are rows of figures; everything stacks below 768px. */
+.wp-description .wp-block-uagb-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+/* A container holding other containers is a section row */
+.wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+/* ...except the root, which stacks the sections (20px apart, as on hecten) */
+.wp-description .wp-block-uagb-container.uagb-is-root-container {
+  flex-direction: column;
+  align-items: stretch;
+  row-gap: 20px;
+}
+.wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) > .wp-block-uagb-container {
+  flex: 1 1 0;
+}
+/* Image groups: figures side by side, aligned right */
+.wp-description .wp-block-uagb-container:has(> figure) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+.wp-description .wp-block-uagb-container > figure,
+.wp-description .wp-block-image {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.wp-description .wp-block-image img {
+  display: block;
+  width: 100% !important;
+  height: auto;
+  /* Same light grey as the gallery tiles (product shots are transparent) */
+  background-color: #f0f0f0;
+}
+.wp-description .wp-block-uagb-advanced-heading {
+  width: 100%;
+}
+.wp-description .uagb-heading-text {
+  margin-top: 0 !important;
+  margin-bottom: 15px !important;
+}
+.wp-description .uagb-desc-text {
+  margin-bottom: 0 !important;
+}
+@media (max-width: 767px) {
+  .wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wp-description .wp-block-uagb-container:has(> figure) {
+    justify-content: flex-start;
+  }
+}

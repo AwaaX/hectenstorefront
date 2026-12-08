@@ -847,7 +847,8 @@
       "optionValueWomen": "Damen",
       "optionValueMen": "Herren",
       "chooseBelow": "Bitte unten auswählen",
-      "clearSelection": "Zurücksetzen"
+      "clearSelection": "Zurücksetzen",
+      "close": "Schließen"
     },
     "Tabs": {
       "sizeGuide": "Größentabelle",

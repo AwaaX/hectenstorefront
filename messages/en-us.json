@@ -845,7 +845,8 @@
       "optionValueWomen": "Women",
       "optionValueMen": "Men",
       "chooseBelow": "Choose below",
-      "clearSelection": "Clear"
+      "clearSelection": "Clear",
+      "close": "Close"
     },
     "Tabs": {
       "sizeGuide": "Size guide",

@@ -1,15 +1,12 @@
 "use client"
 
-import { ReactNode, useEffect, useMemo, useRef, useState } from "react"
-import { useParams } from "next/navigation"
+import { ReactNode, useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
 
-import { addToCart } from "@lib/data/cart"
 import type { StoreProductAttribute } from "@lib/data/products"
-import { extractCountryCode } from "@lib/util/locale"
-import { useSelectedOptions } from "@modules/products/context/selected-options"
+import VariantDrawer from "./variant-drawer"
 
 type Section = { id: string; label: string; badge?: number; content: ReactNode }
 
@@ -33,20 +30,21 @@ export default function ProductInfoTabs({
   attributes,
   reviewCount,
   reviews,
+  rating,
 }: {
   product: HttpTypes.StoreProduct
   attributes: StoreProductAttribute[]
   reviewCount: number
   /** The reviews block (list + form). */
   reviews: ReactNode
+  /** Review summary, shown in the variant panel. */
+  rating?: { average: number; count: number } | null
 }) {
   const t = useTranslations("Product.Tabs")
   const ta = useTranslations("Product.Actions")
-  const countryCode = extractCountryCode(useParams().locale as string)
-  const selected = useSelectedOptions()
   const [active, setActive] = useState<string | null>(null)
   const [stuck, setStuck] = useState(false)
-  const [isAdding, setIsAdding] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   const description = product.description?.replace(/\\n/g, "") ?? ""
@@ -59,7 +57,7 @@ export default function ProductInfoTabs({
             label: t("description"),
             content: (
               <div
-                className="text-[16px] leading-[24px] text-[#494949] [&_h2]:text-[24px] [&_h2]:leading-[36px] [&_h2]:font-semibold [&_h2]:mb-3 [&_h3]:text-[18.72px] [&_h3]:leading-[28.08px] [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:mb-[19.45px] [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:mb-[22.65px] [&_ol]:ml-5 [&_ol]:list-decimal [&_ol]:mb-[22.65px] [&_a]:underline"
+                className="wp-description text-[16px] leading-[24px] text-[#494949] [&_h2]:text-[24px] [&_h2]:leading-[36px] [&_h2]:font-semibold [&_h2]:mb-3 [&_h3]:text-[18.72px] [&_h3]:leading-[28.08px] [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:mb-[19.45px] [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:mb-[22.65px] [&_ol]:ml-5 [&_ol]:list-decimal [&_ol]:mb-[22.65px] [&_a]:underline"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             ),
@@ -76,30 +74,20 @@ export default function ProductInfoTabs({
                 <h2 className="text-[24px] leading-[36px] font-semibold text-[#494949] mb-3">
                   {t("additionalInformation")}
                 </h2>
-                <table className="mt-6 w-full text-[15px] leading-[22.5px] text-[#494949]">
-                  <tbody>
-                    {attributes.map((a, i) => (
-                      <tr key={a.id}>
-                        <th
-                          className={clx(
-                            "w-[35%] text-left font-semibold text-[#111] pb-3 border-b border-[#eee] align-middle",
-                            i > 0 && "pt-3"
-                          )}
-                        >
-                          {a.name}
-                        </th>
-                        <td
-                          className={clx(
-                            "text-right pb-3 border-b border-[#eee]",
-                            i > 0 && "pt-3"
-                          )}
-                        >
-                          {formatValues(a)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                {/* One column on phones / tablets, two on desktop */}
+                <dl className="mt-6 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 text-[15px] leading-[22.5px] text-[#494949]">
+                  {attributes.map((a) => (
+                    <div
+                      key={a.id}
+                      className="flex items-baseline justify-between gap-x-6 py-3 border-b border-[#eee]"
+                    >
+                      <dt className="shrink-0 max-w-[50%] font-semibold text-[#111]">
+                        {a.name}
+                      </dt>
+                      <dd className="text-right">{formatValues(a)}</dd>
+                    </div>
+                  ))}
+                </dl>
               </>
             ),
           },
@@ -121,16 +109,40 @@ export default function ProductInfoTabs({
   ]
   const sectionIds = sections.map((s) => s.id).join("|")
 
-  // Stuck detection: a zero-height sentinel right above the bar.
+  // Below lg the site header (#header) is itself sticky, so the bar sticks
+  // just under it: track the header's height (it changes with the search row).
+  const [headerOffset, setHeaderOffset] = useState(0)
+  useEffect(() => {
+    const header = document.getElementById("header")
+    const mq = window.matchMedia("(max-width: 1023.98px)")
+    const update = () =>
+      setHeaderOffset(mq.matches && header ? header.offsetHeight : 0)
+    update()
+    const ro = header ? new ResizeObserver(update) : null
+    if (header) ro?.observe(header)
+    mq.addEventListener("change", update)
+    return () => {
+      ro?.disconnect()
+      mq.removeEventListener("change", update)
+    }
+  }, [])
+  const offset = headerOffset + BAR_HEIGHT
+
+  // Stuck detection: a zero-height sentinel right above the bar, measured
+  // against the line the bar sticks to (top of viewport, or under the header).
   useEffect(() => {
     const sentinel = sentinelRef.current
     if (!sentinel) return
-    const observer = new IntersectionObserver(([entry]) =>
-      setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0)
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setStuck(
+          !entry.isIntersecting && entry.boundingClientRect.top < headerOffset
+        ),
+      { rootMargin: `-${headerOffset}px 0px 0px 0px` }
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [])
+  }, [headerOffset])
 
   // Let the site's sticky category bar step aside while this bar is stuck.
   useEffect(() => {
@@ -150,7 +162,7 @@ export default function ProductInfoTabs({
       let current: string | null = null
       for (const id of ids) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= BAR_HEIGHT + 2) current = id
+        if (el && el.getBoundingClientRect().top <= offset + 2) current = id
       }
       setActive(current)
     }
@@ -161,45 +173,15 @@ export default function ProductInfoTabs({
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [sectionIds])
+  }, [sectionIds, offset])
 
   const goTo = (id: string) => {
     const el = document.getElementById(id)
     if (!el) return
     window.scrollTo({
-      top: el.getBoundingClientRect().top + window.scrollY - BAR_HEIGHT + 1,
+      top: el.getBoundingClientRect().top + window.scrollY - offset + 1,
       behavior: "smooth",
     })
-  }
-
-  // The variant picked in the main form (shared through the context).
-  const variant = useMemo(() => {
-    const options = selected?.options ?? {}
-    return product.variants?.find((v) =>
-      (v.options ?? []).every(
-        (o) => !!o.option_id && options[o.option_id] === o.value
-      )
-    )
-  }, [product.variants, selected?.options])
-
-  const inStock =
-    !!variant &&
-    (!variant.manage_inventory ||
-      !!variant.allow_backorder ||
-      (variant.inventory_quantity ?? 0) > 0)
-
-  const handleAddToCart = async () => {
-    if (!variant?.id) return
-    setIsAdding(true)
-    try {
-      await addToCart({
-        variantId: variant.id,
-        quantity: selected?.quantity ?? 1,
-        countryCode,
-      })
-    } finally {
-      setIsAdding(false)
-    }
   }
 
   return (
@@ -207,9 +189,11 @@ export default function ProductInfoTabs({
     // between the thumbnails and the bar.
     <section className="mt-[19px] font-[system-ui]">
       <div ref={sentinelRef} aria-hidden className="h-0" />
-      {/* Sticky on desktop only: below lg the site header itself is sticky
-          and would sit on top of it */}
-      <div className="lg:sticky top-0 z-[45] bg-white">
+      {/* Sticky everywhere; below lg it sits under the sticky site header */}
+      <div
+        className="sticky z-[45] bg-white border-b border-[#ededed]"
+        style={{ top: headerOffset }}
+      >
         <div className="content-container flex items-start justify-between h-[51px]">
           <ul className="flex overflow-x-auto no-scrollbar">
             {sections.map((s) => (
@@ -246,19 +230,22 @@ export default function ProductInfoTabs({
               </li>
             ))}
           </ul>
+          {/* As on hecten.com: only while the bar is stuck, always enabled;
+              it opens the variant panel, which does the actual adding */}
           <button
             type="button"
-            onClick={handleAddToCart}
-            disabled={!inStock || isAdding}
-            aria-busy={isAdding}
-            className="max-md:hidden mt-[9px] shrink-0 rounded-[4px] bg-[#ff6f3c] text-white text-[14px] leading-[14px] font-bold tracking-[-0.3px] px-[17px] py-[10.5px] transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90"
+            onClick={() => setDrawerOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={drawerOpen}
+            className={`${stuck ? "lg:block" : ""} hidden mt-[9px] shrink-0 rounded-[4px] bg-[#ff6f3c] text-white text-[14px] leading-[14px] font-bold tracking-[-0.3px] px-[17px] py-[10.5px] transition-opacity hover:opacity-90`}
           >
-            {variant && !inStock ? ta("outOfStock") : ta("addToCart")}
+            {ta("addToCart")}
           </button>
         </div>
       </div>
 
-      <div className="border-t border-[#f5f5f5]">
+      {/* The bar's own bottom border separates it from the content */}
+      <div>
         <div className="content-container">
           {sections.map((s) => (
             <div key={s.id} id={s.id} className="px-[42px] max-md:px-0 py-6">
@@ -267,6 +254,32 @@ export default function ProductInfoTabs({
           ))}
         </div>
       </div>
+      {/* Mobile / tablet: the "Add to cart" slides up from the bottom while
+          the tab bar is stuck (the bar itself has no room for it) */}
+      <div
+        aria-hidden={!stuck}
+        className={clx(
+          "lg:hidden fixed inset-x-0 bottom-0 z-[46] bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-2px_12px_0_rgba(0,0,0,0.08)] transition-transform duration-300 ease-out",
+          stuck ? "translate-y-0" : "translate-y-full pointer-events-none"
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={drawerOpen}
+          tabIndex={stuck ? 0 : -1}
+          className="w-full rounded-[4px] bg-[#ff6f3c] text-white text-[16px] leading-[16px] font-bold tracking-[-0.3px] py-[14px] transition-opacity hover:opacity-90"
+        >
+          {ta("addToCart")}
+        </button>
+      </div>
+      <VariantDrawer
+        product={product}
+        rating={rating}
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+      />
     </section>
   )
 }

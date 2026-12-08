@@ -34,7 +34,7 @@ export default function StickyCategoryBar({
     <>
       <div ref={sentinelRef} aria-hidden className="max-lg:hidden h-0" />
       <div
-        className={`sticky-category-bar max-lg:hidden sticky top-0 z-40 bg-white font-[system-ui] border-t border-[#f7f7f7] transition-[box-shadow,transform] duration-300 ${
+        className={`sticky-category-bar max-lg:hidden sticky top-0 z-50 bg-white font-[system-ui] border-t border-[#f7f7f7] transition-[box-shadow,transform] duration-300 ${
           stuck ? "shadow-[0_2px_10px_0_rgba(0,0,0,0.08)]" : ""
         }`}
       >

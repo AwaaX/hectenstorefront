@@ -16,13 +16,14 @@ export default async function CheckoutLayout({
     <div className="plain-theme min-h-screen w-full bg-surface">
       <header className="border-b border-ui-border-base bg-white">
         <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-x-4 px-4">
+          {/* Same size as the main header logo */}
           <LocalizedClientLink href="/">
             <Image
               src={siteBrandInfo?.logo as string}
               alt={siteBrandInfo?.name as string}
               width={201}
               height={100}
-              className="h-auto w-[140px] small:w-[170px]"
+              className="h-auto w-[104.52px]"
             />
           </LocalizedClientLink>
 

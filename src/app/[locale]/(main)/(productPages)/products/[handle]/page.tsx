@@ -1,5 +1,6 @@
 import { Metadata } from "next"
-import { permanentRedirect, redirect } from "@i18n/routing"
+import { notFound } from "next/navigation"
+import { permanentRedirect } from "@i18n/routing"
 import {
   getCachedProductTranslations,
   getProductPageData,
@@ -39,8 +40,10 @@ export default async function ProductPage(props: Props) {
     getCachedProductTranslations(handle),
   ])
 
+  // A product that doesn't exist (or isn't sold here) is a real 404, not a
+  // redirect to the homepage (a "soft 404" for search engines)
   if (!data) {
-    return redirect({ href: "/", locale })
+    notFound()
   }
 
   // Products resolve by any locale's handle; send visitors to this locale's one

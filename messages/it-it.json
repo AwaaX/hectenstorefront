@@ -847,7 +847,8 @@
       "optionValueWomen": "Donna",
       "optionValueMen": "Uomo",
       "chooseBelow": "Scegli qui sotto",
-      "clearSelection": "Cancella"
+      "clearSelection": "Cancella",
+      "close": "Chiudi"
     },
     "Tabs": {
       "sizeGuide": "Guida alle taglie",

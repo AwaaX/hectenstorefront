@@ -4,7 +4,7 @@ import { buildProductAnalyticsItem, getAnalyticsValue } from "@lib/analytics"
 import AnalyticsEvent from "@modules/analytics/components/event"
 import ProductActions from "@modules/products/components/product-actions"
 import RelatedProducts from "@modules/products/components/related-products"
-import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
+import ProductCarouselSkeleton from "@modules/home/components/product-carousel/skeleton"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 import ProductReviews from "../components/product-reviews"
@@ -70,6 +70,11 @@ const ProductTemplate = async ({
                   product={product}
                   region={region}
                   brandLogo={brandLogo}
+                  rating={
+                    reviewSummary?.count
+                      ? { average: reviewSummary.average_rating, count: reviewSummary.count }
+                      : null
+                  }
                 />
               </div>
             </div>
@@ -83,6 +88,11 @@ const ProductTemplate = async ({
           product={product}
           attributes={attributes}
           reviewCount={reviewSummary?.count ?? 0}
+          rating={
+            reviewSummary?.count
+              ? { average: reviewSummary.average_rating, count: reviewSummary.count }
+              : null
+          }
           reviews={<ProductReviews productId={product.id} inline />}
         />
       </SelectedOptionsProvider>
@@ -93,7 +103,14 @@ const ProductTemplate = async ({
           className="content-container my-16 small:my-32"
           data-testid="related-products-container"
         >
-          <Suspense fallback={<SkeletonRelatedProducts />}>
+          <Suspense
+            fallback={
+              <div>
+                <div className="mb-6 h-[36px] w-[220px] animate-pulse rounded bg-[#f0f0f0]" />
+                <ProductCarouselSkeleton />
+              </div>
+            }
+          >
             <RelatedProducts product={product} countryCode={countryCode} />
           </Suspense>
         </div>

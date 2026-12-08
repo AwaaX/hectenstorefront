@@ -47,6 +47,8 @@ export const PRODUCT_PAGE_FIELDS = [
   // "+categories.handle",
   // "+categories.parent_category",
   "+categories.*",
+  // metadata.sku: the product-level SKU (productGroupID in the JSON-LD)
+  "+metadata",
 ].join(",")
 
 /** Lookup of every locale's handle for one product or category (hreflang alternates). */

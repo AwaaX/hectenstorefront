@@ -1,45 +1,60 @@
 import { NextRequest } from "next/server"
+import { pathnames } from "@i18n/routing"
+
+/** Locale -> country/language name, in each storefront's own language. */
+const STOREFRONTS: [string, string][] = [
+  ["fr-fr", "France (Français)"],
+  ["en-us", "United States (English)"],
+  ["es-es", "España (Español)"],
+  ["de-de", "Deutschland (Deutsch)"],
+  ["it-it", "Italia (Italiano)"],
+  ["nl-nl", "Nederland (Nederlands)"],
+  ["pt-pt", "Portugal (Português)"],
+  ["sv-se", "Sverige (Svenska)"],
+]
+
+const localized = (route: keyof typeof pathnames, locale: string) => {
+  const value = pathnames[route] as string | Record<string, string>
+  return typeof value === "string" ? value : value[locale]
+}
 
 export async function GET(request: NextRequest) {
-  const host = request.headers.get("host") ?? "thechristmasfabric.com"
+  const host = request.headers.get("host") ?? "www.hecten.com"
   const protocol = request.headers.get("x-forwarded-proto") ?? "https"
   const baseUrl = `${protocol}://${host}`
-  const sitemapUrl = `${protocol}://${host}/sitemap_index.xml`
 
-  const content = `# Hecten - Unique Holiday Apparel
+  const list = (route: keyof typeof pathnames) =>
+    STOREFRONTS.map(
+      ([locale, name]) => `- **${name}**: ${baseUrl}/${locale}${localized(route, locale)}`
+    ).join("\n")
 
-> Hecten specializes in providing a unique range of holiday apparel, including pyjamas and original wear for Christmas and the winter season. The site focuses on delivering fun and innovative designs to help customers celebrate the festive season.
+  const content = `# Hecten
 
-> Hecten aims to be a go-to destination for anyone looking to enhance their holiday wardrobe with stylish and cozy options, making it a perfect choice for families and individuals alike.
+> Hecten is a high-end accessories brand from Toulouse, France (founded 2021), specializing in functional and durable items designed for comfort, organization and everyday travel: toiletry bags, make-up bags, vanity cases and travel organizers. Slogan: "Be organized, be better."
 
-> Hecten is available in multiple countries: **United Kingdom**, **España**, **United States**, **Australia**, **Deutschland**, **Nederland**, **Canada**, **Svenska**, **Italia**, **Ireland**
+## Products
 
+- **Toiletry bags**: for men, women and children; hanging, large-capacity, travel, compartmentalized and leather models.
+- **Make-up bags and pouches**: small and large, many colours and prints.
+- **Vanity cases**: rigid, travel and make-up vanity cases for adults and children.
+- **Make-up cases and boxes**.
 
-## Main Features
+Each product page lists its colours, dimensions, materials, price in the visitor's currency, stock, and customer reviews.
 
-- **Diverse Apparel Collection**: The website features a variety of Christmas-themed clothing options, ideal for festive celebrations.
-- **User-Friendly Shopping Experience**: With a streamlined online shopping interface, customers can easily browse and purchase their favorite items.
-- **Focus on Quality**: Attention to detail in fabric and design ensures customers receive high-quality products.
+## Storefronts
 
-## Pricing Information
+${list("/products")}
 
-The main site includes pricing information within product listings, showcasing various holiday apparel options.
+## Customer service
 
-- **United States**: ${baseUrl}/en-us/christmas-pajamas/
-- **España**: ${baseUrl}/es-es/pijamas-navidenas/
-- **Italia**: ${baseUrl}/it-it/pigiami-natalizi/
-- **Deutschland**: ${baseUrl}/de-de/weihnachtspyjama/
-- **Nederland**: ${baseUrl}/nl-nl/kerst-pyjama/
-- **Svenska**: ${baseUrl}/sv-se/julpyjamas/
+${list("/customer-service")}
 
-## Conversion and Offers
+- **Email**: customer@hecten.com
+- **Phone**: +33 7 56 94 39 32 (Monday to Friday, 10:00-14:00 CET)
 
-- **Promotions**: Hecten frequently updates its offerings, ensuring customers have access to seasonal specials and discounts.
+## Additional resources
 
-## Additional Resources
-
-- **Sitemap**: ${sitemapUrl}
-- **Contact**: customer@hecten.com
+- **Sitemap**: ${baseUrl}/sitemap_index.xml
 `
 
   return new Response(content, {

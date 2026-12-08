@@ -847,7 +847,8 @@
       "optionValueWomen": "Dam",
       "optionValueMen": "Herr",
       "chooseBelow": "Välj nedan",
-      "clearSelection": "Rensa"
+      "clearSelection": "Rensa",
+      "close": "Stäng"
     },
     "Tabs": {
       "sizeGuide": "Storleksguide",

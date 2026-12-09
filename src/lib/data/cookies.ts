@@ -1,6 +1,7 @@
 import "server-only"
 import { cookies as nextCookies } from "next/headers"
 import { PENDING_CART_EMAIL_COOKIE } from "@lib/util/pending-cart-email"
+import { getJwtSecondsLeft } from "@lib/util/jwt"
 
 export const getAuthHeaders = async (): Promise<
   { authorization: string } | {}
@@ -10,6 +11,12 @@ export const getAuthHeaders = async (): Promise<
     const token = cookies.get("_medusa_jwt")?.value
 
     if (!token) {
+      return {}
+    }
+
+    // An expired token only earns a 401: act as a guest instead.
+    const secondsLeft = getJwtSecondsLeft(token)
+    if (secondsLeft !== null && secondsLeft <= 0) {
       return {}
     }
 
@@ -52,8 +59,15 @@ export const getCacheOptions = async (
 
 export const setAuthToken = async (token: string) => {
   const cookies = await nextCookies()
+  // Expire the cookie with the token itself (Medusa's default is 1 day), so
+  // the site never keeps sending a token the backend rejects as Unauthorized.
+  // The middleware refreshes it while the shopper is active.
+  const secondsLeft = getJwtSecondsLeft(token)
   cookies.set("_medusa_jwt", token, {
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge:
+      secondsLeft && secondsLeft > 0
+        ? Math.min(secondsLeft, 60 * 60 * 24 * 7)
+        : 60 * 60 * 24 * 7,
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",

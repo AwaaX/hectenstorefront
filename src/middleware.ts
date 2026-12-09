@@ -43,6 +43,7 @@ import { GEO_SUGGESTION_COOKIE, GeoSuggestion } from "@lib/util/geo-suggestion"
 import { handleMaintenance } from "@lib/util/maintenance-gate"
 import { storeUnavailableResponse } from "@lib/util/store-unavailable"
 import { isNoIndexEnabled } from "@lib/seo/noindex"
+import { getJwtSecondsLeft, getJwtTimes } from "@lib/util/jwt"
 
 // ============================================================================
 // CONFIGURATION & CONSTANTS
@@ -581,10 +582,78 @@ async function getGeoSuggestion(
 // ============================================================================
 
 /**
+ * Keeps the customer's auth token (_medusa_jwt) usable. Medusa tokens expire
+ * (1 day by default) while the cookie used to outlive them, so a "logged in"
+ * shopper got "Unauthorized" errors. Returns:
+ * - a new token once the current one is past half its lifetime (refreshed via
+ *   POST /auth/token/refresh), so active shoppers stay signed in;
+ * - null when the token has expired or the backend rejects it: the cookie is
+ *   dropped and the shopper is simply a guest again;
+ * - undefined when nothing needs to change (or the backend can't be reached).
+ */
+async function maintainAuthToken(
+  request: NextRequest
+): Promise<string | null | undefined> {
+  const token = request.cookies.get(AUTH_TOKEN_COOKIE)?.value
+  if (!token) return undefined
+
+  const times = getJwtTimes(token)
+  const secondsLeft = getJwtSecondsLeft(token)
+  if (!times?.exp || secondsLeft === null) return undefined
+  if (secondsLeft <= 60) return null
+
+  const lifetime = times.iat ? times.exp - times.iat : 60 * 60 * 24
+  if (secondsLeft > lifetime / 2) return undefined
+
+  try {
+    const { token: refreshed } = await sdk.client.fetch<{ token: string }>(
+      "/auth/token/refresh",
+      { method: "POST", headers: { authorization: `Bearer ${token}` } }
+    )
+    return refreshed || undefined
+  } catch (error) {
+    const status = (error as { status?: number })?.status
+    return status === 401 ? null : undefined
+  }
+}
+
+const setAuthCookie = (response: NextResponse, token: string | null) => {
+  if (token === null) {
+    response.cookies.set(AUTH_TOKEN_COOKIE, "", { maxAge: -1 })
+    return
+  }
+  const secondsLeft = getJwtSecondsLeft(token)
+  response.cookies.set(AUTH_TOKEN_COOKIE, token, {
+    maxAge: secondsLeft && secondsLeft > 0 ? secondsLeft : 60 * 60 * 24,
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  })
+}
+
+export async function middleware(request: NextRequest): Promise<NextResponse> {
+  // Static assets need no auth upkeep
+  const authUpdate = request.nextUrl.pathname.includes(".")
+    ? undefined
+    : await maintainAuthToken(request)
+
+  if (authUpdate !== undefined) {
+    // Update the request too, so this very render already uses the new token
+    // (or none): see the `request.headers` passed to NextResponse.next/rewrite.
+    if (authUpdate) request.cookies.set(AUTH_TOKEN_COOKIE, authUpdate)
+    else request.cookies.delete(AUTH_TOKEN_COOKIE)
+  }
+
+  const response = await handleRequest(request)
+  if (authUpdate !== undefined) setAuthCookie(response, authUpdate)
+  return response
+}
+
+/**
  * Main middleware handler that orchestrates locale detection and URL redirects.
  * Skips static assets and applies locale-based routing to all dynamic paths.
  */
-export async function middleware(request: NextRequest): Promise<NextResponse> {
+async function handleRequest(request: NextRequest): Promise<NextResponse> {
   // Legacy WordPress media (/wp-content/uploads/...) -> CDN (301).
   // Must run before the static-asset skip below, these paths contain a ".".
   const mediaTarget = resolveLegacyMediaRedirect(request.nextUrl.pathname)
@@ -686,13 +755,15 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
         resolvedLocale
       )
 
-      const response = NextResponse.next()
+      const response = NextResponse.next({ request: { headers: request.headers } })
 
       // If pathname was rewritten, update the request to use internal pathname
       if (rewrittenPathname !== request.nextUrl.pathname) {
         const url = request.nextUrl.clone()
         url.pathname = rewrittenPathname
-        const rewriteResponse = NextResponse.rewrite(url)
+        const rewriteResponse = NextResponse.rewrite(url, {
+          request: { headers: request.headers },
+        })
 
         if (!hasCacheId) {
           rewriteResponse.cookies.set(CACHE_ID_COOKIE, cacheId, {

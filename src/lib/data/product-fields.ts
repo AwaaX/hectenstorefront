@@ -47,6 +47,9 @@ export const PRODUCT_PAGE_FIELDS = [
   // "+categories.handle",
   // "+categories.parent_category",
   "+categories.*",
+  // Breadcrumb parent, even when the product isn't assigned to it directly
+  "+categories.parent_category.name",
+  "+categories.parent_category.handle",
   // metadata.sku: the product-level SKU (productGroupID in the JSON-LD)
   "+metadata",
 ].join(",")

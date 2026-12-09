@@ -64,7 +64,7 @@ const WishlistToggle = ({
       title={label}
       disabled={!variantId || isPending(variantId)}
       onClick={() => variantId && toggleWishlist(variantId, product.id)}
-      className="absolute top-3 right-3 z-10 flex items-center justify-center w-[34px] h-[34px] rounded-full bg-white text-black hover:bg-black hover:text-white disabled:opacity-60 duration-300"
+      className="absolute top-3 right-3 z-10 flex items-center justify-center w-[34px] h-[34px] rounded-full bg-white text-[#ff6f3c] hover:bg-[#ff6f3c] hover:text-white disabled:opacity-60 duration-300"
     >
       <Icon.HeartIcon size={18} weight={saved ? "fill" : "regular"} />
     </button>

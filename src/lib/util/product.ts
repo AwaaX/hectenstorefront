@@ -42,8 +42,12 @@ export const getBreadcrumbCategories = (
   const crumbs = []
 
   if (primary.parent_category) {
-    const parent = categories.find((c) => c.id === primary.parent_category?.id)
-    if (parent) {
+    // The parent comes with the category (parent_category.name/handle); the
+    // product itself is often not assigned to it, so don't require that.
+    const parent =
+      categories.find((c) => c.id === primary.parent_category?.id) ??
+      primary.parent_category
+    if (parent?.name && parent?.handle) {
       crumbs.push({
         name: parent.name,
         handle: `/${parent.handle}`,

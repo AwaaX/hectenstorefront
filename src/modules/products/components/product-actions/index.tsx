@@ -615,7 +615,7 @@ export default function ProductActions({
           )}
           data-testid="product-actions-wishlist-toggle"
         >
-          <Icon.HeartIcon size={15} weight={isWishlistSaved ? "fill" : "regular"} />
+          <Icon.HeartIcon size={15} weight={isWishlistSaved ? "fill" : "regular"} className="shrink-0 text-[#ff6f3c]" />
           {/* Sized explicitly: a global rule sets 15px/26px on bare spans */}
           <span className="text-[13px] leading-[19.5px]">{wishlistLabel}</span>
         </button>

@@ -56,6 +56,8 @@ export default function VariantDrawer({
   const options = selected?.options ?? {}
   const [quantity, setQuantity] = useState(selected?.quantity ?? 1)
   const [isAdding, setIsAdding] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   // Options with more than one value (single-value ones are auto-selected)
   const shownOptions = useMemo(
@@ -126,7 +128,9 @@ export default function VariantDrawer({
     }
   }
 
-  if (typeof document === "undefined") return null
+  // Portal only after mount: the server has no document.body, and rendering
+  // it on the first client pass would not match the server HTML.
+  if (!mounted) return null
 
   return createPortal(
     <div

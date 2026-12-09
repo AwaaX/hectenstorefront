@@ -510,9 +510,28 @@ a:hover{
 
 /* Product descriptions imported from hecten.com (WordPress / Spectra blocks).
    hecten.com lays them out with per-block CSS (.uagb-block-xxxx) that isn't
-   imported, so the same layout is rebuilt from the block structure:
-   sections are rows (text | images), text blocks are columns, image groups
-   are rows of figures; everything stacks below 768px. */
+   imported, so the same layout is rebuilt from the block structure, following
+   Spectra's defaults as measured on hecten.com:
+   - only the outermost container stacks its sections (a column); every
+     nested container, even one also marked .uagb-is-root-container, is a row
+     whose child containers share the width equally (2 or 4 columns);
+   - images keep their own width (style="width:360px"), shrink to fit and
+     keep their aspect ratio, aligned right;
+   - below 768px rows wrap, so every column takes the full width. */
+.wp-description {
+  & div,
+  & p,
+  & span,
+  & li {
+    font-size: 16px;
+    line-height: 24px;
+    color: #494949;
+  }
+  & strong,
+  & b {
+    font-weight: 600;
+  }
+}
 .wp-description .wp-block-uagb-container {
   display: flex;
   flex-direction: column;
@@ -521,21 +540,20 @@ a:hover{
   width: 100%;
   min-width: 0;
 }
-/* A container holding other containers is a section row */
+/* A container holding other containers is a row of equal columns */
 .wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
 }
-/* ...except the root, which stacks the sections (20px apart, as on hecten) */
-.wp-description .wp-block-uagb-container.uagb-is-root-container {
-  flex-direction: column;
-  align-items: stretch;
-  row-gap: 20px;
-}
 .wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) > .wp-block-uagb-container {
-  flex: 1 1 0;
+  flex: 0 1 100%;
+}
+/* ...except the outermost one, which stacks the sections */
+.wp-description > .wp-block-uagb-container {
+  flex-direction: column !important;
+  align-items: stretch !important;
 }
 /* Image groups: figures side by side, aligned right */
 .wp-description .wp-block-uagb-container:has(> figure) {
@@ -544,15 +562,14 @@ a:hover{
   justify-content: flex-end;
   flex-wrap: nowrap;
 }
-.wp-description .wp-block-uagb-container > figure,
 .wp-description .wp-block-image {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-width: 0;
-  margin: 0;
+  margin: 0 0 24px;
 }
 .wp-description .wp-block-image img {
   display: block;
-  width: 100% !important;
+  max-width: 100%;
   height: auto;
   /* Same light grey as the gallery tiles (product shots are transparent) */
   background-color: #f0f0f0;
@@ -569,10 +586,31 @@ a:hover{
 }
 @media (max-width: 767px) {
   .wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) {
-    flex-direction: column;
-    align-items: stretch;
+    flex-wrap: wrap;
   }
   .wp-description .wp-block-uagb-container:has(> figure) {
     justify-content: flex-start;
   }
+  .wp-description .wp-block-image {
+    margin-bottom: 16px;
+  }
+  /* hecten.com's smaller mobile type */
+  .wp-description {
+    & div,
+    & p,
+    & span,
+    & li {
+      font-size: 14px;
+      line-height: 21px;
+    }
+    & h2 {
+      font-size: 22px !important;
+      line-height: 33px !important;
+    }
+    & h3 {
+      font-size: 16.38px !important;
+      line-height: 24.57px !important;
+    }
+  }
 }
+

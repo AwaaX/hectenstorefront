@@ -27,7 +27,10 @@ export const PRODUCT_CARD_FIELDS = [
   "variants.calculated_price.currency_code",
   "variants.calculated_price.calculated_price.price_list_type",
   // Colour swatches on product cards
+  // ids let the backend add each option's localized `label`
+  "options.id",
   "options.title",
+  "options.values.id",
   "options.values.value",
   "variants.options.value",
   "variants.thumbnail",

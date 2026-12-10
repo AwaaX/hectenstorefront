@@ -21,7 +21,8 @@ import {
   formatSizeString,
   getColorSwatch,
   getTranslatedGenderValue,
-  getTranslatedOptionTitle,
+  getOptionLabel,
+  getOptionValueLabels,
 } from "@lib/util/product-options"
 import { buildCategoryPathSegments } from "@lib/util/category-path"
 
@@ -284,10 +285,8 @@ const ProductsListingsPage = ({
                 const hasValues = option.values && option.values.length > 0
                 const optionSlug = slugMappings.optionIdToSlug.get(option.id)
                 // Translate option title (Gender, Size, Color)
-                const translatedOptionTitle = getTranslatedOptionTitle(
-                  option.title,
-                  tProduct
-                )
+                const translatedOptionTitle = getOptionLabel(option, tProduct)
+                const valueLabels = getOptionValueLabels(option)
 
                 return (
                   <div
@@ -316,13 +315,20 @@ const ProductsListingsPage = ({
                           let displayValue = value.value
                           const lowerOptionTitle = option.title.toLowerCase()
 
-                          if (lowerOptionTitle === "gender") {
+                          if (lowerOptionTitle === "size") {
+                            // Short sizes ("3-4M") read the same everywhere
+                            const short = formatSizeString(value.value)
+                            displayValue =
+                              short !== value.value
+                                ? short
+                                : valueLabels.get(value.value) ?? short
+                          } else if (valueLabels.has(value.value)) {
+                            displayValue = valueLabels.get(value.value)!
+                          } else if (lowerOptionTitle === "gender") {
                             displayValue = getTranslatedGenderValue(
                               value.value,
                               tProduct
                             )
-                          } else if (lowerOptionTitle === "size") {
-                            displayValue = formatSizeString(value.value)
                           }
 
                           // Colours render as a swatch instead of their name
@@ -344,8 +350,8 @@ const ProductsListingsPage = ({
                                     !isSelected
                                   )
                                 }
-                                title={value.value}
-                                aria-label={value.value}
+                                title={displayValue}
+                                aria-label={displayValue}
                                 aria-pressed={isSelected}
                                 className={`w-9 h-9 rounded-full border border-gray-300 transition-all duration-200 ${
                                   isSelected

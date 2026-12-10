@@ -66,7 +66,9 @@ const CartDropdown = ({
   const step = cartState ? getCheckoutStep(cartState) : "address"
   const taxTotal = cartState?.tax_total ?? 0
   const total = cartState?.total ?? 0
-  const subtotal = cartState?.subtotal ?? 0
+  // Header amount: the items including tax and discounts, without shipping
+  // (`subtotal` is before tax, so it changed with the country's VAT rate)
+  const headerTotal = cartState?.item_total ?? total
   const itemRef = useRef<number>(totalItems || 0)
 
   const changeQuantity = async (lineId: string, quantity: number) => {
@@ -239,7 +241,7 @@ const CartDropdown = ({
             <span className="max-lg:hidden text-[14px] whitespace-nowrap">
               {convertToLocale({
                 locale,
-                amount: subtotal,
+                amount: headerTotal,
                 currency_code: cartState?.currency_code ?? "eur",
               })}
             </span>

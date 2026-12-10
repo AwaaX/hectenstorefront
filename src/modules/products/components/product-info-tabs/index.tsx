@@ -14,7 +14,7 @@ const BAR_HEIGHT = 51
 
 /** Formats one attribute's values, e.g. "Gris foncé, Noir" or "27.5 cm". */
 const formatValues = (a: StoreProductAttribute) =>
-  a.values
+  (a.value_labels?.length === a.values.length ? a.value_labels : a.values)
     .map((v) => (a.value_type === "number" && a.unit ? `${v} ${a.unit}` : v))
     .join(", ")
 
@@ -82,7 +82,7 @@ export default function ProductInfoTabs({
                       className="flex items-baseline justify-between gap-x-6 py-3 border-b border-[#eee]"
                     >
                       <dt className="shrink-0 max-w-[50%] font-semibold text-[#111]">
-                        {a.name}
+                        {a.label || a.name}
                       </dt>
                       <dd className="text-right">{formatValues(a)}</dd>
                     </div>

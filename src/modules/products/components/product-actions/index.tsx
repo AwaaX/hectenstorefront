@@ -23,7 +23,8 @@ import {
   sortGenderValues,
   sortSizeValues,
   getTranslatedGenderValue,
-  getTranslatedOptionTitle,
+  getOptionLabel,
+  optionValueFormatter,
 } from "@lib/util/product-options"
 import { useLocale, useTranslations } from "next-intl"
 import { extractCountryCode } from "@lib/util/locale"
@@ -514,15 +515,19 @@ export default function ProductActions({
                   toShowValues={Array.from(uniqueSizes)}
                   current={options[option.id]}
                   updateOption={updateOptions}
-                  title={getTranslatedOptionTitle(option.title, t)}
+                  title={getOptionLabel(option, t)}
                   displayValues={sortedValues}
                   swatchImages={swatchImagesFor(option)}
                   placeholder={t("chooseBelow")}
                   formatValue={
                     option.title.toLowerCase() === "size"
-                      ? formatSizeString
+                      ? optionValueFormatter(option, formatSizeString, {
+                          preferFallback: true,
+                        })
                       : option.title.toLowerCase() === "gender"
-                      ? (value) => getTranslatedGenderValue(value, t)
+                      ? optionValueFormatter(option, (value) =>
+                          getTranslatedGenderValue(value, t)
+                        )
                       : undefined
                   }
                   data-testid="product-options"

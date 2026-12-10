@@ -198,3 +198,73 @@ export const getColorSwatch = (value: string): string | null => {
 
   return swatches[normalizedValue] ?? null
 }
+
+/**
+ * Localized option texts added by the backend's store routes. `title` and
+ * `value` stay untranslated (variants are matched and filters built with
+ * them); `label` is what to show shoppers in the request's locale.
+ */
+type LocalizedOption = {
+  title?: string | null
+  label?: string | null
+  localized_title?: string | null
+  values?: LocalizedOptionValue[] | null
+}
+
+type LocalizedOptionValue = {
+  value?: string | null
+  label?: string | null
+  localized_value?: string | null
+}
+
+const pickText = (...texts: Array<string | null | undefined>) =>
+  texts.find((s) => typeof s === "string" && s.trim())?.trim() ?? ""
+
+/**
+ * The option's heading: the backend label when it says something other than
+ * the raw title, else the storefront's own message (Gender, Size, Color),
+ * else the title.
+ */
+export const getOptionLabel = (
+  option: LocalizedOption,
+  t?: (key: string) => string
+): string => {
+  const title = option.title ?? ""
+  const label = pickText(option.label, option.localized_title)
+  if (label && label !== title) return label
+  return t ? getTranslatedOptionTitle(title, t) : title
+}
+
+/** Raw value → backend label, for the option's values that have one. */
+export const getOptionValueLabels = (
+  option: LocalizedOption
+): Map<string, string> => {
+  const labels = new Map<string, string>()
+  for (const v of option.values ?? []) {
+    const raw = v.value ?? ""
+    const label = pickText(v.label, v.localized_value)
+    if (raw && label && label !== raw && !labels.has(raw)) labels.set(raw, label)
+  }
+  return labels
+}
+
+/**
+ * Returns a formatter for the option's raw values: the backend label when
+ * there is one, else `fallback` (e.g. gender messages), else the value.
+ * With `preferFallback`, a fallback that changes the value wins over the
+ * label: sizes keep their short, language-neutral form ("3-4M", "XL").
+ */
+export const optionValueFormatter = (
+  option: LocalizedOption,
+  fallback?: (value: string) => string,
+  { preferFallback = false }: { preferFallback?: boolean } = {}
+) => {
+  const labels = getOptionValueLabels(option)
+  return (value: string) => {
+    if (preferFallback && fallback) {
+      const formatted = fallback(value)
+      if (formatted !== value) return formatted
+    }
+    return labels.get(value) ?? (fallback ? fallback(value) : value)
+  }
+}

@@ -362,9 +362,13 @@ export type StoreProductAttribute = {
   id: string
   handle: string
   name: string
+  /** Heading to show: translated label, else translated name, else name. */
+  label?: string
   value_type: string
   unit: string | null
   values: string[]
+  /** `values` with each list value's label applied (same order). */
+  value_labels?: string[]
 }
 
 /**

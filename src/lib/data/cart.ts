@@ -136,10 +136,100 @@ export async function retrieveCart(cartId?: string, fields?: string) {
         },
         cache: "force-cache",
       })
-      .then(({ cart }: { cart: HttpTypes.StoreCart }) => cart)
+      .then(({ cart }: { cart: HttpTypes.StoreCart }) => localizeCartItems(cart))
   } catch {
     return null
   }
+}
+
+type LocalizedCartProduct = {
+  id: string
+  title?: string | null
+  options?: Array<{ id: string }> | null
+  variants?: Array<{
+    id: string
+    options?: Array<{
+      option_id?: string | null
+      value?: string | null
+      label?: string | null
+      localized_value?: string | null
+    }> | null
+  }> | null
+}
+
+/**
+ * Line items keep the product and variant titles from when they were added,
+ * in the catalogue's language (French), and the cart API doesn't translate
+ * them. Looks the cart's products up in the request's locale (the sdk sends
+ * the locale header) and rewrites what the cart shows:
+ *   - `product_title` (and `product.title`): the translated product title
+ *   - `variant.title` / `variant_title`: the variant's option labels, e.g.
+ *     "Preto" or "Preto / M"; emptied for a variant without options, whose
+ *     title only repeats the product title.
+ * Display only: ids, prices and quantities are untouched. On any failure the
+ * cart is returned as it came.
+ */
+async function localizeCartItems(
+  cart: HttpTypes.StoreCart
+): Promise<HttpTypes.StoreCart> {
+  const items = cart?.items ?? []
+  const productIds = Array.from(
+    new Set(items.map((i) => i.product_id).filter((id): id is string => !!id))
+  )
+  if (!productIds.length) return cart
+
+  let products: LocalizedCartProduct[] = []
+  try {
+    const response = await sdk.client.fetch<{
+      products: LocalizedCartProduct[]
+    }>(`/store/products`, {
+      method: "GET",
+      query: {
+        id: productIds,
+        limit: productIds.length,
+        fields:
+          "id,title,options.id,variants.id,variants.options.id,variants.options.value,variants.options.option_id",
+      },
+      next: { revalidate: 300, ...(await getCacheOptions("products")) },
+      cache: "force-cache",
+    })
+    products = response.products ?? []
+  } catch {
+    return cart
+  }
+
+  const byId = new Map(products.map((p) => [p.id, p]))
+  const text = (...values: Array<string | null | undefined>) =>
+    values.find((v) => typeof v === "string" && v.trim())?.trim() ?? ""
+
+  for (const item of items) {
+    const product = item.product_id ? byId.get(item.product_id) : undefined
+    if (!product) continue
+
+    const title = text(product.title)
+    if (title) {
+      item.product_title = title
+      if (item.product) item.product.title = title
+    }
+
+    const variant = product.variants?.find((v) => v.id === item.variant_id)
+    if (!variant) continue
+    const order = new Map((product.options ?? []).map((o, i) => [o.id, i]))
+    const labels = [...(variant.options ?? [])]
+      .sort(
+        (a, b) =>
+          (order.get(a.option_id ?? "") ?? 0) -
+          (order.get(b.option_id ?? "") ?? 0)
+      )
+      .map((o) => text(o.label, o.localized_value, o.value))
+      .filter(Boolean)
+    const variantTitle = labels.join(" / ")
+
+    item.variant_title = variantTitle
+    if (item.variant) item.variant.title = variantTitle
+  }
+
+  return cart
 }
 
 export async function getOrSetCart(countryCode: string) {

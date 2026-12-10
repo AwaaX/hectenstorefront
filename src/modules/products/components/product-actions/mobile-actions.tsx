@@ -9,6 +9,7 @@ import X from "@modules/common/icons/x"
 
 import { getProductPrice } from "@lib/util/get-product-price"
 import OptionSelect from "./option-select"
+import { getOptionLabel } from "@lib/util/product-options"
 import { HttpTypes } from "@medusajs/types"
 import { isSimpleProduct } from "@lib/util/product"
 import { useLocale, useTranslations } from "next-intl"
@@ -187,7 +188,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                                 current={option.id ? options[option.id] || "" : ""}
                                 toShowValues={[]}
                                 updateOption={updateOptions}
-                                title={option.title ?? ""}
+                                title={getOptionLabel(option)}
                                 disabled={optionsDisabled}
                               />
                             </div>

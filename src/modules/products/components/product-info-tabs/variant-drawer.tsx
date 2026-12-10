@@ -12,7 +12,7 @@ import { RxCross2 } from "react-icons/rx"
 import { addToCart } from "@lib/data/cart"
 import { extractCountryCode } from "@lib/util/locale"
 import { getProductPrice } from "@lib/util/get-product-price"
-import { getTranslatedOptionTitle } from "@lib/util/product-options"
+import { getOptionLabel } from "@lib/util/product-options"
 import { useSelectedOptions } from "@modules/products/context/selected-options"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 
@@ -209,7 +209,7 @@ export default function VariantDrawer({
                   updateOption={(update) =>
                     selected?.setOptions({ ...options, ...update })
                   }
-                  title={getTranslatedOptionTitle(option.title, t)}
+                  title={getOptionLabel(option, t)}
                   swatchImages={swatchImagesFor(product, option)}
                   placeholder={t("chooseBelow")}
                   disabled={isAdding}

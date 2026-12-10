@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
+import { getOptionLabel, getOptionValueLabels } from "@lib/util/product-options"
 
 interface ProductOptionsFilterProps {
   /** List of product options to display as filters */
@@ -86,7 +87,7 @@ const ProductOptionsFilter: React.FC<ProductOptionsFilterProps> = ({
               className="heading6 flex items-center justify-between cursor-pointer"
               onClick={() => toggleExpanded(option.id)}
             >
-              <span className="capitalize">{option.title}</span>
+              <span className="capitalize">{getOptionLabel(option)}</span>
               <span className="text-sm">
                 {expandedOptions[option.id] ? "−" : "+"}
               </span>
@@ -117,7 +118,8 @@ const ProductOptionsFilter: React.FC<ProductOptionsFilterProps> = ({
                           htmlFor={`option-${option.id}-${value.id}`}
                           className="text-sm capitalize cursor-pointer hover:text-gray-600 duration-200 ease-in-out"
                         >
-                          {value.value}
+                          {getOptionValueLabels(option).get(value.value) ??
+                            value.value}
                         </label>
                       </div>
                     ))}

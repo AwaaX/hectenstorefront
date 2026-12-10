@@ -62,6 +62,7 @@ import React from "react"
 import Image from "next/image"
 
 import { onlyUnique } from "@lib/util/only-unique"
+import { optionValueFormatter } from "@lib/util/product-options"
 
 type OptionSelectProps = {
   option: HttpTypes.StoreProductOption
@@ -95,6 +96,9 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   "data-testid": dataTestId,
   disabled,
 }) => {
+  // Callers' formatter, else the backend's localized label of each value
+  const show = formatValue ?? optionValueFormatter(option)
+
   const filteredOptions =
     displayValues ||
     (option.values ?? []).map((v: any) => v.value).filter(onlyUnique)
@@ -107,7 +111,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
       </span>
       :
       <span className="pl-[3px] text-[14px] leading-[21px]">
-        {current ? (formatValue ? formatValue(current) : current) : placeholder}
+        {current ? (show(current)) : placeholder}
       </span>
     </div>
   )
@@ -118,7 +122,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
         {label}
         <div className="flex flex-wrap gap-[5px]" data-testid={dataTestId}>
           {filteredOptions.map((v) => {
-            const text = formatValue ? formatValue(v) : v
+            const text = show(v)
             return (
               <button
                 key={v}
@@ -178,7 +182,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                     disabled={disabled}
                     data-testid="option-button"
                   >
-                    {formatValue ? formatValue(v) : v}
+                    {show(v)}
                   </button>
                 )
               } else {
@@ -200,7 +204,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                   disabled={disabled}
                   data-testid="option-button"
                 >
-                  {formatValue ? formatValue(v) : v}
+                  {show(v)}
                 </button>
               )
           } else {
@@ -219,7 +223,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                 disabled={disabled}
                 data-testid="option-button"
               >
-                {formatValue ? formatValue(v) : v}
+                {show(v)}
               </button>
             )
           }

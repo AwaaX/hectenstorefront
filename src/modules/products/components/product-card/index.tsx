@@ -8,7 +8,7 @@ import * as Icon from "@phosphor-icons/react/dist/ssr"
 import { useWishlist } from "@lib/context/wishlist-context"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { getDefaultProductVariant } from "@lib/util/product"
-import { getColorSwatch } from "@lib/util/product-options"
+import { getColorSwatch, getOptionValueLabels } from "@lib/util/product-options"
 import type { ProductRating } from "@lib/data/products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -27,13 +27,14 @@ const getSwatches = (product: HttpTypes.StoreProduct): Swatch[] => {
     COLOR_OPTION_TITLES.includes(o.title?.trim().toLowerCase() ?? "")
   )
   const values = option?.values ?? []
+  const labels = option ? getOptionValueLabels(option) : new Map<string, string>()
   return values
     .map((value) => {
       const images = (product.variants ?? [])
         .filter((v) => v.options?.some((o) => o.value === value.value))
         .map((v) => v.thumbnail || v.images?.[0]?.url)
       return {
-        label: value.value,
+        label: labels.get(value.value) ?? value.value,
         image:
           images.find(Boolean) ||
           (values.length === 1 ? product.thumbnail ?? undefined : undefined),

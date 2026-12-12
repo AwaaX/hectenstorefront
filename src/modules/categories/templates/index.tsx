@@ -25,8 +25,10 @@ export default function CategoryTemplate({
 }) {
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
-  return (
-    <div className="container">
+  // Title and intro sit in the product column, beside the filters sidebar
+  const header = (
+    <>
+      <h1 className="heading2 text-left py-5">{category?.name}</h1>
       {category?.category_brief?.brief && (
         <ReadMore
           words={50}
@@ -35,21 +37,25 @@ export default function CategoryTemplate({
           {parse(category.category_brief.brief)}
         </ReadMore>
       )}
+    </>
+  )
+  // Long description under the pagination, same width as the product grid
+  const footer = category?.description ? (
+    <ReadMore words={150} className="christmas-product-description">
+      {parse(category.description)}
+    </ReadMore>
+  ) : null
+  return (
+    <div className="container">
       <PaginatedProducts
+        header={header}
+        footer={footer}
         sortBy={sort}
         page={pageNumber}
         categoryId={category?.id}
         categoryHandle={category?.handle}
         filterParams={filterParams}
       />
-      {category?.description && (
-        <ReadMore
-          words={150}
-          className="christmas-product-description"
-        >
-          {parse(category.description)}
-        </ReadMore>
-      )}
     </div>
   )
 }

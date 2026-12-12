@@ -7,6 +7,8 @@ import AnalyticsEvent from "@modules/analytics/components/event"
 import { ProductsListingsPage } from "@modules/common/components/swh/sliders"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { convertSlugsToIds } from "@lib/util/option-slug-mapper"
+import { getMenu } from "@lib/data/menus"
+import { HttpTypes } from "@medusajs/types"
 
 const PRODUCT_LIMIT = 12
 
@@ -28,7 +30,11 @@ export default async function PaginatedProducts({
   categoryHandle,
   productsIds,
   filterParams,
+  header,
+  footer,
 }: {
+  header?: React.ReactNode
+  footer?: React.ReactNode
   sortBy?: SortOptions
   page: number
   collectionId?: string
@@ -61,7 +67,7 @@ export default async function PaginatedProducts({
   // Options and categories don't depend on each other or on the product query.
   const [productOptions, categories] = await Promise.all([
     listProductOptions(),
-    listCategories({ fields: "name,handle,rank,parent_category_id,parent_category.handle" }).catch((error) => {
+    listCategories({ fields: "name,handle,rank,parent_category_id,parent_category.handle,metadata" }).catch((error) => {
       console.error("Failed to fetch categories:", error)
       return []
     }),
@@ -92,6 +98,11 @@ export default async function PaginatedProducts({
     sortBy,
   })
 
+  // The category's sidebar menu (Menus in the admin), else its nearest
+  // ancestor's; none -> the sidebar lists categories by itself
+  const sidebarMenuHandle = findSidebarMenuHandle(categories, categoryId)
+  const sidebarMenu = sidebarMenuHandle ? await getMenu(sidebarMenuHandle) : null
+
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
   const listName = "Store product list"
 
@@ -114,7 +125,30 @@ export default async function PaginatedProducts({
         productOptions={productOptions}
         categories={categories}
         currentCategoryHandle={categoryHandle}
+        currentCategoryId={categoryId}
+        header={header}
+        sidebarMenu={sidebarMenu}
+        footer={footer}
       />
     </>
   )
+}
+
+/** `metadata.sidebar_menu` of the category, else of its nearest ancestor that has one. */
+function findSidebarMenuHandle(
+  categories: HttpTypes.StoreProductCategory[],
+  categoryId?: string
+): string | null {
+  const byId = new Map(categories.map((c) => [c.id, c]))
+  const seen = new Set<string>()
+  for (
+    let c = categoryId ? byId.get(categoryId) : undefined;
+    c && !seen.has(c.id);
+    c = c.parent_category_id ? byId.get(c.parent_category_id) : undefined
+  ) {
+    seen.add(c.id)
+    const handle = c.metadata?.sidebar_menu
+    if (typeof handle === "string" && handle.trim()) return handle.trim()
+  }
+  return null
 }

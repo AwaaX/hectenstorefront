@@ -822,7 +822,9 @@
       "price_desc": "Preis: absteigend"
     },
     "showingResults": "Zeige {from}–{to} von {total} Ergebnissen",
-    "filters": "Filter"
+    "filters": "Filter",
+    "viewAll": "Alle anzeigen",
+    "categories": "Kategorien"
   },
   "Product": {
     "Actions": {

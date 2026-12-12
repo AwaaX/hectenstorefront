@@ -11,20 +11,12 @@ interface ResponsiveFilterPanelProps {
   title: string
   children: React.ReactNode
   isMobile?: boolean
-}
-
-interface ResponsiveFilterPanelProps {
-  isOpen: boolean
-  onClose: () => void
-  title: string
-  children: React.ReactNode
-  isMobile?: boolean
   onClearAll?: () => void
 }
 
 /**
  * Responsive filter panel that displays as:
- * - Side panel on desktop (right slide-in)
+ * - Side panel on desktop (left slide-in, next to the Sort / Filter buttons)
  * - Bottom sheet on mobile (bottom slide-up)
  */
 const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
@@ -58,7 +50,7 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
           className={`fixed ${
             isMobile
               ? "inset-x-0 bottom-0"
-              : "inset-y-0 right-0 overflow-y-auto"
+              : "inset-y-0 left-0 overflow-y-auto"
           }`}
         >
           <TransitionChild
@@ -71,7 +63,7 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
             enterFrom={
               isMobile
                 ? "translate-y-full"
-                : "translate-x-full"
+                : "-translate-x-full"
             }
             enterTo={
               isMobile
@@ -91,7 +83,7 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
             leaveTo={
               isMobile
                 ? "translate-y-full"
-                : "translate-x-full"
+                : "-translate-x-full"
             }
           >
             <Dialog.Panel

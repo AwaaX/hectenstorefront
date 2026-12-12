@@ -3,6 +3,7 @@ import {
   generateProductsJsonLd,
   generateProductsMetadata,
 } from "@lib/seo/products-page"
+import { getTranslations } from "next-intl/server"
 import JsonLd from "@modules/common/components/json-ld"
 import { BreadcrumbsNavigation } from "@modules/common/components/swh"
 import StoreTemplate from "@modules/store/templates"
@@ -27,13 +28,17 @@ export default async function ProductsPage(props: Props) {
   const { locale } = await props.params
   const { sortBy, page, ...filterParams } = await props.searchParams
   const jsonLd = await generateProductsJsonLd(locale)
+  const tBreadcrumbs = await getTranslations("Common.Breadcrumbs")
 
   return (
     <div>
       <JsonLd id="products-jsonld" data={jsonLd} />
-      <BreadcrumbsNavigation title="products" />
+      <BreadcrumbsNavigation title="products" hideMainTitle />
       <div className="container">
         <StoreTemplate
+          header={
+            <h1 className="heading2 text-left py-5">{tBreadcrumbs("products")}</h1>
+          }
           sortBy={sortBy}
           page={page}
           filterParams={filterParams}

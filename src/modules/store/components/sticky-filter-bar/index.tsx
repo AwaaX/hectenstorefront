@@ -9,6 +9,8 @@ interface StickyFilterBarProps {
   onFilterClick: () => void
   activeFiltersCount?: number
   sortLabel?: string
+  /** Extra classes for the Filter button, e.g. to hide it where a sidebar shows the filters */
+  filterButtonClassName?: string
 }
 
 /**
@@ -20,6 +22,7 @@ const StickyFilterBar: React.FC<StickyFilterBarProps> = ({
   onFilterClick,
   activeFiltersCount = 0,
   sortLabel,
+  filterButtonClassName,
 }) => {
 
   return (
@@ -41,6 +44,7 @@ const StickyFilterBar: React.FC<StickyFilterBarProps> = ({
             onClick={onFilterClick}
             className={clsx(
               "flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors duration-200",
+              filterButtonClassName,
               activeFiltersCount > 0
                 ? "border-black bg-black text-white hover:bg-gray-800"
                 : "border-line hover:bg-gray-50"

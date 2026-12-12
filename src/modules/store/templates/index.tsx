@@ -6,7 +6,9 @@ const StoreTemplate = ({
   sortBy,
   page,
   filterParams,
+  header,
 }: {
+  header?: React.ReactNode
   sortBy?: SortOptions
   page?: string
   filterParams?: { [key: string]: string | string[] | undefined }
@@ -19,6 +21,7 @@ const StoreTemplate = ({
       sortBy={sort}
       page={pageNumber}
       filterParams={filterParams}
+      header={header}
     />
   )
 }

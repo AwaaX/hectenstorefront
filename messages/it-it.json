@@ -822,7 +822,9 @@
       "price_desc": "Prezzo: dal più alto al più basso"
     },
     "showingResults": "Visualizzazione di {from}–{to} su {total} risultati",
-    "filters": "Filtri"
+    "filters": "Filtri",
+    "viewAll": "Vedi tutto",
+    "categories": "Categorie"
   },
   "Product": {
     "Actions": {

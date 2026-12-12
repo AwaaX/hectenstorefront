@@ -822,7 +822,9 @@
       "price_desc": "Pris: högt till lågt"
     },
     "showingResults": "Visar {from}–{to} av {total} resultat",
-    "filters": "Filter"
+    "filters": "Filter",
+    "viewAll": "Visa alla",
+    "categories": "Kategorier"
   },
   "Product": {
     "Actions": {

@@ -820,7 +820,9 @@
       "price_desc": "Price: High to Low"
     },
     "showingResults": "Showing {from}–{to} of {total} results",
-    "filters": "Filters"
+    "filters": "Filters",
+    "viewAll": "View all",
+    "categories": "Categories"
   },
   "Product": {
     "Actions": {

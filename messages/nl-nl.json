@@ -822,7 +822,9 @@
       "price_desc": "Prijs: hoog naar laag"
     },
     "showingResults": "{from}–{to} van {total} resultaten worden weergegeven",
-    "filters": "Filters"
+    "filters": "Filters",
+    "viewAll": "Alles bekijken",
+    "categories": "Categorieën"
   },
   "Product": {
     "Actions": {

@@ -64,6 +64,7 @@ export default async function CategoryPage(props: Props) {
       <BreadcrumbsNavigation
         title={productCategory.name}
         localizeTitle={false}
+        hideMainTitle
         parents={parents}
       />
       <CategoryTemplate

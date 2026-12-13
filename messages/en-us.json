@@ -128,10 +128,10 @@
     "Audience": {
       "menTitle": "Men",
       "menText": "We study men’s thinking and tastes to offer you products that make everyday life simpler and more comfortable.",
-      "menCta": "See men’s toiletry bags",
+      "menCta": "Shop men's products",
       "womenTitle": "Women",
       "womenText": "For you, we have observed women’s choices and habits in their daily lives to offer you products that will accompany you for a long time and in each of your moments.",
-      "womenCta": "See women’s toiletry bags",
+      "womenCta": "Shop women's products",
       "kidTitle": "Kids",
       "kidText": "For them, we create versatile, playful and durable products to accompany them towards their dreams and support their development and creativity",
       "kidCta": "Shop kids' products",
@@ -822,7 +822,9 @@
     "showingResults": "Showing {from}–{to} of {total} results",
     "filters": "Filters",
     "viewAll": "View all",
-    "categories": "Categories"
+    "categories": "Categories",
+    "clearAll": "Clear all",
+    "removeFilter": "Remove filter"
   },
   "Product": {
     "Actions": {

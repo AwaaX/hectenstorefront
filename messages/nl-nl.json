@@ -130,10 +130,10 @@
     "Audience": {
       "menTitle": "Mannen",
       "menText": "We bestuderen de denkwijze en smaak van mannen om je producten te kunnen bieden die het dagelijks leven eenvoudiger en comfortabeler maken.",
-      "menCta": "Toilettassen voor mannen bekijken",
+      "menCta": "Herenproducten kopen",
       "womenTitle": "Vrouwen",
       "womenText": "We hebben de keuzes en gewoonten van vrouwen in hun dagelijks leven geobserveerd om je producten te kunnen bieden die je lang en op elk moment van je leven zullen vergezellen.",
-      "womenCta": "Bekijk toilettassen voor vrouwen",
+      "womenCta": "Damesproducten kopen",
       "kidTitle": "Kinderen",
       "kidText": "Voor hen maken we veelzijdige, speelse en stevige producten om hen te begeleiden naar hun dromen en hen te steunen in hun ontwikkeling en creativiteit",
       "kidCta": "Kinderproducten kopen",
@@ -824,7 +824,9 @@
     "showingResults": "{from}–{to} van {total} resultaten worden weergegeven",
     "filters": "Filters",
     "viewAll": "Alles bekijken",
-    "categories": "Categorieën"
+    "categories": "Categorieën",
+    "clearAll": "Alles wissen",
+    "removeFilter": "Filter verwijderen"
   },
   "Product": {
     "Actions": {

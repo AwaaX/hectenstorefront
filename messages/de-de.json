@@ -130,10 +130,10 @@
     "Audience": {
       "menTitle": "Männer",
       "menText": "Für Sie studieren wir das männliche Denken und seine Vorlieben, um Ihnen Produkte anzubieten, die sich für mehr Einfachheit und Komfort in Ihrem Alltag entscheiden.",
-      "menCta": "Kulturbeutel für Männer ansehen",
+      "menCta": "Produkte für Herren kaufen",
       "womenTitle": "Frauen",
       "womenText": "Für Sie haben wir die Entscheidungen und Gewohnheiten von Frauen in ihrem Alltag beobachtet, um Ihnen Produkte vorzuschlagen, die Sie lange und in jedem Moment begleiten werden.",
-      "womenCta": "Kulturbeutel für Frauen ansehen",
+      "womenCta": "Produkte für Damen kaufen",
       "kidTitle": "Kinder",
       "kidText": "Für sie entwickeln wir vielseitige, verspielte und robuste Produkte, die sie auf dem Weg zu ihren Träumen begleiten und ihre Entwicklung und Kreativität fördern",
       "kidCta": "Kinderprodukte kaufen",
@@ -824,7 +824,9 @@
     "showingResults": "Zeige {from}–{to} von {total} Ergebnissen",
     "filters": "Filter",
     "viewAll": "Alle anzeigen",
-    "categories": "Kategorien"
+    "categories": "Kategorien",
+    "clearAll": "Alle löschen",
+    "removeFilter": "Filter entfernen"
   },
   "Product": {
     "Actions": {

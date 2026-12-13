@@ -1,4 +1,8 @@
-import { listProductsWithSort } from "@lib/data/products"
+import { listProducts, listProductsWithSort } from "@lib/data/products"
+import { getFacets } from "@lib/data/facets"
+import { getLocale } from "@lib/data/locale-actions"
+import { extractCountryCode } from "@lib/util/locale"
+import { sortProducts } from "@lib/util/sort-products"
 import { listCategories } from "@lib/data/categories"
 import { listProductOptions } from "@lib/data/options"
 import { PRODUCT_CARD_FIELDS } from "@lib/data/product-fields"
@@ -64,43 +68,85 @@ export default async function PaginatedProducts({
     queryParams["order"] = "created_at"
   }
 
-  // Options and categories don't depend on each other or on the product query.
-  const [productOptions, categories] = await Promise.all([
-    listProductOptions(),
+  // Filters, counts and the page's product ids come from the facet module
+  // (GET /store/facets); the cards from /store/products by id, so prices stay
+  // Medusa's own. Price sorting orders the page in hand, as before.
+  const [facetsResponse, categories] = await Promise.all([
+    getFacets({
+      categoryId,
+      collectionId,
+      productIds: productsIds,
+      filterParams,
+      order: "-created_at",
+      limit: PRODUCT_LIMIT,
+      offset: (Math.max(page, 1) - 1) * PRODUCT_LIMIT,
+    }),
     listCategories({ fields: "name,handle,rank,parent_category_id,parent_category.handle,metadata" }).catch((error) => {
       console.error("Failed to fetch categories:", error)
       return []
     }),
   ])
 
-  // Convert slug-based filter params to ID-based params
-  // Format in URL: size=large,medium (slug-based, SEO-friendly)
-  // Format for API: option_value_id=valueId1,valueId2 (ID-based)
-  if (filterParams && productOptions.length > 0) {
-    const idParams = convertSlugsToIds(filterParams, productOptions)
-    Object.entries(idParams).forEach(([paramKey, paramValue]) => {
-      if (paramKey.startsWith("option_")) {
-        const valueIds = paramValue.split(",")
-        if (queryParams.option_value_id) {
-          queryParams.option_value_id.push(...valueIds)
-        } else {
-          queryParams.option_value_id = valueIds
-        }
+  let products: HttpTypes.StoreProduct[] = []
+  let count = 0
+  // Legacy option filters, only when the facet route can't be reached.
+  let productOptions: HttpTypes.StoreProductOption[] = []
+
+  if (facetsResponse) {
+    count = facetsResponse.count
+    const ids = facetsResponse.product_ids
+    if (ids.length) {
+      const countryCode = extractCountryCode(await getLocale())
+      const { response } = await listProducts({
+        pageParam: 1,
+        queryParams: { id: ids, limit: ids.length, fields: PRODUCT_CARD_FIELDS },
+        countryCode,
+      })
+      const position = new Map(ids.map((id, index) => [id, index]))
+      products = [...response.products].sort(
+        (a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0)
+      )
+      if (sortBy === "price_asc" || sortBy === "price_desc") {
+        products = sortProducts(products, sortBy)
       }
+    }
+  } else {
+    productOptions = await listProductOptions()
+
+    // Convert slug-based filter params to ID-based params
+    // Format in URL: size=large,medium (slug-based, SEO-friendly)
+    // Format for API: option_value_id=valueId1,valueId2 (ID-based)
+    if (filterParams && productOptions.length > 0) {
+      const idParams = convertSlugsToIds(filterParams, productOptions)
+      Object.entries(idParams).forEach(([paramKey, paramValue]) => {
+        if (paramKey.startsWith("option_")) {
+          const valueIds = paramValue.split(",")
+          if (queryParams.option_value_id) {
+            queryParams.option_value_id.push(...valueIds)
+          } else {
+            queryParams.option_value_id = valueIds
+          }
+        }
+      })
+    }
+
+    const { response } = await listProductsWithSort({
+      page,
+      queryParams,
+      sortBy,
     })
+    products = response.products
+    count = response.count
   }
 
-  const {
-    response: { products, count },
-  } = await listProductsWithSort({
-    page,
-    queryParams,
-    sortBy,
-  })
-
   // The category's sidebar menu (Menus in the admin), else its nearest
-  // ancestor's; none -> the sidebar lists categories by itself
-  const sidebarMenuHandle = findSidebarMenuHandle(categories, categoryId)
+  // ancestor's; the all-products page (no category, collection or id list)
+  // has its own, as on hecten.com. None -> the sidebar lists categories itself
+  const sidebarMenuHandle = categoryId
+    ? findSidebarMenuHandle(categories, categoryId)
+    : !collectionId && !productsIds
+      ? ALL_PRODUCTS_SIDEBAR_MENU
+      : null
   const sidebarMenu = sidebarMenuHandle ? await getMenu(sidebarMenuHandle) : null
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
@@ -123,6 +169,7 @@ export default async function PaginatedProducts({
         totalProducts={count}
         productsPerPage={PRODUCT_LIMIT}
         productOptions={productOptions}
+        facets={facetsResponse?.facets ?? null}
         categories={categories}
         currentCategoryHandle={categoryHandle}
         currentCategoryId={categoryId}
@@ -133,6 +180,9 @@ export default async function PaginatedProducts({
     </>
   )
 }
+
+/** Sidebar menu of the all-products page (Menus in the admin) */
+const ALL_PRODUCTS_SIDEBAR_MENU = "sidebar-produits"
 
 /** `metadata.sidebar_menu` of the category, else of its nearest ancestor that has one. */
 function findSidebarMenuHandle(

@@ -1,31 +1,25 @@
-"use client"
-
 import { ReactNode } from "react"
-import { useRouter } from "@i18n/navigation"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 /**
- * Dark Hecten-style button that opens the shop filtered by the product
- * "Gender" option, e.g. /products?gender=men,unisex. Values with no matching
- * products are ignored by the shop.
+ * Dark Hecten-style button linking to all products filtered by the "Sexe"
+ * filter (Products → Filters in the admin), e.g. /fr-fr/produits?sexe=homme,unisexe.
+ * `choices` are the filter's choice handles: femme, homme, unisexe, enfant,
+ * garcon, fille.
  */
 export default function ShopButton({
-  genders,
+  choices,
   children,
 }: {
-  genders: string[]
+  choices: string[]
   children: ReactNode
 }) {
-  const router = useRouter()
-
   return (
-    <button
-      type="button"
-      onClick={() =>
-        router.push({ pathname: "/products", query: { gender: genders.join(",") } })
-      }
+    <LocalizedClientLink
+      href={{ pathname: "/products", query: { sexe: choices.join(",") } }}
       className="inline-flex items-center justify-center min-h-[36px] px-[10px] py-[5px] bg-[#32373c] border border-[#333] font-[system-ui] text-[16px] leading-[24px] font-semibold text-white hover:bg-black duration-300"
     >
       {children}
-    </button>
+    </LocalizedClientLink>
   )
 }

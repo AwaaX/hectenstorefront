@@ -35,6 +35,9 @@ export const PRODUCT_CARD_FIELDS = [
   "variants.options.value",
   "variants.thumbnail",
   "variants.images.url",
+  // Second gallery image, shown when the card is hovered
+  "images.url",
+  "images.rank",
 ].join(",")
 
 /** Everything the product detail page renders (gallery, actions, tabs, JSON-LD) in one request. */

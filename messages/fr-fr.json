@@ -130,10 +130,10 @@
     "Audience": {
       "menTitle": "Hommes",
       "menText": "Pour vous nous étudions la pensée masculine et ses goûts afin de vous offrir des produits qui optent pour plus de simplicité et de confort dans votre quotidien",
-      "menCta": "Voir les trousses de toilette homme",
+      "menCta": "Acheter les produits hommes",
       "womenTitle": "Femmes",
       "womenText": "Pour vous nous avons observé les choix et les habitudes féminines dans leur quotidien pour vous proposer des produits qui vous accompagneront longtemps et dans chacun de vos instants",
-      "womenCta": "Voir les trousses de toilette femme",
+      "womenCta": "Acheter les produits femmes",
       "kidTitle": "Enfant",
       "kidText": "Pour eux nous créons des produits polyvalents, ludiques et résistants afin de les accompagner vers leurs rêves et les soutenir dans leur développement et leur créativité",
       "kidCta": "Acheter les produits enfants",
@@ -824,7 +824,9 @@
     "showingResults": "Affichage de {from} à {to} sur {total} résultats",
     "filters": "Filtres",
     "viewAll": "Tout voir",
-    "categories": "Catégories"
+    "categories": "Catégories",
+    "clearAll": "Tout effacer",
+    "removeFilter": "Retirer le filtre"
   },
   "Product": {
     "Actions": {

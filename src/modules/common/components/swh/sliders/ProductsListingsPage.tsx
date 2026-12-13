@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useCallback, useMemo } from "react"
+import React, { useState, useCallback, useMemo, useTransition } from "react"
 import { useTranslations } from "next-intl"
 import { Pagination } from "@modules/store/components/pagination"
 import StickyFilterBar from "@modules/store/components/sticky-filter-bar"
@@ -13,6 +13,9 @@ import ProductGridCard from "../product-previews/ProductGridCard"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
 import type { StoreMenu, StoreMenuItem } from "types/menu"
+import type { StoreFacet } from "types/facets"
+import FacetFilters from "../filters/FacetFilters"
+import NavigationOverlay from "@modules/common/components/navigation-overlay"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import {
   createOptionSlugMappings,
@@ -42,8 +45,10 @@ interface ProductsListingsPageProps {
   totalProducts: number
   /** Number of products per page */
   productsPerPage: number
-  /** Product options for filtering */
+  /** Product options for filtering (legacy: only when `facets` is null) */
   productOptions?: HttpTypes.StoreProductOption[]
+  /** Filters from the facet module; null when the facet route can't be reached */
+  facets?: StoreFacet[] | null
   /** Product categories */
   categories?: HttpTypes.StoreProductCategory[]
   /** Handle of the category currently being viewed, if any (e.g. on a category page) */
@@ -69,6 +74,7 @@ const ProductsListingsPage = ({
   totalPages,
   totalProducts,
   productOptions = [],
+  facets = null,
   categories = [],
   currentCategoryHandle,
   currentCategoryId,
@@ -85,6 +91,8 @@ const ProductsListingsPage = ({
   const [isSortPanelOpen, setIsSortPanelOpen] = useState(false)
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  // Filter / sort navigations: the page blurs with a progress bar meanwhile.
+  const [isNavigating, startNavigation] = useTransition()
 
   const FromProductNo = 12 * (page - 1)
   const ToProductNo = products.length + 12 * (page - 1)
@@ -100,7 +108,7 @@ const ProductsListingsPage = ({
       const params = new URLSearchParams(searchParams)
       params.set(name, value)
       params.set("page", "1") // Reset to first page when sorting changes
-      router.push(`${pathname}?${params.toString()}`)
+      startNavigation(() => router.push(`${pathname}?${params.toString()}`, { scroll: false }))
       setIsSortPanelOpen(false)
     },
     [searchParams, pathname, router]
@@ -225,7 +233,7 @@ const ProductsListingsPage = ({
     if (searchParams.has("sortBy")) {
       params.set("sortBy", searchParams.get("sortBy") || "created_at")
     }
-    router.push(`${pathname}?${params.toString()}`)
+    startNavigation(() => router.push(`${pathname}?${params.toString()}`))
   }, [searchParams, pathname, router])
 
   // Count active filters (all search params except sortBy and page)
@@ -238,6 +246,90 @@ const ProductsListingsPage = ({
     })
     return count
   }, [searchParams])
+
+  // Applied filter choices (facet module), shown as removable chips by the
+  // result count.
+  const appliedChips = useMemo(
+    () =>
+      (facets ?? []).flatMap((facet) =>
+        facet.items
+          .filter((item) => item.selected)
+          .map((item) => ({
+            facet: facet.handle,
+            facetTitle: facet.title,
+            item: item.handle,
+            label: item.label,
+          }))
+      ),
+    [facets]
+  )
+
+  const removeChip = useCallback(
+    (facetHandle: string, itemHandle: string) => {
+      const params = new URLSearchParams(searchParams)
+      const next = (params.get(facetHandle) ?? "")
+        .split(",")
+        .filter((h) => h && h !== itemHandle)
+      if (next.length) params.set(facetHandle, next.join(","))
+      else params.delete(facetHandle)
+      params.set("page", "1")
+      startNavigation(() => router.push(`${pathname}?${params.toString()}`, { scroll: false }))
+    },
+    [searchParams, pathname, router]
+  )
+
+  // One chip per applied choice, styled like the Sort button (white, thin
+  // border, rounded-lg); the filter name is muted so many chips still scan.
+  // They sit in their own row under the toolbar and wrap as they grow.
+  const appliedFilters =
+    activeFiltersCount > 0 ? (
+      <div className="flex flex-wrap items-center gap-2 pb-4" aria-label={t("filters")}>
+        {appliedChips.map((chip) => (
+          <span
+            key={`${chip.facet}:${chip.item}`}
+            className="inline-flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-lg border border-line bg-white text-sm"
+          >
+            <span className="text-gray-500">{chip.facetTitle}:</span>
+            <span className="font-medium text-[#111]">{chip.label}</span>
+            <button
+              type="button"
+              onClick={() => removeChip(chip.facet, chip.item)}
+              aria-label={`${t("removeFilter")}: ${chip.facetTitle} ${chip.label}`}
+              className="flex h-6 w-6 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-[#111] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9a3c]"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+          </span>
+        ))}
+        <button
+          type="button"
+          onClick={handleClearAll}
+          className="h-9 px-2 text-sm font-medium text-gray-600 underline underline-offset-4 decoration-gray-300 transition-colors hover:text-[#ff9a3c] hover:decoration-[#ff9a3c]"
+        >
+          {t("clearAll")}
+        </button>
+      </div>
+    ) : null
+
+  // Where the Sort / Filter bar sticks. From lg up: under the 60px category
+  // bar. Below lg the site header (#header) is itself sticky and taller
+  // (logo row + search row), so track its height, as the product page tabs do.
+  const [toolbarTop, setToolbarTop] = useState<number | null>(null)
+  React.useEffect(() => {
+    const header = document.getElementById("header")
+    const mq = window.matchMedia("(max-width: 1023.98px)")
+    const update = () => setToolbarTop(mq.matches && header ? header.offsetHeight : 60)
+    update()
+    const ro = header ? new ResizeObserver(update) : null
+    if (header) ro?.observe(header)
+    mq.addEventListener("change", update)
+    return () => {
+      ro?.disconnect()
+      mq.removeEventListener("change", update)
+    }
+  }, [])
 
   // Detect mobile on mount and resize
   React.useEffect(() => {
@@ -320,8 +412,11 @@ const ProductsListingsPage = ({
       </nav>
     )}
 
-    {/* Product Options Filter - Chip Style */}
-    {productOptions && productOptions.length > 0 && (
+    {/* Filters from the facet module (Products -> Filters in the admin) */}
+    {facets && <FacetFilters facets={facets} />}
+
+    {/* Legacy option filters, only when the facet route can't be reached */}
+    {!facets && productOptions && productOptions.length > 0 && (
       <div className="space-y-6">
         {productOptions.map((option) => {
           const hasValues = option.values && option.values.length > 0
@@ -437,7 +532,7 @@ const ProductsListingsPage = ({
       </div>
     )}
 
-    {categories.length === 0 && productOptions.length === 0 && (
+    {categories.length === 0 && productOptions.length === 0 && !facets?.length && (
       <p className="text-sm text-gray-500">No filters available</p>
     )}
   </div>
@@ -445,37 +540,40 @@ const ProductsListingsPage = ({
 
   return (
     <div className="lg:flex lg:items-start lg:gap-10">
+      <NavigationOverlay active={isNavigating} label={t("filters")} />
       {/* Filters sidebar, large screens only (the drawer serves smaller ones) */}
       <aside
-        className="hidden lg:block w-[260px] shrink-0 sticky top-[80px] max-h-[calc(100vh-100px)] overflow-y-auto pr-2 pt-7"
+        className="hidden lg:block w-[270px] shrink-0 sticky top-[80px] max-h-[calc(100vh-100px)] overflow-y-auto overscroll-contain pr-1 pt-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label={t("filters")}
       >
-        {activeFiltersCount > 0 && (
-          <div className="flex justify-end mb-5">
-            <button
-              type="button"
-              onClick={handleClearAll}
-              className="text-sm text-gray-600 underline hover:text-black"
-            >
-              Clear All
-            </button>
-          </div>
-        )}
         {filterContent}
       </aside>
 
       <div className="flex-1 min-w-0">
       {header && <div className="listing-header">{header}</div>}
       {/* Results Header: Sort / Filter on the left, result count on the right */}
-      <div className="filter-heading flex items-center justify-between md:gap-5 flex-wrap z-20 bg-white top-[60px] sticky">
-        <div className="left flex items-center gap-3">
-          <div className="choose-layout flex items-center gap-2">
+      <div
+        className="filter-heading flex items-center justify-between md:gap-5 flex-wrap z-20 bg-white top-[60px] sticky"
+        style={toolbarTop !== null ? { top: toolbarTop } : undefined}
+      >
+        <div className="left flex items-center gap-3 max-sm:w-full">
+          <div className="choose-layout flex items-center gap-2 max-sm:w-full">
             <StickyFilterBar
               onSortClick={() => setIsSortPanelOpen(true)}
               onFilterClick={() => setIsFilterPanelOpen(true)}
               filterButtonClassName="lg:hidden"
               activeFiltersCount={activeFiltersCount}
               sortLabel={selectedValue || undefined}
+              sortTitle={tSort("title")}
+              // Phones keep the side panel; larger screens get a dropdown.
+              sortMenu={
+                isMobile ? undefined : (
+                  <SortProducts
+                    sortBy={(sortBy as SortOptions) || "created_at"}
+                    setQueryParams={setQueryParams}
+                  />
+                )
+              }
             />
           </div>
         </div>
@@ -490,6 +588,7 @@ const ProductsListingsPage = ({
         </div>
       </div>
 
+      {appliedFilters}
       <div className="sm:hidden right flex has-line items-center justify-end flex-wrap gap-5">
         <div className="total-product text-secondary body1">
           {t("showingResults", {
@@ -584,28 +683,51 @@ const SidebarMenu = ({
   const isLink = (item: StoreMenuItem) =>
     item.type === "category" && !!item.category?.handle_path.length
 
+  // Links in a list; headings as sections (a heading may hold further
+  // headings, as on the all-products page: "Nos collections" > "Vanity" > links)
+  const renderItems = (items: StoreMenuItem[], depth: number): React.ReactNode[] => {
+    const out: React.ReactNode[] = []
+    let links: StoreMenuItem[] = []
+    const flush = () => {
+      if (links.length) {
+        out.push(
+          <ul key={`links-${links[0].id}`} className="space-y-3">
+            {links.map(link)}
+          </ul>
+        )
+        links = []
+      }
+    }
+    items.forEach((item, index) => {
+      if (isLink(item)) {
+        links.push(item)
+        return
+      }
+      if (item.type !== "heading") return
+      flush()
+      const isTitle = depth === 0 && index === 0
+      out.push(
+        <div key={item.id} className={isTitle ? undefined : "mt-7 first:mt-0"}>
+          {isTitle ? (
+            <h3 className="text-[15px] font-semibold tracking-[0.5px] mb-4 text-black">
+              {item.label}
+            </h3>
+          ) : (
+            <h4 className="text-[13px] font-semibold uppercase tracking-[1px] mb-3 text-[#777]">
+              {item.label}
+            </h4>
+          )}
+          {renderItems(item.children, depth + 1)}
+        </div>
+      )
+    })
+    flush()
+    return out
+  }
+
   return (
     <nav aria-label={menu.items.find((i) => i.type === "heading")?.label ?? menu.name}>
-      {menu.items.map((item, index) =>
-        item.type === "heading" ? (
-          <div key={item.id} className={index > 0 ? "mt-7" : undefined}>
-            {index === 0 ? (
-              <h3 className="text-[15px] font-semibold tracking-[0.5px] mb-4 text-black">
-                {item.label}
-              </h3>
-            ) : (
-              <h4 className="text-[13px] font-semibold uppercase tracking-[1px] mb-3 text-[#777]">
-                {item.label}
-              </h4>
-            )}
-            <ul className="space-y-3">{item.children.filter(isLink).map(link)}</ul>
-          </div>
-        ) : isLink(item) ? (
-          <ul key={item.id} className="space-y-3 mb-3">
-            {link(item)}
-          </ul>
-        ) : null
-      )}
+      {renderItems(menu.items, 0)}
     </nav>
   )
 }

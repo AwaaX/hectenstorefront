@@ -130,10 +130,10 @@
     "Audience": {
       "menTitle": "Män",
       "menText": "Vi studerar mäns tankar och smak för att kunna erbjuda dig produkter som gör vardagen enklare och bekvämare.",
-      "menCta": "Se necessärer för män",
+      "menCta": "Köp herrprodukter",
       "womenTitle": "Kvinnor",
       "womenText": "För dig har vi observerat kvinnors val och vanor i deras dagliga liv för att kunna erbjuda dig produkter som kommer att följa dig under lång tid och i varje ögonblick av ditt liv.",
-      "womenCta": "Se necessärer för kvinnor",
+      "womenCta": "Köp damprodukter",
       "kidTitle": "Barn",
       "kidText": "För dem skapar vi mångsidiga, lekfulla och tåliga produkter som följer dem mot deras drömmar och stöttar deras utveckling och kreativitet",
       "kidCta": "Köp barnprodukter",
@@ -824,7 +824,9 @@
     "showingResults": "Visar {from}–{to} av {total} resultat",
     "filters": "Filter",
     "viewAll": "Visa alla",
-    "categories": "Kategorier"
+    "categories": "Kategorier",
+    "clearAll": "Rensa alla",
+    "removeFilter": "Ta bort filter"
   },
   "Product": {
     "Actions": {

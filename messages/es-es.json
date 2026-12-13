@@ -130,10 +130,10 @@
     "Audience": {
       "menTitle": "Hombres",
       "menText": "Estudiamos el pensamiento y los gustos de los hombres para ofrecerles productos que les hagan la vida cotidiana más sencilla y cómoda.",
-      "menCta": "Ver neceseres para hombre",
+      "menCta": "Comprar productos para hombre",
       "womenTitle": "Mujeres",
       "womenText": "Para ti, hemos observado las elecciones y los hábitos de las mujeres en su vida cotidiana para ofrecerte productos que te acompañarán durante mucho tiempo y en cada momento de tu vida.",
-      "womenCta": "Ver neceseres para mujeres",
+      "womenCta": "Comprar productos para mujer",
       "kidTitle": "Niños",
       "kidText": "Para ellos creamos productos versátiles, divertidos y resistentes para acompañarlos hacia sus sueños y apoyarlos en su desarrollo y su creatividad",
       "kidCta": "Comprar productos para niños",
@@ -824,7 +824,9 @@
     "showingResults": "Mostrando {from}–{to} de {total} resultados",
     "filters": "Filtros",
     "viewAll": "Ver todo",
-    "categories": "Categorías"
+    "categories": "Categorías",
+    "clearAll": "Borrar todo",
+    "removeFilter": "Quitar filtro"
   },
   "Product": {
     "Actions": {

@@ -130,10 +130,10 @@
     "Audience": {
       "menTitle": "Uomini",
       "menText": "Studiamo il pensiero e i gusti degli uomini per offrirvi prodotti che rendano la vita quotidiana più semplice e confortevole.",
-      "menCta": "Vedere le beauty case, necessaire da uomo",
+      "menCta": "Acquista i prodotti uomo",
       "womenTitle": "Le donne",
       "womenText": "Per voi, abbiamo osservato le scelte e le abitudini delle donne nella loro vita quotidiana per offrirvi prodotti che vi accompagneranno a lungo e in ogni vostro momento.",
-      "womenCta": "Vedere le necessaire, borse da toilette da donna",
+      "womenCta": "Acquista i prodotti donna",
       "kidTitle": "Bambini",
       "kidText": "Per loro creiamo prodotti versatili, divertenti e resistenti per accompagnarli verso i loro sogni e sostenerli nel loro sviluppo e nella loro creatività",
       "kidCta": "Acquista i prodotti bambini",
@@ -824,7 +824,9 @@
     "showingResults": "Visualizzazione di {from}–{to} su {total} risultati",
     "filters": "Filtri",
     "viewAll": "Vedi tutto",
-    "categories": "Categorie"
+    "categories": "Categorie",
+    "clearAll": "Cancella tutto",
+    "removeFilter": "Rimuovi filtro"
   },
   "Product": {
     "Actions": {

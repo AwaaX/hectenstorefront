@@ -16,18 +16,17 @@ const COLOR_OPTION_TITLES = ["color", "colour", "couleur"]
 
 type Swatch = { label: string; image?: string; color: string | null }
 
+type ProductOption = NonNullable<HttpTypes.StoreProduct["options"]>[number]
+
 /**
- * One swatch per value of the product's colour option, using the image of a
- * variant in that colour (its thumbnail, else its first image). A product
- * with a single colour falls back to its main image; otherwise colours
- * without an image show as a plain colour square.
+ * One swatch per value of `option`, using the image of a variant with that
+ * value (its thumbnail, else its first image). A single-value option falls
+ * back to the product's main image; values without an image show as a plain
+ * colour square when the value names a colour, and are dropped otherwise.
  */
-const getSwatches = (product: HttpTypes.StoreProduct): Swatch[] => {
-  const option = product.options?.find((o) =>
-    COLOR_OPTION_TITLES.includes(o.title?.trim().toLowerCase() ?? "")
-  )
-  const values = option?.values ?? []
-  const labels = option ? getOptionValueLabels(option) : new Map<string, string>()
+const swatchesFor = (product: HttpTypes.StoreProduct, option: ProductOption): Swatch[] => {
+  const values = option.values ?? []
+  const labels = getOptionValueLabels(option)
   return values
     .map((value) => {
       const images = (product.variants ?? [])
@@ -42,6 +41,31 @@ const getSwatches = (product: HttpTypes.StoreProduct): Swatch[] => {
       }
     })
     .filter((s) => s.image || s.color)
+}
+
+/**
+ * The card's swatches: the colour option's when the product has one.
+ * Otherwise the option whose variants show the most distinct pictures
+ * (e.g. "Modèle": Confort / Pochette / Vanity…), as long as there are at
+ * least two; a product varying by nothing visual shows none.
+ */
+const getSwatches = (product: HttpTypes.StoreProduct): Swatch[] => {
+  const options = product.options ?? []
+  const colour = options.find((o) =>
+    COLOR_OPTION_TITLES.includes(o.title?.trim().toLowerCase() ?? "")
+  )
+  if (colour) {
+    const swatches = swatchesFor(product, colour)
+    if (swatches.length) return swatches
+  }
+  let best: Swatch[] = []
+  for (const option of options) {
+    if (option === colour) continue
+    const swatches = swatchesFor(product, option).filter((s) => s.image)
+    const distinct = new Set(swatches.map((s) => s.image)).size
+    if (distinct >= 2 && distinct > new Set(best.map((s) => s.image)).size) best = swatches
+  }
+  return best
 }
 
 const WishlistToggle = ({
@@ -105,6 +129,17 @@ const Stars = ({ rating }: { rating: ProductRating }) => {
   )
 }
 
+const CARD_IMAGE_SIZES =
+  "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+
+/** The first gallery image (by rank) that isn't the thumbnail, if any. */
+function getHoverImage(product: HttpTypes.StoreProduct): string | undefined {
+  return [...(product.images ?? [])]
+    .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+    .map((i) => i.url)
+    .find((url) => !!url && url !== product.thumbnail)
+}
+
 /**
  * Hecten product card: product on a light grey tile (products are shot on
  * transparent backgrounds), one-line title, price (rating wrapping below
@@ -130,17 +165,23 @@ export default function ProductCard({
   const [selected, setSelected] = useState<Swatch | null>(null)
   const [hovered, setHovered] = useState<Swatch | null>(null)
   const image = (hovered ?? selected)?.image || product.thumbnail
+  // As on hecten.com, hovering the card (desktop) cross-fades to the next
+  // gallery image; not while a colour/model thumbnail is shown instead
+  const hoverImage = hovered || selected ? undefined : getHoverImage(product)
   const href = {
     pathname: "/products/[handle]" as const,
     params: { handle: product.handle! },
   }
 
   return (
-    <article className="relative font-[system-ui] text-[#222]">
+    <article className="group relative font-[system-ui] text-[#222]">
+      {/* title: the browser shows the full product name on hover, since the
+          title below is cut off with an ellipsis */}
       <LocalizedClientLink
         href={href}
         tabIndex={-1}
         aria-hidden
+        title={product.title ?? undefined}
         className="relative block aspect-[3/4] bg-[#f0f0f0]"
       >
         {image && (
@@ -148,15 +189,30 @@ export default function ProductCard({
             src={image}
             alt={product.title ?? ""}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-            className="object-contain p-[6%]"
+            sizes={CARD_IMAGE_SIZES}
+            className={`object-contain p-[6%] transition-opacity duration-[400ms] ${
+              hoverImage ? "lg:group-hover:opacity-0" : ""
+            }`}
+          />
+        )}
+        {hoverImage && (
+          <Image
+            src={hoverImage}
+            alt=""
+            fill
+            sizes={CARD_IMAGE_SIZES}
+            className="hidden lg:block object-contain p-[6%] opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"
           />
         )}
       </LocalizedClientLink>
       <WishlistToggle product={product} variantId={wishlistVariantId} />
 
       {/* The link wraps the heading, so the title text is the <h3> itself */}
-      <LocalizedClientLink href={href} className="mt-4 block hover:underline">
+      <LocalizedClientLink
+        href={href}
+        title={product.title ?? undefined}
+        className="mt-4 block hover:underline"
+      >
         <h3 className="truncate text-[16px] leading-[24px] font-medium">
           {product.title}
         </h3>
@@ -174,7 +230,7 @@ export default function ProductCard({
         {rating && <Stars rating={rating} />}
       </div>
 
-      {/* Square colour thumbnails, scrolling sideways. Sized from the card
+      {/* Square variant thumbnails (colours, else models), scrolling sideways. Sized from the card
           width so 3.5 / 4.5 / 5.5 fit (phones / tablets / desktop): the cut
           one shows there are more to scroll */}
       <div className="mt-[14px] overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -268,11 +268,33 @@ export default function ProductCard({
         {swatches.length > 0 && (
           <ul
             aria-label={t("colors")}
-            className="flex gap-[8px]"
+            className={`flex ${round ? "items-center gap-[8px] p-[2px]" : "gap-[8px]"}`}
             onMouseLeave={() => setHovered(null)}
           >
             {swatches.map((s) => {
               const active = selected?.label === s.label
+              // Colours: 30px dots with a hairline border, as on hecten.com
+              if (round) {
+                return (
+                  <li key={s.label} className="shrink-0">
+                    <button
+                      type="button"
+                      title={s.label}
+                      aria-label={s.label}
+                      aria-pressed={active}
+                      onMouseEnter={() => setHovered(s)}
+                      onFocus={() => setHovered(s)}
+                      onBlur={() => setHovered(null)}
+                      onClick={() => setSelected(active ? null : s)}
+                      className={`relative block w-[30px] h-[30px] overflow-hidden rounded-full border border-black/15 duration-200 ${
+                        active ? "shadow-[0_0_0_1px_#fff,0_0_0_2px_#222]" : "hover:shadow-[0_0_0_1px_#fff,0_0_0_2px_#bbb]"
+                      }`}
+                    >
+                      {s.tile && <SwatchFill swatch={s.tile} sizes="30px" />}
+                    </button>
+                  </li>
+                )
+              }
               return (
                 <li
                   key={s.label}
@@ -307,7 +329,19 @@ export default function ProductCard({
                 </li>
               )
             })}
-            {more > 0 && (
+            {more > 0 && round && (
+              <li className="shrink-0">
+                <LocalizedClientLink
+                  href={href}
+                  title={t("moreOptions", { count: more })}
+                  aria-label={t("moreOptions", { count: more })}
+                  className="flex h-[30px] items-center px-[2px] text-[13px] text-[#494949] hover:text-[#222]"
+                >
+                  +{more}
+                </LocalizedClientLink>
+              </li>
+            )}
+            {more > 0 && !round && (
               <li className="shrink-0 snap-start w-[calc((100%-24px)/3.5)] sm:w-[calc((100%-32px)/4.5)] lg:w-[calc((100%-40px)/5.5)]">
                 <LocalizedClientLink
                   href={href}

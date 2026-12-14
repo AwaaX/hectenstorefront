@@ -416,8 +416,52 @@ const ResolvedOptionSelect = ({
     )
   }
 
-  // Picture tiles are 60px squares; colours are 36px circles (or squares)
+  // Picture tiles are 60px squares; colours are small dots (below)
   const photo = values.some((v) => v.swatch?.type === "image")
+
+  if (!photo) {
+    // As on hecten.com: a 38px colour dot inside a thin light ring with a
+    // 3px white gap; the chosen one gets a dark ring. Rings are box-shadows
+    // so choosing doesn't move anything.
+    const dot = display.shape === "square" ? "rounded-[3px]" : "rounded-full"
+    return (
+      <div className="flex flex-col gap-y-[8px]">
+        {label}
+        <div className="flex flex-wrap gap-[10px] p-[2px]" data-testid={dataTestId}>
+          {shown.map((v) => {
+            const active = v.value === current
+            const off = isOff(v)
+            return (
+              <button
+                key={v.value_id}
+                type="button"
+                onClick={() => choose(v)}
+                title={off ? `${name(v)} (${t("unavailable")})` : name(v)}
+                aria-label={off ? `${name(v)} (${t("unavailable")})` : name(v)}
+                aria-pressed={active}
+                disabled={disabled}
+                data-testid="option-button"
+                className={clx(
+                  "relative w-[44px] h-[44px] p-0 bg-white transition-shadow disabled:cursor-not-allowed",
+                  dot,
+                  active
+                    ? "shadow-[0_0_0_2px_#353c4e]"
+                    : "shadow-[0_0_0_1px_#cfcfcf] hover:shadow-[0_0_0_1px_#888]",
+                  off && "opacity-60"
+                )}
+              >
+                <span className={clx("absolute inset-[3px] overflow-hidden", dot)}>
+                  {v.swatch && <SwatchFill swatch={v.swatch} sizes="38px" />}
+                  {off && <SwatchCross />}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+        {more}
+      </div>
+    )
+  }
   const size = photo ? "w-[60px] h-[60px]" : "w-[36px] h-[36px]"
   const round = display.shape === "circle" && !photo ? "rounded-full before:rounded-full overflow-hidden" : ""
 

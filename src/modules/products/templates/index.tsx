@@ -13,6 +13,7 @@ import { ProductDetailsPanel } from "@modules/common/components/swh/panels"
 import { SelectedOptionsProvider } from "@modules/products/context/selected-options"
 import { getSiteBrandInformation } from "@lib/data/information"
 import { getProductAttributes, getProductReviews } from "@lib/data/products"
+import { getSwatches } from "@lib/data/swatches"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -31,10 +32,11 @@ const ProductTemplate = async ({
     return notFound()
   }
 
-  const [brandInfo, attributes, reviewSummary] = await Promise.all([
+  const [brandInfo, attributes, reviewSummary, swatches] = await Promise.all([
     getSiteBrandInformation(),
     getProductAttributes(product.id),
     getProductReviews({ productId: product.id, limit: 1 }).catch(() => null),
+    getSwatches([product.id], "page"),
   ])
   // The wordmark shown in the "Guarantees" block (same logo as the header).
   const brandLogo = brandInfo?.logo ?? null
@@ -57,7 +59,7 @@ const ProductTemplate = async ({
 
       {/* Shares the chosen options (and quantity) with the gallery and the
           sticky tabs' "Add to cart" */}
-      <SelectedOptionsProvider>
+      <SelectedOptionsProvider swatches={swatches[0]?.options ?? []}>
         <div className="product-detail grouped container">
           <div className="featured-product underwear py-4">
             {/* Section 1 - Two Columns - Col1:Media - Col2:Information */}
@@ -69,6 +71,7 @@ const ProductTemplate = async ({
                 <ProductActions
                   product={product}
                   region={region}
+                  selectedVariantId={selectedVariantId}
                   brandLogo={brandLogo}
                   rating={
                     reviewSummary?.count

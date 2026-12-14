@@ -183,8 +183,9 @@ const PillList = ({ facet, selected, onToggle }: ListProps) => (
 )
 
 /**
- * The merchant's own swatch, else one drawn from the item's values: a single
- * colour, or a gradient of a group's colours (Blue = sky blue + navy...).
+ * The backend's swatch (the merchant's own, a value's default swatch, or a
+ * group's automatic gradient), else one drawn from the item's English colour
+ * names: a single colour, or a gradient of a group's colours.
  */
 const swatchCss = (item: StoreFacetItem): string | null => {
   if (item.swatch?.css) return item.swatch.css
@@ -229,7 +230,7 @@ const SwatchList = ({ facet, selected, onToggle }: ListProps) => (
                   ? ""
                   : "group-hover:ring-2 group-hover:ring-gray-300 group-hover:ring-offset-2"
             }`}
-            style={{ background: css ?? "#f3f3f3" }}
+            style={{ background: css ?? "#f3f3f3", backgroundSize: "cover", backgroundPosition: "center" }}
           >
             {!css && <span className="text-[11px] font-semibold text-gray-600">{item.label.slice(0, 2)}</span>}
           </span>

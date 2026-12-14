@@ -13,6 +13,7 @@ import { addToCart } from "@lib/data/cart"
 import { extractCountryCode } from "@lib/util/locale"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { getOptionLabel } from "@lib/util/product-options"
+import { unavailableValues } from "@lib/util/swatches"
 import { useSelectedOptions } from "@modules/products/context/selected-options"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 
@@ -211,6 +212,8 @@ export default function VariantDrawer({
                   }
                   title={getOptionLabel(option, t)}
                   swatchImages={swatchImagesFor(product, option)}
+                  resolved={selected?.swatches.find((o) => o.option_id === option.id)}
+                  unavailable={unavailableValues(product, option, options)}
                   placeholder={t("chooseBelow")}
                   disabled={isAdding}
                 />

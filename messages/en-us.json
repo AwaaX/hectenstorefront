@@ -850,7 +850,10 @@
       "optionValueMen": "Men",
       "chooseBelow": "Choose below",
       "clearSelection": "Clear",
-      "close": "Close"
+      "close": "Close",
+      "showAll": "Show all ({count})",
+      "showLess": "Show less",
+      "unavailable": "unavailable"
     },
     "Tabs": {
       "sizeGuide": "Size guide",
@@ -909,7 +912,8 @@
     "Card": {
       "rating": "Rated {rating} out of 5",
       "reviews": "{count, plural, one {# review} other {# reviews}}",
-      "colors": "Available colors"
+      "colors": "Available colors",
+      "moreOptions": "{count} more options"
     },
     "Guarantees": {
       "title": "Guarantees",

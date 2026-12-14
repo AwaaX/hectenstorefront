@@ -11,10 +11,34 @@ import { getDefaultProductVariant } from "@lib/util/product"
 import { getColorSwatch, getOptionValueLabels } from "@lib/util/product-options"
 import type { ProductRating } from "@lib/data/products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { useCardSwatches } from "@lib/hooks/use-card-swatches"
+import { isVisualSwatch, SwatchFill } from "@modules/products/components/swatch"
+import type { StoreSwatchOption, StoreSwatchVisual } from "types/swatches"
 
 const COLOR_OPTION_TITLES = ["color", "colour", "couleur"]
 
-type Swatch = { label: string; image?: string; color: string | null }
+type Swatch = {
+  label: string
+  /** Large photo shown in the card when the swatch is hovered or picked. */
+  image?: string
+  color: string | null
+  /** The backend's swatch (colour, gradient, small image), when there is one. */
+  tile?: StoreSwatchVisual
+  /** First variant with this value: the product link preselects it. */
+  variantId?: string
+}
+
+/** The backend's card swatches (GET /store/swatches?context=card). */
+const fromBackend = (option: StoreSwatchOption): Swatch[] =>
+  option.values
+    .filter((v) => isVisualSwatch(v.swatch))
+    .map((v) => ({
+      label: v.title,
+      image: v.preview_image ?? undefined,
+      color: null,
+      tile: v.swatch!,
+      variantId: v.variant_ids[0],
+    }))
 
 type ProductOption = NonNullable<HttpTypes.StoreProduct["options"]>[number]
 
@@ -161,7 +185,12 @@ export default function ProductCard({
   const t = useTranslations("Product.Card")
   const locale = useLocale()
   const { cheapestPrice } = getProductPrice({ product, locale })
-  const swatches = getSwatches(product)
+  // The backend's swatches once loaded (null: none on this card); until then,
+  // or without the swatch module, swatches drawn from the variant images
+  const cardOption = useCardSwatches(product.id)
+  const swatches = cardOption ? fromBackend(cardOption) : cardOption === null ? [] : getSwatches(product)
+  const more = cardOption?.more ?? 0
+  const round = cardOption?.display.shape === "circle" && !swatches.some((s) => s.tile?.type === "image")
   const [selected, setSelected] = useState<Swatch | null>(null)
   const [hovered, setHovered] = useState<Swatch | null>(null)
   const image = (hovered ?? selected)?.image || product.thumbnail
@@ -171,6 +200,8 @@ export default function ProductCard({
   const href = {
     pathname: "/products/[handle]" as const,
     params: { handle: product.handle! },
+    // A picked colour opens the product page with that variant chosen
+    ...(selected?.variantId ? { query: { v_id: selected.variantId } } : {}),
   }
 
   return (
@@ -258,10 +289,12 @@ export default function ProductCard({
                     onClick={() => setSelected(active ? null : s)}
                     className={`relative block w-full aspect-square overflow-hidden bg-[#f0f0f0] border ${
                       active ? "border-black" : "border-[#ccc] hover:border-[#888]"
-                    } duration-200`}
-                    style={s.image ? undefined : { backgroundColor: s.color! }}
+                    } ${round ? "rounded-full" : ""} duration-200`}
+                    style={s.tile || s.image ? undefined : { backgroundColor: s.color! }}
                   >
-                    {s.image && (
+                    {s.tile ? (
+                      <SwatchFill swatch={s.tile} sizes="60px" imageClassName="p-[3px]" />
+                    ) : s.image && (
                       <Image
                         src={s.image}
                         alt=""
@@ -274,6 +307,18 @@ export default function ProductCard({
                 </li>
               )
             })}
+            {more > 0 && (
+              <li className="shrink-0 snap-start w-[calc((100%-24px)/3.5)] sm:w-[calc((100%-32px)/4.5)] lg:w-[calc((100%-40px)/5.5)]">
+                <LocalizedClientLink
+                  href={href}
+                  title={t("moreOptions", { count: more })}
+                  aria-label={t("moreOptions", { count: more })}
+                  className="flex w-full aspect-square items-center justify-center border border-[#ccc] bg-white text-[13px] text-[#494949] hover:border-[#888] duration-200"
+                >
+                  +{more}
+                </LocalizedClientLink>
+              </li>
+            )}
           </ul>
         )}
       </div>

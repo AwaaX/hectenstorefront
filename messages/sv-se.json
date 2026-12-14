@@ -852,7 +852,10 @@
       "optionValueMen": "Herr",
       "chooseBelow": "Välj nedan",
       "clearSelection": "Rensa",
-      "close": "Stäng"
+      "close": "Stäng",
+      "showAll": "Visa alla ({count})",
+      "showLess": "Visa färre",
+      "unavailable": "inte tillgänglig"
     },
     "Tabs": {
       "sizeGuide": "Storleksguide",
@@ -911,7 +914,8 @@
     "Card": {
       "rating": "Betyg {rating} av 5",
       "reviews": "{count, plural, one {# recension} other {# recensioner}}",
-      "colors": "Tillgängliga färger"
+      "colors": "Tillgängliga färger",
+      "moreOptions": "{count} fler alternativ"
     },
     "Guarantees": {
       "title": "Garantier",

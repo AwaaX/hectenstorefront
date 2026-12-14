@@ -4,8 +4,11 @@ export type StoreFacetItem = {
   handle: string
   type: "group" | "single"
   label: string
-  /** Set when the merchant chose a custom colour or gradient. */
-  swatch: { type: "color" | "gradient"; css: string } | null
+  /**
+   * The item's swatch as CSS background: its own (custom / preset), its
+   * value's default swatch (borrow) or its members' gradient (auto).
+   */
+  swatch: { type: "color" | "multi_color" | "gradient" | "image"; css: string; image_url?: string | null } | null
   swatch_mode: "borrow" | "auto_gradient" | "custom" | "preset"
   /** Untranslated source values in the item, to draw a colour swatch from. */
   values: string[]

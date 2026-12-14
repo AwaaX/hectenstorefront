@@ -56,13 +56,18 @@
 
 // export default OptionSelect
 
+"use client"
+
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
-import React from "react"
+import React, { useState } from "react"
 import Image from "next/image"
+import { useTranslations } from "next-intl"
 
 import { onlyUnique } from "@lib/util/only-unique"
 import { optionValueFormatter } from "@lib/util/product-options"
+import { isVisualSwatch, SwatchCross, SwatchFill } from "@modules/products/components/swatch"
+import type { StoreSwatchOption, StoreSwatchValue } from "types/swatches"
 
 type OptionSelectProps = {
   option: HttpTypes.StoreProductOption
@@ -80,6 +85,14 @@ type OptionSelectProps = {
   swatchImages?: Record<string, string>
   /** Shown after the label until a value is chosen, e.g. "Choose below". */
   placeholder?: string
+  /**
+   * The backend's resolved swatches for this option (GET /store/swatches).
+   * When given, the option renders as its display mode says (swatches,
+   * buttons or a dropdown) and the props above are fallbacks only.
+   */
+  resolved?: StoreSwatchOption
+  /** Values with no variant in stock for the current choice: crossed out. */
+  unavailable?: Set<string>
   "data-testid"?: string
 }
 
@@ -93,11 +106,31 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   formatValue,
   swatchImages,
   placeholder,
+  resolved,
+  unavailable,
   "data-testid": dataTestId,
   disabled,
 }) => {
   // Callers' formatter, else the backend's localized label of each value
   const show = formatValue ?? optionValueFormatter(option)
+
+  if (resolved && resolved.values.length) {
+    return (
+      <ResolvedOptionSelect
+        option={option}
+        resolved={resolved}
+        order={displayValues}
+        current={current}
+        updateOption={updateOption}
+        title={title}
+        placeholder={placeholder}
+        show={formatValue}
+        unavailable={unavailable}
+        disabled={disabled}
+        dataTestId={dataTestId}
+      />
+    )
+  }
 
   const filteredOptions =
     displayValues ||
@@ -234,3 +267,199 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
 }
 
 export default OptionSelect
+
+/**
+ * An option drawn from the backend's resolved swatches:
+ *   - swatch:   colour / multi-colour / gradient circles or squares, or
+ *               60 px picture tiles (as on hecten.com), with a tooltip
+ *   - button:   text buttons with the swatch's short label
+ *   - dropdown: a native select
+ * Values without stock for the current choice stay visible but crossed
+ * out. Past `max_on_page` values, "Show all (N)" expands in place.
+ */
+const ResolvedOptionSelect = ({
+  option,
+  resolved,
+  order,
+  current,
+  updateOption,
+  title,
+  placeholder,
+  show,
+  unavailable,
+  disabled,
+  dataTestId,
+}: {
+  option: HttpTypes.StoreProductOption
+  resolved: StoreSwatchOption
+  /** Value order from the caller (sizes, genders); else the backend's. */
+  order?: string[]
+  current: string
+  updateOption: (option: Record<string, string>) => void
+  title: string
+  placeholder?: string
+  show?: (value: string) => string
+  unavailable?: Set<string>
+  disabled: boolean
+  dataTestId?: string
+}) => {
+  const t = useTranslations("Product.Actions")
+  const [expanded, setExpanded] = useState(false)
+  const { display } = resolved
+
+  const values = order?.length
+    ? [...resolved.values].sort((a, b) => {
+        const ia = order.indexOf(a.value)
+        const ib = order.indexOf(b.value)
+        return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib)
+      })
+    : resolved.values
+  // Short label, else the caller's formatting (sizes), else the localized title
+  const text = (v: StoreSwatchValue) => v.label || (show ? show(v.value) : v.title)
+  // The chosen value's full name (not its short label), as on hecten.com
+  const name = (v: StoreSwatchValue) => (show ? show(v.value) : v.title)
+  const chosen = values.find((v) => v.value === current)
+  const choose = (v: StoreSwatchValue) => updateOption({ [option.id]: v.value })
+  const isOff = (v: StoreSwatchValue) => !!unavailable?.has(v.value)
+
+  const label = (
+    <div className="text-[14px] leading-[21px] text-[#222]">
+      {/* Spans sized explicitly: a global rule sets 15px/26px on bare spans */}
+      <span className="text-[12px] leading-[21px] font-semibold uppercase tracking-[0.5px]">
+        {title}
+      </span>
+      :
+      <span className="pl-[3px] text-[14px] leading-[21px]">
+        {chosen ? name(chosen) : current || placeholder}
+      </span>
+    </div>
+  )
+
+  if (display.mode === "dropdown") {
+    return (
+      <div className="flex flex-col gap-y-[6px]">
+        {label}
+        <select
+          value={current ?? ""}
+          onChange={(e) => e.target.value && updateOption({ [option.id]: e.target.value })}
+          disabled={disabled}
+          aria-label={title}
+          data-testid={dataTestId}
+          className="h-[44px] w-full max-w-[360px] rounded-[4px] border border-[#e2e2e2] bg-white px-3 text-[14px] text-[#222]"
+        >
+          <option value="">{placeholder ?? title}</option>
+          {values.map((v) => (
+            <option key={v.value_id} value={v.value}>
+              {text(v)}
+              {isOff(v) ? ` (${t("unavailable")})` : ""}
+            </option>
+          ))}
+        </select>
+      </div>
+    )
+  }
+
+  const max = display.max_on_page
+  const hidden = !expanded && values.length > max
+  // Keep the chosen value visible even when it sits past the limit
+  const shown = hidden
+    ? values.filter((v, i) => i < max || v.value === current)
+    : values
+
+  const more = hidden ? (
+    <button
+      type="button"
+      onClick={() => setExpanded(true)}
+      className="self-start text-[13px] leading-[15px] text-[#ff9a3c] underline decoration-[0.75px]"
+    >
+      {t("showAll", { count: values.length })}
+    </button>
+  ) : expanded && values.length > max ? (
+    <button
+      type="button"
+      onClick={() => setExpanded(false)}
+      className="self-start text-[13px] leading-[15px] text-[#ff9a3c] underline decoration-[0.75px]"
+    >
+      {t("showLess")}
+    </button>
+  ) : null
+
+  if (display.mode === "button" || !values.every((v) => isVisualSwatch(v.swatch))) {
+    return (
+      <div className="flex flex-col gap-y-[6px]">
+        {label}
+        <div className="flex flex-wrap gap-2" data-testid={dataTestId}>
+          {shown.map((v) => {
+            const active = v.value === current
+            return (
+              <button
+                key={v.value_id}
+                type="button"
+                onClick={() => choose(v)}
+                title={name(v)}
+                aria-pressed={active}
+                disabled={disabled}
+                data-testid="option-button"
+                className={clx(
+                  "relative min-w-11 rounded-[4px] border px-3 py-2 text-[14px] leading-[20px] text-[#222] transition-colors",
+                  active ? "border-[#353c4e] bg-[#353c4e] text-white" : "border-[#ccc] bg-white hover:border-[#888]",
+                  isOff(v) && !active && "text-[#999] line-through"
+                )}
+              >
+                {text(v)}
+              </button>
+            )
+          })}
+        </div>
+        {more}
+      </div>
+    )
+  }
+
+  // Picture tiles are 60px squares; colours are 36px circles (or squares)
+  const photo = values.some((v) => v.swatch?.type === "image")
+  const size = photo ? "w-[60px] h-[60px]" : "w-[36px] h-[36px]"
+  const round = display.shape === "circle" && !photo ? "rounded-full before:rounded-full overflow-hidden" : ""
+
+  return (
+    <div className="flex flex-col gap-y-[6px]">
+      {label}
+      <div className="flex flex-wrap gap-[5px]" data-testid={dataTestId}>
+        {shown.map((v) => {
+          const active = v.value === current
+          const off = isOff(v)
+          return (
+            <button
+              key={v.value_id}
+              type="button"
+              onClick={() => choose(v)}
+              title={off ? `${name(v)} (${t("unavailable")})` : name(v)}
+              aria-label={off ? `${name(v)} (${t("unavailable")})` : name(v)}
+              aria-pressed={active}
+              disabled={disabled}
+              data-testid="option-button"
+              className={clx(
+                // As on hecten.com: tiles on light grey with a 1px #ccc frame
+                // drawn over the picture; the selected one turns dark
+                "relative p-0 bg-[#f0f0f0] disabled:cursor-not-allowed",
+                size,
+                round,
+                "before:content-[''] before:absolute before:inset-0 before:z-[1] before:border before:pointer-events-none before:transition-colors",
+                active
+                  ? "before:border-[#353c4e] before:border-2"
+                  : "before:border-[#ccc] hover:before:border-[#888]",
+                off && "opacity-60"
+              )}
+            >
+              {v.swatch && (
+                <SwatchFill swatch={v.swatch} sizes={photo ? "60px" : "36px"} imageClassName="p-[2px]" />
+              )}
+              {off && <SwatchCross />}
+            </button>
+          )
+        })}
+      </div>
+      {more}
+    </div>
+  )
+}

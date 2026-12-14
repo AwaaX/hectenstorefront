@@ -852,7 +852,10 @@
       "optionValueMen": "Hombre",
       "chooseBelow": "Elige a continuación",
       "clearSelection": "Borrar",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "showAll": "Ver todo ({count})",
+      "showLess": "Ver menos",
+      "unavailable": "no disponible"
     },
     "Tabs": {
       "sizeGuide": "Guía de tallas",
@@ -911,7 +914,8 @@
     "Card": {
       "rating": "Valorado con {rating} de 5",
       "reviews": "{count, plural, one {# opinión} other {# opiniones}}",
-      "colors": "Colores disponibles"
+      "colors": "Colores disponibles",
+      "moreOptions": "{count} opciones más"
     },
     "Guarantees": {
       "title": "Garantías",

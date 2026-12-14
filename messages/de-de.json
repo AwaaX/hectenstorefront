@@ -852,7 +852,10 @@
       "optionValueMen": "Herren",
       "chooseBelow": "Bitte unten auswählen",
       "clearSelection": "Zurücksetzen",
-      "close": "Schließen"
+      "close": "Schließen",
+      "showAll": "Alle anzeigen ({count})",
+      "showLess": "Weniger anzeigen",
+      "unavailable": "nicht verfügbar"
     },
     "Tabs": {
       "sizeGuide": "Größentabelle",
@@ -911,7 +914,8 @@
     "Card": {
       "rating": "Mit {rating} von 5 bewertet",
       "reviews": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
-      "colors": "Verfügbare Farben"
+      "colors": "Verfügbare Farben",
+      "moreOptions": "{count} weitere Optionen"
     },
     "Guarantees": {
       "title": "Garantien",

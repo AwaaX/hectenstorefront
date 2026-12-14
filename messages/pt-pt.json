@@ -852,7 +852,10 @@
       "optionValueMen": "Homem",
       "chooseBelow": "Escolha abaixo",
       "clearSelection": "Limpar",
-      "close": "Fechar"
+      "close": "Fechar",
+      "showAll": "Mostrar tudo ({count})",
+      "showLess": "Mostrar menos",
+      "unavailable": "indisponível"
     },
     "Tabs": {
       "sizeGuide": "Guia de tamanhos",
@@ -911,7 +914,8 @@
     "Card": {
       "rating": "Classificado com {rating} de 5",
       "reviews": "{count, plural, one {# avaliação} other {# avaliações}}",
-      "colors": "Cores disponíveis"
+      "colors": "Cores disponíveis",
+      "moreOptions": "mais {count} opções"
     },
     "Guarantees": {
       "title": "Garantias",

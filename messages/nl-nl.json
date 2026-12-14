@@ -852,7 +852,10 @@
       "optionValueMen": "Heren",
       "chooseBelow": "Kies hieronder",
       "clearSelection": "Wissen",
-      "close": "Sluiten"
+      "close": "Sluiten",
+      "showAll": "Alles tonen ({count})",
+      "showLess": "Minder tonen",
+      "unavailable": "niet beschikbaar"
     },
     "Tabs": {
       "sizeGuide": "Maattabel",
@@ -911,7 +914,8 @@
     "Card": {
       "rating": "Beoordeeld met {rating} van 5",
       "reviews": "{count, plural, one {# review} other {# reviews}}",
-      "colors": "Beschikbare kleuren"
+      "colors": "Beschikbare kleuren",
+      "moreOptions": "nog {count} opties"
     },
     "Guarantees": {
       "title": "Garanties",

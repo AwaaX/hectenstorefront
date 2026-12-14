@@ -29,6 +29,7 @@ import {
 import { useLocale, useTranslations } from "next-intl"
 import { extractCountryCode } from "@lib/util/locale"
 import { getProductPrice } from "@lib/util/get-product-price"
+import { unavailableValues } from "@lib/util/swatches"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -38,6 +39,8 @@ type ProductActionsProps = {
   brandLogo?: string | null
   /** Review summary; the rating row only shows when there are reviews. */
   rating?: { average: number; count: number } | null
+  /** Preselects this variant's options (?v_id= in the URL). */
+  selectedVariantId?: string
 }
 
 /** Five stars filled to the average (e.g. 4.6 -> 92%), hecten.com orange. */
@@ -74,6 +77,7 @@ export default function ProductActions({
   disabled,
   brandLogo,
   rating,
+  selectedVariantId,
 }: ProductActionsProps) {
   const t = useTranslations("Product.Actions")
   const tCard = useTranslations("Product.Card")
@@ -117,18 +121,23 @@ export default function ProductActions({
     }
   }, [productOptions])
 
-  // initialize the option state
+  // initialize the option state: single-value options, and the variant in
+  // the URL (?v_id=, e.g. from a colour picked on a product card)
   useEffect(() => {
     const optionObj: Record<string, string> = {}
+    const linked = selectedVariantId
+      ? variants.find((v) => v.id === selectedVariantId)
+      : undefined
 
     for (const option of productOptions) {
+      const fromUrl = linked?.options?.find((o) => o.option_id === option.id)?.value
       Object.assign(optionObj, {
-        [option.id]: autoSelectValues[option.id] ?? undefined,
+        [option.id]: fromUrl ?? autoSelectValues[option.id] ?? undefined,
       })
     }
 
     setOptions(optionObj)
-  }, [productOptions, autoSelectValues])
+  }, [productOptions, autoSelectValues, selectedVariantId, variants])
 
   // let the gallery follow the chosen options (e.g. show the picked colour)
   const selectedOptions = useSelectedOptions()
@@ -414,6 +423,11 @@ export default function ProductActions({
     return values.length > 0 && values.every((value) => map[value]) ? map : undefined
   }
 
+  // Backend swatches per option (colours, photos, labels, display mode)
+  const resolvedSwatches = selectedOptions?.swatches ?? []
+  const resolvedFor = (option: HttpTypes.StoreProductOption) =>
+    resolvedSwatches.find((o) => o.option_id === option.id)
+
   const hasChosenOption = displayedOptions.some((o) => !!options[o.id])
   const clearOptions = () =>
     setOptions((prev) => {
@@ -518,6 +532,8 @@ export default function ProductActions({
                   title={getOptionLabel(option, t)}
                   displayValues={sortedValues}
                   swatchImages={swatchImagesFor(option)}
+                  resolved={resolvedFor(option)}
+                  unavailable={unavailableValues(product, option, options)}
                   placeholder={t("chooseBelow")}
                   formatValue={
                     option.title.toLowerCase() === "size"

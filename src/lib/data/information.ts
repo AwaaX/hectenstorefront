@@ -18,6 +18,8 @@ export interface CompanyInformation {
 export interface SiteBrandInformation {
   name?: string
   logo?: string
+  /** Small square brand mark (Information > Site brand), e.g. for the sticky header. */
+  icon?: string | null
 }
 
 export const retrieveCompanyInformation = async (): Promise<CompanyInformation | null> => {

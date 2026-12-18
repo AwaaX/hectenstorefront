@@ -56,8 +56,8 @@ async function generatePageJsonLd(
         "@type": "ImageObject",
         "@id": `${baseUrl}/og-image.jpg`,
         url: `${baseUrl}/og-image.jpg`,
-        width: 1920,
-        height: 800,
+        width: 1200,
+        height: 630,
         inLanguage: toLanguageTag(locale),
       },
       {
@@ -112,8 +112,8 @@ export async function generateMetadata(props: {
       images: [
         {
           url: `${baseUrl}/og-image.jpg`,
-          width: 1920,
-          height: 800,
+          width: 1200,
+          height: 630,
           type: "image/jpeg",
           alt: title,
         },

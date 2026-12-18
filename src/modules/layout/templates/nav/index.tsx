@@ -148,7 +148,7 @@ export default async function Nav() {
       </header>
       {/* Category Navigation: only when the backend menu has items */}
       {menu && menuItems && (
-        <StickyCategoryBar alt={siteBrandInfo?.name as string}>
+        <StickyCategoryBar alt={siteBrandInfo?.name as string} icon={siteBrandInfo?.icon}>
           <NavMenu menu={menu} />
         </StickyCategoryBar>
       )}

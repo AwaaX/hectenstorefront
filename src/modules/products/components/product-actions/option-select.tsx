@@ -62,6 +62,7 @@ import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
 import React, { useState } from "react"
 import Image from "next/image"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr"
 import { useTranslations } from "next-intl"
 
 import { onlyUnique } from "@lib/util/only-unique"
@@ -339,22 +340,40 @@ const ResolvedOptionSelect = ({
     return (
       <div className="flex flex-col gap-y-[6px]">
         {label}
-        <select
-          value={current ?? ""}
-          onChange={(e) => e.target.value && updateOption({ [option.id]: e.target.value })}
-          disabled={disabled}
-          aria-label={title}
-          data-testid={dataTestId}
-          className="h-[44px] w-full max-w-[360px] rounded-[4px] border border-[#e2e2e2] bg-white px-3 text-[14px] text-[#222]"
-        >
-          <option value="">{placeholder ?? title}</option>
-          {values.map((v) => (
-            <option key={v.value_id} value={v.value}>
-              {text(v)}
-              {isOff(v) ? ` (${t("unavailable")})` : ""}
+        {/* A native select (keyboard and phone pickers for free), drawn like the
+            other swatches: 46px high, #ccc frame that darkens on hover and turns
+            dark on focus, grey placeholder, a chevron on the right */}
+        <div className="relative w-full max-w-[360px]">
+          <select
+            value={current ?? ""}
+            onChange={(e) => e.target.value && updateOption({ [option.id]: e.target.value })}
+            disabled={disabled}
+            aria-label={title}
+            data-testid={dataTestId}
+            className={clx(
+              "peer h-[46px] w-full cursor-pointer appearance-none rounded-[3px] border bg-white pl-[14px] pr-[40px] text-[14px] leading-[20px] transition-colors",
+              "border-[#ccc] hover:border-[#888] focus:border-[#353c4e] focus:outline-none focus:ring-1 focus:ring-[#353c4e]",
+              "disabled:cursor-not-allowed disabled:bg-[#f5f5f5] disabled:text-[#999] disabled:hover:border-[#ccc]",
+              current ? "text-[#222]" : "text-[#767676]"
+            )}
+          >
+            <option value="" disabled>
+              {placeholder ?? title}
             </option>
-          ))}
-        </select>
+            {values.map((v) => (
+              <option key={v.value_id} value={v.value} className={isOff(v) ? "text-[#999]" : "text-[#222]"}>
+                {text(v)}
+                {isOff(v) ? ` (${t("unavailable")})` : ""}
+              </option>
+            ))}
+          </select>
+          <CaretDownIcon
+            aria-hidden
+            size={16}
+            weight="bold"
+            className="pointer-events-none absolute right-[14px] top-1/2 -translate-y-1/2 text-[#555] peer-hover:text-[#222] peer-focus:text-[#353c4e] peer-disabled:text-[#bbb]"
+          />
+        </div>
       </div>
     )
   }

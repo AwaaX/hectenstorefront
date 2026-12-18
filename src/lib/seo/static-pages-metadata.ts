@@ -113,8 +113,8 @@ export async function generateStaticPageMetadata(
         images: [
           {
             url: `${baseUrl}/og-image.jpg`,
-            width: 1600,
-            height: 900,
+            width: 1200,
+            height: 630,
             type: "image/jpeg",
           },
         ],

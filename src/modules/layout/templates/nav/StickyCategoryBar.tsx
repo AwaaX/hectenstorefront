@@ -6,13 +6,16 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 
 /**
  * Desktop category bar. Once it sticks to the top of the viewport it gets a
- * shadow and the Hecten icon slides in on the left.
+ * shadow and the brand icon (set in the admin, else the bundled Hecten icon)
+ * slides in on the left.
  */
 export default function StickyCategoryBar({
   alt,
+  icon,
   children,
 }: {
   alt: string
+  icon?: string | null
   children: ReactNode
 }) {
   const sentinelRef = useRef<HTMLDivElement>(null)
@@ -47,14 +50,25 @@ export default function StickyCategoryBar({
               stuck ? "w-[33px] mr-8 opacity-100" : "w-0 mr-0 opacity-0"
             }`}
           >
-            <Image
-              src="/hecten-icon.svg"
-              alt={alt}
-              width={157}
-              height={109}
-              unoptimized
-              className="w-[33px] max-w-none h-auto"
-            />
+            {icon ? (
+              <Image
+                src={icon}
+                alt={alt}
+                width={64}
+                height={64}
+                unoptimized
+                className="w-[33px] max-w-none h-[33px] object-contain"
+              />
+            ) : (
+              <Image
+                src="/hecten-icon.svg"
+                alt={alt}
+                width={157}
+                height={109}
+                unoptimized
+                className="w-[33px] max-w-none h-auto"
+              />
+            )}
           </LocalizedClientLink>
           <div className="flex-1 h-full">{children}</div>
         </div>

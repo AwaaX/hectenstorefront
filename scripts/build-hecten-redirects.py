@@ -5,7 +5,8 @@ Builds src/lib/data/legacy-redirects.json: old hecten.com URLs -> storefront URL
     MEDUSA_BACKEND_URL=https://... MEDUSA_PUBLISHABLE_KEY=pk_... \
       python3 scripts/build-hecten-redirects.py
 
-Sources: hecten.com's sitemaps (pages, products, categories), each hecten
+Sources: hecten.com's sitemaps (pages, products, categories), its WP REST
+API (every published product, as the sitemaps are stale), each hecten
 product page (its SKU), and the storefront backend (products with metadata.sku
 and translated handles; categories with translated handles). Localized paths
 come from src/i18n/routing.ts.
@@ -49,6 +50,20 @@ for name in ["page-sitemap", "product-sitemap1", "product-sitemap2", "product-si
     xml, _, _ = http(f"https://www.hecten.com/{name}.xml")
     sm[name] = [u for u in re.findall(r"<loc>(https://www\.hecten\.com[^<]*)</loc>", xml or "") if "/wp-content/" not in u]
 
+# hecten's sitemaps are stale (live products missing, deleted ones listed), so
+# also take every published product URL, all languages, from the WP REST API.
+api_products, n = [], 1
+while True:
+    body, _, status = http(f"https://www.hecten.com/wp-json/wp/v2/product?per_page=100&page={n}&_fields=link")
+    batch = json.loads(body) if status == 200 and body else []
+    if not batch: break
+    api_products += [x["link"] for x in batch if x.get("link", "").startswith("https://www.hecten.com/")]
+    n += 1
+assert api_products, "WP REST API returned no products"
+listed = set(sm["product-sitemap1"] + sm["product-sitemap2"] + sm["product-sitemap3"])
+sm["product-api"] = [u for u in dict.fromkeys(api_products) if u not in listed]
+print(len(api_products), "products from the WP REST API,", len(sm["product-api"]), "not in the sitemaps")
+
 # --- hecten product pages: SKU per URL
 def page(u):
     s, final, status = http(u)
@@ -56,7 +71,14 @@ def page(u):
     sku = re.search(r'"sku":"([^"]+)"', s)
     return u, {"status": 200, "final": final, "sku": sku.group(1) if sku else None}
 with cf.ThreadPoolExecutor(6) as ex:
-    pages = dict(ex.map(page, [u for n in ["product-sitemap1", "product-sitemap2", "product-sitemap3"] for u in sm[n]]))
+    pages = dict(ex.map(page, [u for n in ["product-sitemap1", "product-sitemap2", "product-sitemap3", "product-api"] for u in sm[n]]))
+# Only a 404 means "gone on hecten". Anything else (403 rate limit, timeout)
+# would wrongly send a live product to its category: retry, else stop.
+for u in [u for u, v in pages.items() if v["status"] not in (200, 404)]:
+    time.sleep(5); pages[u] = page(u)[1]
+failed = [u for u, v in pages.items() if v["status"] not in (200, 404)]
+if failed:
+    raise SystemExit(f"{len(failed)} hecten pages could not be fetched (blocked?), nothing written:\n" + "\n".join(failed[:20]))
 
 # --- storefront data
 prods, off = [], 0

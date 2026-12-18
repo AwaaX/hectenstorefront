@@ -1364,6 +1364,8 @@
         "messageLabel": "Ditt meddelande",
         "messagePlaceholder": "Berätta mer om din förfrågan...",
         "messageError": "Meddelandet är obligatoriskt",
+        "submitError": "Vi kunde inte skicka ditt meddelande just nu. Försök igen senare eller mejla oss direkt.",
+        "recaptchaError": "Bekräfta att du inte är en robot.",
         "orderNumberError": "Ordernumret är obligatoriskt"
       }
     },

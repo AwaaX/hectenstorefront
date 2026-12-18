@@ -1364,6 +1364,8 @@
         "messageLabel": "Tu mensaje",
         "messagePlaceholder": "Cuéntanos más sobre tu solicitud...",
         "messageError": "El mensaje es requerido",
+        "submitError": "No hemos podido enviar tu mensaje en este momento. Inténtalo de nuevo más tarde o escríbenos directamente por correo electrónico.",
+        "recaptchaError": "Confirma que no eres un robot.",
         "orderNumberError": "El número de pedido es requerido"
       }
     },

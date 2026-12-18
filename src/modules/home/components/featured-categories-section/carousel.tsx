@@ -39,7 +39,6 @@ const CategoryCard = ({
             src={category.thumbnail}
             alt=""
             fill
-            unoptimized
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 85vw"
             className="-z-10 object-cover"
           />

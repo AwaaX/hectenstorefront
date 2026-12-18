@@ -1362,6 +1362,8 @@
         "messageLabel": "Your message",
         "messagePlaceholder": "Tell us more about your request...",
         "messageError": "Message is required",
+        "submitError": "We couldn't send your message right now. Please try again later or email us directly.",
+        "recaptchaError": "Please confirm you're not a robot.",
         "orderNumberError": "Order number is required"
       }
     },

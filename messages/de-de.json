@@ -1364,6 +1364,8 @@
         "messageLabel": "Ihre Nachricht",
         "messagePlaceholder": "Erzählen Sie uns mehr über Ihre Anfrage...",
         "messageError": "Nachricht ist erforderlich",
+        "submitError": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt eine E-Mail.",
+        "recaptchaError": "Bitte bestätigen Sie, dass Sie kein Roboter sind.",
         "orderNumberError": "Bestellnummer ist erforderlich"
       }
     },

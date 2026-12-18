@@ -1364,6 +1364,8 @@
         "messageLabel": "Uw bericht",
         "messagePlaceholder": "Vertel ons meer over uw verzoek...",
         "messageError": "Bericht is vereist",
+        "submitError": "We konden je bericht nu niet verzenden. Probeer het later opnieuw of stuur ons rechtstreeks een e-mail.",
+        "recaptchaError": "Bevestig dat je geen robot bent.",
         "orderNumberError": "Bestellnummer is vereist"
       }
     },

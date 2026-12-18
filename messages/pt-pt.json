@@ -1364,6 +1364,8 @@
         "messageLabel": "A sua mensagem",
         "messagePlaceholder": "Conte-nos mais sobre o seu pedido...",
         "messageError": "A mensagem é obrigatória",
+        "submitError": "Não foi possível enviar a sua mensagem neste momento. Tente novamente mais tarde ou envie-nos um e-mail diretamente.",
+        "recaptchaError": "Confirme que não é um robô.",
         "orderNumberError": "O número da encomenda é obrigatório"
       }
     },

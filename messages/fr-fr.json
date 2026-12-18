@@ -1364,6 +1364,8 @@
         "messageLabel": "Votre message",
         "messagePlaceholder": "Dites-nous plus sur votre demande...",
         "messageError": "Le message est requis",
+        "submitError": "Nous n’avons pas pu envoyer votre message pour le moment. Veuillez réessayer plus tard ou nous écrire directement par e-mail.",
+        "recaptchaError": "Veuillez confirmer que vous n’êtes pas un robot.",
         "orderNumberError": "Le numéro de commande est requis"
       }
     },

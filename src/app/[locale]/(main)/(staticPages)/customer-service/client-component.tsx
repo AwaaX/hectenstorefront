@@ -122,21 +122,27 @@ const ContactUs = () => {
 
         const recaptchaToken = recaptchaRef.current?.getValue()
         if (!recaptchaToken) {
-            setStepError("Please verify reCAPTCHA")
+            setStepError(t("form.recaptchaError"))
             return
         }
 
         setIsSubmitting(true)
 
         try {
-            await contactSupport({
-                firstName: formData.firstName,
-                orderNumber: formData.orderNumber,
-                reason: formData.reason,
-                email: formData.email,
-                message: formData.message,
+            const result = await contactSupport({
+                firstName: formData.firstName.trim() || undefined,
+                orderNumber: formData.orderNumber.trim(),
+                reason: formData.reason || undefined,
+                email: formData.email.trim(),
+                message: formData.message.trim(),
                 recaptchaToken
             })
+
+            if (!result.success) {
+                setStepError(t("form.submitError"))
+                recaptchaRef.current?.reset()
+                return
+            }
 
             setSuccessMessage(true)
             setFormData({ firstName: '', orderNumber: '', reason: '', email: '', message: '' })
@@ -144,8 +150,8 @@ const ContactUs = () => {
             recaptchaRef.current?.reset()
 
             setTimeout(() => setSuccessMessage(false), 5000)
-        } catch (error) {
-            setStepError(error instanceof Error ? error.message : "Failed to submit form")
+        } catch {
+            setStepError(t("form.submitError"))
             recaptchaRef.current?.reset()
         } finally {
             setIsSubmitting(false)

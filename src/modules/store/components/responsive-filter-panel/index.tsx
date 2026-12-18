@@ -1,6 +1,7 @@
 "use client"
 
 import React, { Fragment } from "react"
+import { useTranslations } from "next-intl"
 import { Dialog, Transition, TransitionChild } from "@headlessui/react"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
 import { buttonVariants } from "@modules/common/components/button"
@@ -27,6 +28,7 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
   isMobile = false,
   onClearAll,
 }) => {
+  const t = useTranslations("Store")
   return (
     <Transition appear show={isOpen} as={Fragment}>
       {/* z-100 like the cart drawer and mobile menu: above the header search
@@ -118,24 +120,26 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
                 {children}
               </div>
 
-              {/* Footer */}
-              <div className={`sticky bottom-0 border-t border-line bg-white ${
-                isMobile ? "p-4 sm:p-6 space-y-2" : "p-4 sm:p-6"
-              }`}>
+              {/* Footer: on phones the two buttons sit side by side at the same size */}
+              <div className="sticky bottom-0 flex gap-3 border-t border-line bg-white p-4 sm:p-6">
                 {onClearAll && (
                   <button
                     onClick={onClearAll}
-                    className="w-full py-2 text-sm text-gray-700 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition-colors duration-200"
+                    className={buttonVariants({
+                      variant: "secondary",
+                      size: "large",
+                      className: "flex-1 rounded-lg font-medium",
+                    })}
                   >
-                    Clear All
+                    {t("clearAll")}
                   </button>
                 )}
                 {isMobile && (
                   <button
                     onClick={onClose}
-                    className={buttonVariants({ size: "large", className: "w-full" })}
+                    className={buttonVariants({ size: "large", className: "flex-1 rounded-lg" })}
                   >
-                    Done
+                    {t("done")}
                   </button>
                 )}
               </div>

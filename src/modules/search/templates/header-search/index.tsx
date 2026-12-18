@@ -5,6 +5,7 @@ import { InstantSearch, useHits, useSearchBox } from "react-instantsearch"
 import { useLocale, useTranslations } from "next-intl"
 
 import { SEARCH_INDEX_NAME, searchClient } from "@lib/config"
+import LocaleSearchConfig from "@modules/search/components/locale-search-config"
 import { normalizeLocaleToApi } from "@lib/util/locale"
 import { useRouter } from "@i18n/navigation"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -92,6 +93,10 @@ const Results = ({
       locale === "fr-fr"
         ? hit.handle
         : hit.locales?.[normalizedLocale]?.handle || hit.handle,
+    description:
+      locale === "fr-fr"
+        ? hit.description
+        : hit.locales?.[normalizedLocale]?.description || hit.description,
   })
 
   // First load: skeleton rows instead of an empty, collapsed panel
@@ -128,8 +133,8 @@ const Results = ({
       />
       <ul>
         {hits.slice(0, MAX_HITS).map((hit) => {
-          const { title, handle } = localized(hit)
-          const description = hit.description?.replace(/<[^>]*>/g, " ").trim()
+          const { title, handle, description: rawDescription } = localized(hit)
+          const description = rawDescription?.replace(/<[^>]*>/g, " ").trim()
           return (
             <li key={hit.id} className="border-b border-[#d6d6d6]">
               <LocalizedClientLink
@@ -283,6 +288,7 @@ export default function HeaderSearch({ compact = false }: { compact?: boolean })
               indexName={SEARCH_INDEX_NAME}
               searchClient={searchClient}
             >
+              <LocaleSearchConfig />
               <Results
                 query={value}
                 onNavigate={onNavigate}

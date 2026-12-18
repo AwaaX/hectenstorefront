@@ -39,7 +39,7 @@ const BreadcrumbsNavigation: React.FC<BreadcrumbsNavigationProps> = ({
     <div className="breadcrumb-block style-img">
       <div className="breadcrumb-main overflow-hidden">
         <nav aria-label="Breadcrumb" className="container relative font-[system-ui]">
-          <p className="py-4 lg:overflow-hidden lg:text-ellipsis lg:whitespace-nowrap break-words text-[#666] text-[clamp(12px,calc(10.475px+0.3049vw),13.5px)] !leading-[1.5] [&_*]:!leading-[1.5] [&_*]:![font-size:inherit]">
+          <p className="pt-3 pb-2 md:py-4 lg:overflow-hidden lg:text-ellipsis lg:whitespace-nowrap break-words text-[#666] text-[clamp(12px,calc(10.475px+0.3049vw),13.5px)] !leading-[1.5] [&_*]:!leading-[1.5] [&_*]:![font-size:inherit]">
             <LocalizedClientLink href={"/"} className={linkClass}>
               {t("home")}
             </LocalizedClientLink>

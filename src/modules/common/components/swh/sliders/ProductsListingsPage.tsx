@@ -94,7 +94,8 @@ const ProductsListingsPage = ({
   // Filter / sort navigations: the page blurs with a progress bar meanwhile.
   const [isNavigating, startNavigation] = useTransition()
 
-  const FromProductNo = 12 * (page - 1)
+  // 1-based: page 1 shows "1 to 12" (0 when there are no products)
+  const FromProductNo = products.length ? 12 * (page - 1) + 1 : 0
   const ToProductNo = products.length + 12 * (page - 1)
 
   const selectedValue =
@@ -264,18 +265,32 @@ const ProductsListingsPage = ({
     [facets]
   )
 
+  // Source values of the applied filters: cards show the matching variant's photo
+  const filterValues = useMemo(
+    () =>
+      (facets ?? []).flatMap((facet) =>
+        facet.items.filter((item) => item.selected).flatMap((item) => item.values)
+      ),
+    [facets]
+  )
+
   const removeChip = useCallback(
     (facetHandle: string, itemHandle: string) => {
+      const facet = (facets ?? []).find((f) => f.handle === facetHandle)
+      if (!facet) return
+      // The URL names filters and choices in the shop's language (?colour=white)
+      const key = facet.param ?? facet.handle
+      const next = facet.items
+        .filter((i) => i.selected && i.handle !== itemHandle)
+        .map((i) => i.param ?? i.handle)
       const params = new URLSearchParams(searchParams)
-      const next = (params.get(facetHandle) ?? "")
-        .split(",")
-        .filter((h) => h && h !== itemHandle)
-      if (next.length) params.set(facetHandle, next.join(","))
-      else params.delete(facetHandle)
+      params.delete(facet.handle)
+      if (next.length) params.set(key, next.join(","))
+      else params.delete(key)
       params.set("page", "1")
       startNavigation(() => router.push(`${pathname}?${params.toString()}`, { scroll: false }))
     },
-    [searchParams, pathname, router]
+    [facets, searchParams, pathname, router]
   )
 
   // One chip per applied choice, styled like the Sort button (white, thin
@@ -543,7 +558,7 @@ const ProductsListingsPage = ({
       <NavigationOverlay active={isNavigating} label={t("filters")} />
       {/* Filters sidebar, large screens only (the drawer serves smaller ones) */}
       <aside
-        className="hidden lg:block w-[270px] shrink-0 sticky top-[80px] max-h-[calc(100vh-100px)] overflow-y-auto overscroll-contain pr-1 pt-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="hidden lg:block w-[270px] shrink-0 sticky top-[80px] max-h-[calc(100vh-100px)] overflow-y-auto overscroll-contain pr-1 pt-[11px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label={t("filters")}
       >
         {filterContent}
@@ -578,7 +593,7 @@ const ProductsListingsPage = ({
           </div>
         </div>
         <div className="max-sm:hidden right flex has-line items-center flex-wrap gap-5">
-          <div className="total-product text-secondary body1">
+          <div className="total-product text-secondary text-[14px] leading-[21px]">
             {t("showingResults", {
               from: FromProductNo,
               to: ToProductNo,
@@ -590,7 +605,7 @@ const ProductsListingsPage = ({
 
       {appliedFilters}
       <div className="sm:hidden right flex has-line items-center justify-end flex-wrap gap-5">
-        <div className="total-product text-secondary body1">
+        <div className="total-product text-secondary text-[14px] leading-[21px]">
           {t("showingResults", {
             from: FromProductNo,
             to: ToProductNo,
@@ -603,7 +618,7 @@ const ProductsListingsPage = ({
       <ResponsiveFilterPanel
         isOpen={isSortPanelOpen}
         onClose={() => setIsSortPanelOpen(false)}
-        title="Sort"
+        title={tSort("title")}
         isMobile={isMobile}
       >
         <SortProducts
@@ -616,7 +631,7 @@ const ProductsListingsPage = ({
       <ResponsiveFilterPanel
         isOpen={isFilterPanelOpen}
         onClose={() => setIsFilterPanelOpen(false)}
-        title="Filters"
+        title={t("filters")}
         isMobile={isMobile}
         onClearAll={handleClearAll}
       >
@@ -624,13 +639,14 @@ const ProductsListingsPage = ({
       </ResponsiveFilterPanel>
 
       <ul
-        className="grid mt-7 xl:grid-cols-4 sm:grid-cols-3 grid-cols-2 sm:gap-[30px] gap-[20px] w-full gap-x-6 gap-y-8"
+        // Room below the last row when there's no pagination (which has its own)
+        className={`${totalPages > 1 ? "" : "mb-12 md:mb-16"} grid mt-3 xl:grid-cols-4 sm:grid-cols-3 grid-cols-2 sm:gap-[30px] gap-[20px] w-full gap-x-6 gap-y-8`}
         data-testid="products-list"
       >
         {products.map((p) => {
           return (
             <li key={p.id}>
-              <ProductGridCard data={p} type="grid" />
+              <ProductGridCard data={p} type="grid" filterValues={filterValues} />
             </li>
           )
         })}

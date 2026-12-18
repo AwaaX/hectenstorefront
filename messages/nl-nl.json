@@ -826,6 +826,8 @@
     "viewAll": "Alles bekijken",
     "categories": "Categorieën",
     "clearAll": "Alles wissen",
+    "done": "Klaar",
+    "sort": "Sorteren",
     "removeFilter": "Filter verwijderen"
   },
   "Product": {

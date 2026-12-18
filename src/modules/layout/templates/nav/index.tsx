@@ -155,8 +155,8 @@ export default async function Nav() {
       {/* Promo Bar */}
       <div className="bg-[#f8f8f8] text-black font-[system-ui] text-[14px] leading-[21px]">
         <div className="content-container min-h-[45px] py-3 flex items-center justify-center text-center">
-          {/* Welcome-discount line, code in bold (as on hecten.com) */}
-          <p>
+          {/* Welcome-discount line, code in bold (as on hecten.com): 14px, 45px bar */}
+          <p className="text-[14px] leading-[21px]">
             {middle.rich("alert", {
               b: (chunks) => <strong className="font-semibold">{chunks}</strong>,
             })}

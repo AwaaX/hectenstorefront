@@ -97,7 +97,7 @@ export default function MenuNav({ items }: { items: StoreMenuItem[] }) {
                 onClick={close}
                 {...(hasChildren ? { "aria-haspopup": true, "aria-expanded": open } : {})}
               >
-                <span className="nav-underline">{item.label}</span>
+                <span className="nav-underline text-[16px]">{item.label}</span>
                 {hasChildren && (
                   <MdKeyboardArrowDown
                     aria-hidden

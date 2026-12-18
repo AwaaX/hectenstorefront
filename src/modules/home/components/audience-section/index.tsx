@@ -2,6 +2,8 @@ import { ReactNode } from "react"
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 import { getSiteBrandInformation } from "@lib/data/information"
+import { getFacets } from "@lib/data/facets"
+import { filterQuery } from "@lib/util/facet-params"
 import Reveal from "@modules/common/components/reveal"
 import ShopButton from "./shop-button"
 
@@ -66,10 +68,14 @@ const Card = ({
  * the "Sexe" filter (men and women include unisex products).
  */
 const AudienceSection = async () => {
-  const [t, siteBrandInfo] = await Promise.all([
+  const [t, siteBrandInfo, facets] = await Promise.all([
     getTranslations("HomePage.Audience"),
     getSiteBrandInformation(),
+    // The filters' names in the shop's language, for the buttons' links (cached)
+    getFacets({ limit: 1, offset: 0 }),
   ])
+  // Products filtered by the "Sexe" filter: ?gender=girls in English, ?sexe=fille in French
+  const sexe = (...choices: string[]) => filterQuery(facets?.facets, "sexe", choices)
   const siteName = siteBrandInfo?.name || "Hecten"
 
   return (
@@ -85,7 +91,7 @@ const AudienceSection = async () => {
         reveal="fade-left"
         overlay="opacity-50 bg-[linear-gradient(90deg,rgba(227,104,7,0.5)_0%,rgba(0,0,0,0.5)_100%)]"
       >
-        <ShopButton choices={["homme", "unisexe"]}>{t("menCta")}</ShopButton>
+        <ShopButton query={sexe("homme", "unisexe")}>{t("menCta")}</ShopButton>
       </Card>
       <Card
         siteName={siteName}
@@ -96,7 +102,7 @@ const AudienceSection = async () => {
         reveal="fade-right"
         overlay="bg-[linear-gradient(90deg,rgba(0,0,0,0.88)_0%,rgba(227,104,7,0.5)_100%)]"
       >
-        <ShopButton choices={["femme", "unisexe"]}>{t("womenCta")}</ShopButton>
+        <ShopButton query={sexe("femme", "unisexe")}>{t("womenCta")}</ShopButton>
       </Card>
       <div className="lg:col-span-2">
         {/* Full-width card: kids running across a field (Unsplash License)
@@ -112,10 +118,10 @@ const AudienceSection = async () => {
           overlay="bg-[linear-gradient(90deg,rgba(0,0,0,0.88)_0%,rgba(227,104,7,0.5)_100%)]"
         >
           <div className="flex flex-col items-center gap-y-[10px]">
-            <ShopButton choices={["enfant"]}>{t("kidCta")}</ShopButton>
+            <ShopButton query={sexe("enfant")}>{t("kidCta")}</ShopButton>
             <div className="flex flex-wrap justify-center gap-[10px]">
-              <ShopButton choices={["garcon"]}>{t("boyCta")}</ShopButton>
-              <ShopButton choices={["fille"]}>{t("girlCta")}</ShopButton>
+              <ShopButton query={sexe("garcon")}>{t("boyCta")}</ShopButton>
+              <ShopButton query={sexe("fille")}>{t("girlCta")}</ShopButton>
             </div>
           </div>
         </Card>

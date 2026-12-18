@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { HttpTypes } from "@medusajs/types"
@@ -9,6 +9,7 @@ import { useWishlist } from "@lib/context/wishlist-context"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { getDefaultProductVariant } from "@lib/util/product"
 import { getColorSwatch, getOptionValueLabels } from "@lib/util/product-options"
+import { variantQuery } from "@lib/util/variant-params"
 import type { ProductRating } from "@lib/data/products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useCardSwatches } from "@lib/hooks/use-card-swatches"
@@ -26,6 +27,58 @@ type Swatch = {
   tile?: StoreSwatchVisual
   /** First variant with this value: the product link preselects it. */
   variantId?: string
+  /** Every variant with this value. */
+  variantIds?: string[]
+  /** The option the swatch belongs to: its link names only that option (?couleur=noir). */
+  optionId?: string
+}
+
+const norm = (s: string) => s.trim().toLowerCase()
+
+type Variant = NonNullable<HttpTypes.StoreProduct["variants"]>[number]
+
+/**
+ * On a filtered listing, the variant that matches the filter (e.g. Couleur: Noir)
+ * and its own photo. Among matching variants, the first values of the product's
+ * other options win (e.g. the first Modèle), preferring one with its own photo.
+ */
+const pickFilteredVariant = (
+  product: HttpTypes.StoreProduct,
+  wanted: string[]
+): { variant: Variant; photo?: string; optionIds: string[] } | null => {
+  if (!wanted.length) return null
+  const want = new Set(wanted.map(norm))
+  const options = product.options ?? []
+  const filtered = options.filter((o) => o.values?.some((v) => want.has(norm(v.value))))
+  if (!filtered.length) return null
+  const variants = product.variants ?? []
+  const candidates = variants.filter((v) =>
+    filtered.every((o) =>
+      v.options?.some((vo) => vo.option_id === o.id && want.has(norm(vo.value ?? "")))
+    )
+  )
+  if (!candidates.length) return null
+
+  // Images every variant lists are the product's general images, not a variant's own
+  const shared = new Set<string>()
+  if (variants.length > 1) {
+    const [first, ...rest] = variants
+    for (const img of first.images ?? [])
+      if (rest.every((v) => v.images?.some((i) => i.url === img.url))) shared.add(img.url)
+  }
+  const photoOf = (v: Variant) =>
+    v.thumbnail || v.images?.find((i) => !shared.has(i.url))?.url || undefined
+
+  const others = options.filter((o) => !filtered.includes(o))
+  const rank = (v: Variant) =>
+    others.reduce((sum, o) => {
+      const value = v.options?.find((vo) => vo.option_id === o.id)?.value
+      const i = o.values?.findIndex((x) => x.value === value) ?? -1
+      return sum + (i < 0 ? 999 : i)
+    }, 0)
+  const sorted = [...candidates].sort((a, b) => rank(a) - rank(b))
+  const variant = sorted.find((v) => photoOf(v)) ?? sorted[0]
+  return { variant, photo: photoOf(variant), optionIds: filtered.map((o) => o.id) }
 }
 
 /** The backend's card swatches (GET /store/swatches?context=card). */
@@ -38,6 +91,8 @@ const fromBackend = (option: StoreSwatchOption): Swatch[] =>
       color: null,
       tile: v.swatch!,
       variantId: v.variant_ids[0],
+      variantIds: v.variant_ids,
+      optionId: option.option_id,
     }))
 
 type ProductOption = NonNullable<HttpTypes.StoreProduct["options"]>[number]
@@ -53,15 +108,18 @@ const swatchesFor = (product: HttpTypes.StoreProduct, option: ProductOption): Sw
   const labels = getOptionValueLabels(option)
   return values
     .map((value) => {
-      const images = (product.variants ?? [])
-        .filter((v) => v.options?.some((o) => o.value === value.value))
-        .map((v) => v.thumbnail || v.images?.[0]?.url)
+      const matching = (product.variants ?? []).filter((v) =>
+        v.options?.some((o) => o.value === value.value)
+      )
+      const images = matching.map((v) => v.thumbnail || v.images?.[0]?.url)
       return {
         label: labels.get(value.value) ?? value.value,
         image:
           images.find(Boolean) ||
           (values.length === 1 ? product.thumbnail ?? undefined : undefined),
         color: getColorSwatch(value.value),
+        variantIds: matching.map((v) => v.id),
+        optionId: option.id,
       }
     })
     .filter((s) => s.image || s.color)
@@ -168,15 +226,18 @@ function getHoverImage(product: HttpTypes.StoreProduct): string | undefined {
  * Hecten product card: product on a light grey tile (products are shot on
  * transparent backgrounds), one-line title, price (rating wrapping below
  * it when space is short), and a sideways-scrolling row of square colour
- * thumbnails. Hovering a colour previews it; clicking selects it.
+ * thumbnails. Hovering a colour previews it; clicking opens the product page on it.
  * Rows have fixed heights so cards (and loading skeletons) line up.
  */
 export default function ProductCard({
   product,
   rating,
   wishlistVariantId,
+  filterValues,
 }: {
   product: HttpTypes.StoreProduct
+  /** Option values selected in the listing's filters: the card shows the matching variant */
+  filterValues?: string[]
   /** Shown beside the price when the product has at least one review */
   rating?: ProductRating
   /** Variant the wishlist heart acts on; defaults to the default variant */
@@ -191,18 +252,36 @@ export default function ProductCard({
   const swatches = cardOption ? fromBackend(cardOption) : cardOption === null ? [] : getSwatches(product)
   const more = cardOption?.more ?? 0
   const round = cardOption?.display.shape === "circle" && !swatches.some((s) => s.tile?.type === "image")
-  const [selected, setSelected] = useState<Swatch | null>(null)
   const [hovered, setHovered] = useState<Swatch | null>(null)
-  const image = (hovered ?? selected)?.image || product.thumbnail
+  // Filtered listing (e.g. Couleur: Noir): show the matching variant's photo and
+  // mark its swatch
+  const filterKey = (filterValues ?? []).join("|")
+  const filtered = useMemo(
+    () => pickFilteredVariant(product, filterValues ?? []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [product, filterKey]
+  )
+  const filteredSwatch = filtered
+    ? swatches.find((s) => s.variantIds?.includes(filtered.variant.id))
+    : undefined
+  const current = filteredSwatch ?? null
+  const image = hovered?.image || filtered?.photo || filteredSwatch?.image || product.thumbnail
   // As on hecten.com, hovering the card (desktop) cross-fades to the next
   // gallery image; not while a colour/model thumbnail is shown instead
-  const hoverImage = hovered || selected ? undefined : getHoverImage(product)
-  const href = {
+  const hoverImage =
+    hovered || filtered?.photo || filteredSwatch ? undefined : getHoverImage(product)
+  // Readable variant links (?couleur=noir), read back by the product page
+  const linkTo = (query?: Record<string, string>) => ({
     pathname: "/products/[handle]" as const,
     params: { handle: product.handle! },
-    // A picked colour opens the product page with that variant chosen
-    ...(selected?.variantId ? { query: { v_id: selected.variantId } } : {}),
-  }
+    ...(query ? { query } : {}),
+  })
+  // A filtered listing opens the product page on the matching variant
+  const href = linkTo(filtered ? variantQuery(product, filtered.variant.id, filtered.optionIds) : undefined)
+  // A swatch opens the product page with its value chosen
+  const swatchHref = (sw: Swatch) =>
+    linkTo(variantQuery(product, sw.variantId, sw.optionId ? [sw.optionId] : undefined))
+
 
   return (
     <article className="group relative font-[system-ui] text-[#222]">
@@ -213,15 +292,16 @@ export default function ProductCard({
         tabIndex={-1}
         aria-hidden
         title={product.title ?? undefined}
-        className="relative block aspect-[3/4] bg-[#f0f0f0]"
+        className="relative block aspect-[3/4] overflow-hidden bg-[#f0f0f0]"
       >
+        {/* Edge to edge, as on hecten.com: the 3:4 photos fill the card */}
         {image && (
           <Image
             src={image}
             alt={product.title ?? ""}
             fill
             sizes={CARD_IMAGE_SIZES}
-            className={`object-contain p-[6%] transition-opacity duration-[400ms] ${
+            className={`object-cover transition-opacity duration-[400ms] ${
               hoverImage ? "lg:group-hover:opacity-0" : ""
             }`}
           />
@@ -232,7 +312,7 @@ export default function ProductCard({
             alt=""
             fill
             sizes={CARD_IMAGE_SIZES}
-            className="hidden lg:block object-contain p-[6%] opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"
+            className="hidden lg:block object-cover opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"
           />
         )}
       </LocalizedClientLink>
@@ -272,26 +352,25 @@ export default function ProductCard({
             onMouseLeave={() => setHovered(null)}
           >
             {swatches.map((s) => {
-              const active = selected?.label === s.label
+              const active = current?.label === s.label
               // Colours: 30px dots with a hairline border, as on hecten.com
               if (round) {
                 return (
                   <li key={s.label} className="shrink-0">
-                    <button
-                      type="button"
+                    <LocalizedClientLink
+                      href={swatchHref(s)}
                       title={s.label}
                       aria-label={s.label}
-                      aria-pressed={active}
+                      aria-current={active ? "true" : undefined}
                       onMouseEnter={() => setHovered(s)}
                       onFocus={() => setHovered(s)}
                       onBlur={() => setHovered(null)}
-                      onClick={() => setSelected(active ? null : s)}
                       className={`relative block w-[30px] h-[30px] overflow-hidden rounded-full border border-black/15 duration-200 ${
                         active ? "shadow-[0_0_0_1px_#fff,0_0_0_2px_#222]" : "hover:shadow-[0_0_0_1px_#fff,0_0_0_2px_#bbb]"
                       }`}
                     >
                       {s.tile && <SwatchFill swatch={s.tile} sizes="30px" />}
-                    </button>
+                    </LocalizedClientLink>
                   </li>
                 )
               }
@@ -300,15 +379,14 @@ export default function ProductCard({
                   key={s.label}
                   className="shrink-0 snap-start w-[calc((100%-24px)/3.5)] sm:w-[calc((100%-32px)/4.5)] lg:w-[calc((100%-40px)/5.5)]"
                 >
-                  <button
-                    type="button"
+                  <LocalizedClientLink
+                    href={swatchHref(s)}
                     title={s.label}
                     aria-label={s.label}
-                    aria-pressed={active}
+                    aria-current={active ? "true" : undefined}
                     onMouseEnter={() => setHovered(s)}
                     onFocus={() => setHovered(s)}
                     onBlur={() => setHovered(null)}
-                    onClick={() => setSelected(active ? null : s)}
                     className={`relative block w-full aspect-square overflow-hidden bg-[#f0f0f0] border ${
                       active ? "border-black" : "border-[#ccc] hover:border-[#888]"
                     } ${round ? "rounded-full" : ""} duration-200`}
@@ -325,7 +403,7 @@ export default function ProductCard({
                         className="object-contain p-[3px]"
                       />
                     )}
-                  </button>
+                  </LocalizedClientLink>
                 </li>
               )
             })}

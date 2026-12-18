@@ -824,6 +824,8 @@
     "viewAll": "View all",
     "categories": "Categories",
     "clearAll": "Clear all",
+    "done": "Done",
+    "sort": "Sort",
     "removeFilter": "Remove filter"
   },
   "Product": {

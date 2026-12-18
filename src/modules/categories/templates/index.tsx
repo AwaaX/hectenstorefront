@@ -28,11 +28,17 @@ export default function CategoryTemplate({
   // Title and intro sit in the product column, beside the filters sidebar
   const header = (
     <>
-      <h1 className="heading2 text-left py-5">{category?.name}</h1>
+      {/* Same type as hecten.com: bold 32px title, as written (no title case). Smaller on
+          phones so the first products show above the fold. */}
+      <h1 className="mb-2 md:mb-6 text-left text-[22px] leading-[30px] md:text-[32px] md:leading-[48px] font-bold text-[#000]">
+        {category?.name}
+      </h1>
       {category?.category_brief?.brief && (
         <ReadMore
           words={50}
-          className="christmas-product-description bg-[#fbfbfb] p-7"
+          wordsMobile={22}
+          className="category-intro"
+          buttonClassName="underline font-medium text-[15px]"
         >
           {parse(category.category_brief.brief)}
         </ReadMore>

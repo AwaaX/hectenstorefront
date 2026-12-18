@@ -19,14 +19,15 @@ const Hero = async () => {
       <div className="flex flex-col items-center gap-y-[10px]">
         {/* Site icon */}
         <div className="flex items-center justify-center h-[150px]">
+          {/* The brand icon set in the admin, else the bundled Hecten icon */}
           <Image
-            src="/hecten-icon.svg"
+            src={siteBrandInfo?.icon || "/hecten-icon.svg"}
             alt=""
             width={157}
             height={109}
             unoptimized
             priority
-            className="w-[100px] h-auto"
+            className="w-[100px] h-auto max-h-[100px] object-contain"
           />
         </div>
 

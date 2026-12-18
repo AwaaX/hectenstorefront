@@ -15,6 +15,8 @@ export type StoreFacetItem = {
   /** Products matching every other filter's selection. */
   count: number
   selected: boolean
+  /** Storefront only: the choice's name in the URL, in the shop's language ("white"). */
+  param?: string
 }
 
 export type StoreFacet = {
@@ -23,6 +25,8 @@ export type StoreFacet = {
   title: string
   ui_type: "checkbox" | "swatch" | "pills" | "range"
   items: StoreFacetItem[]
+  /** Storefront only: the filter's name in the URL, in the shop's language ("colour"). */
+  param?: string
 }
 
 export type StoreFacetsResponse = {

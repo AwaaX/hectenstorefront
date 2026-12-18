@@ -826,6 +826,8 @@
     "viewAll": "Visa alla",
     "categories": "Kategorier",
     "clearAll": "Rensa alla",
+    "done": "Klar",
+    "sort": "Sortera",
     "removeFilter": "Ta bort filter"
   },
   "Product": {

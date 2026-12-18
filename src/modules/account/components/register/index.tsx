@@ -9,6 +9,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { signup } from "@lib/data/customer"
 import { useTranslations } from "next-intl"
 import ReCAPTCHA from "react-google-recaptcha"
+import { useFilledForm } from "@lib/hooks/use-filled-form"
 import { buttonVariants } from "@modules/common/components/button"
 
 type Props = {
@@ -22,10 +23,15 @@ const Register = ({ redirectTo, setCurrentView }: Props) => {
   const recaptchaRef = useRef<ReCAPTCHA>(null)
   const [recaptchaToken, setRecaptchaToken] = useState("")
   const [showSuccess, setShowSuccess] = useState(false)
+  const { filled, formProps } = useFilledForm()
 
   useEffect(() => {
     if (message === "SUCCESS") {
       setShowSuccess(true)
+    } else if (message) {
+      // A token works once: after a failed attempt, ask for a new tick
+      recaptchaRef.current?.reset()
+      setRecaptchaToken("")
     }
   }, [message])
 
@@ -54,7 +60,7 @@ const Register = ({ redirectTo, setCurrentView }: Props) => {
       <h1 className="text-large-semi text-[24px] font-medium mb-6">
         {t("heading")}
       </h1>
-      <form className="w-full flex flex-col" action={formAction}>
+      <form className="w-full flex flex-col" action={formAction} {...formProps}>
         <input type="hidden" name="redirect_to" value={redirectTo} />
         <input type="hidden" name="recaptcha_token" value={recaptchaToken} />
         <div className="flex flex-col w-full gap-y-2">
@@ -96,14 +102,21 @@ const Register = ({ redirectTo, setCurrentView }: Props) => {
             data-testid="password-input"
           />
         </div>
-        <div className="mt-4">
-          <ReCAPTCHA
-            ref={recaptchaRef}
-            sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-            onChange={(token) => setRecaptchaToken(token || "")}
-            onExpired={() => setRecaptchaToken("")}
-          />
-        </div>
+        {/* Shown once the fields are filled, so the tick isn't stale by submit time */}
+        {filled && (
+          <div className="mt-4">
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+              onChange={(token) => setRecaptchaToken(token || "")}
+              // A tick lasts about two minutes: clear it quietly, no red "expired" box
+              onExpired={() => {
+                setRecaptchaToken("")
+                recaptchaRef.current?.reset()
+              }}
+            />
+          </div>
+        )}
         <ErrorMessage error={message !== "SUCCESS" ? message : null} data-testid="register-error" />
         <div>
         <input type="checkbox" required />

@@ -1,5 +1,5 @@
 "use client"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { HiOutlineEnvelope } from "react-icons/hi2"
 import { IoMdArrowForward } from "react-icons/io"
 import LocalizedClientLink from "../localized-client-link"
@@ -27,6 +27,20 @@ const NewsLetterEmail = ({
   const capturedEmailRef = useRef<string | undefined>(undefined)
   const t = useTranslations("Footer.NewsLetter")
   const locale = useLocale()
+
+  // The reCAPTCHA appears once the email looks complete (not on focus), so it
+  // can't be ticked before the form is filled and go stale while the visitor
+  // types. Once shown it stays mounted: removing it would reset the tick.
+  useEffect(() => {
+    if (isValidEmail(email.trim())) setShowRecaptcha(true)
+  }, [email])
+
+  // A tick is valid for about two minutes. When it lapses, clear it quietly
+  // (no red "Verification expired" box); submitting asks for a new tick.
+  const handleExpired = () => {
+    setRecaptchaToken("")
+    recaptchaRef.current?.reset()
+  }
 
   // Attach the email to the visitor's cart as soon as it looks complete, so a
   // cart abandoned before checkout can still be followed up.
@@ -107,7 +121,6 @@ const NewsLetterEmail = ({
                 captureEmail(e.target.value)
               }}
               onBlur={() => captureEmail.flush()}
-              onFocus={() => setShowRecaptcha(true)}
             />
             {showRecaptcha && (
               <div className="mt-3">
@@ -115,7 +128,7 @@ const NewsLetterEmail = ({
                   ref={recaptchaRef}
                   sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
                   onChange={(token) => setRecaptchaToken(token || "")}
-                  onExpired={() => setRecaptchaToken("")}
+                  onExpired={handleExpired}
                 />
               </div>
             )}
@@ -169,7 +182,6 @@ const NewsLetterEmail = ({
                 captureEmail(e.target.value)
               }}
               onBlur={() => captureEmail.flush()}
-              onFocus={() => setShowRecaptcha(true)}
             />
             {/* Arrow Button */}
             {!sending && (
@@ -196,7 +208,7 @@ const NewsLetterEmail = ({
                 ref={recaptchaRef}
                 sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
                 onChange={(token) => setRecaptchaToken(token || "")}
-                onExpired={() => setRecaptchaToken("")}
+                onExpired={handleExpired}
               />
             </div>
           )}

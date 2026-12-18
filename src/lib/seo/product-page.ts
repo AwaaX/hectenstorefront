@@ -22,6 +22,7 @@ import { resolveLocalizedHandle } from "@lib/util/localized-handle"
 import { buildHreflangAlternates } from "@lib/util/metadata"
 import { getBreadcrumbCategories } from "@lib/util/product"
 import { stripHtml, toMetaDescription, toOgLocale } from "@lib/util/meta-description"
+import { variantQuery } from "@lib/util/variant-params"
 
 type ProductRouteParams = { locale: string; handle: string }
 
@@ -292,7 +293,11 @@ export async function generateProductJsonLd({
           productGroupID: groupSku,
           ...(variesBy.length && { variesBy }),
           hasVariant: variants.map((variant) => {
-            const url = `${currentUrl}?v_id=${variant.id}`
+            // Readable variant URL, as product cards link to (?couleur=noir&modele=…)
+            const query = variantQuery(product, variant.id)
+            const url = query
+              ? `${currentUrl}?${new URLSearchParams(query).toString()}`
+              : `${currentUrl}?v_id=${variant.id}`
             const values = (variant.options ?? [])
               .map((o) => o.value)
               .filter(Boolean)

@@ -33,6 +33,8 @@ export const PRODUCT_CARD_FIELDS = [
   "options.values.id",
   "options.values.value",
   "variants.options.value",
+  // Lets a filtered listing show the matching variant (e.g. Couleur: Noir)
+  "variants.options.option_id",
   "variants.thumbnail",
   "variants.images.url",
   // Second gallery image, shown when the card is hovered

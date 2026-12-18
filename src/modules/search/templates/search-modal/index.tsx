@@ -9,6 +9,7 @@ import Hits from "@modules/search/components/hits"
 import SearchBox from "@modules/search/components/search-box"
 import { useEffect, useRef } from "react"
 import { SEARCH_INDEX_NAME, searchClient } from "@lib/config"
+import LocaleSearchConfig from "@modules/search/components/locale-search-config"
 
 export default function SearchModal() {
   const router = useRouter()
@@ -63,6 +64,7 @@ export default function SearchModal() {
             indexName={SEARCH_INDEX_NAME}
             searchClient={searchClient}
           >
+            <LocaleSearchConfig />
             <div
               className="flex absolute flex-col h-fit w-full sm:w-fit"
               data-testid="search-modal-container"

@@ -18,6 +18,8 @@ type ProductGridCardProps = {
   type: "grid" | "list"
   /** Variant the wishlist toggle acts on; defaults to the product's default variant */
   wishlistVariantId?: string
+  /** Option values selected in the listing's filters */
+  filterValues?: string[]
 }
 
 /**
@@ -28,6 +30,7 @@ const ProductGridCard = ({
   data,
   type,
   wishlistVariantId,
+  filterValues,
 }: ProductGridCardProps) => {
   const t = useTranslations("Product.Preview")
   const locale = useLocale()
@@ -51,7 +54,7 @@ const ProductGridCard = ({
 
   // Grid cards use the shared Hecten product card (grey tile, colour swatches)
   if (type === "grid") {
-    return <ProductCard product={data} wishlistVariantId={wishlistVariantId} />
+    return <ProductCard product={data} wishlistVariantId={wishlistVariantId} filterValues={filterValues} />
   }
 
   return (

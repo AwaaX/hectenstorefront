@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
+import { getSiteBrandInformation } from "@lib/data/information"
 
 const PILLARS = ["unique", "simple", "modern"] as const
 
@@ -8,19 +9,23 @@ const PILLARS = ["unique", "simple", "modern"] as const
  * pillars) beside the black "History is created" panel. Stacks on phones.
  */
 const StayFocusSection = async () => {
-  const t = await getTranslations("HomePage.StayFocus")
+  const [t, siteBrandInfo] = await Promise.all([
+    getTranslations("HomePage.StayFocus"),
+    getSiteBrandInformation(),
+  ])
 
   return (
     <section className="content-container mb-[10px] grid lg:grid-cols-[1fr_374px] font-[system-ui] text-black text-center">
       <div className="flex flex-col items-center px-5 py-[30px] lg:py-5">
         <div className="flex items-center justify-center h-[150px]">
+          {/* The brand icon set in the admin, else the bundled Hecten icon */}
           <Image
-            src="/hecten-icon.svg"
+            src={siteBrandInfo?.icon || "/hecten-icon.svg"}
             alt=""
             width={157}
             height={109}
             unoptimized
-            className="w-[100px] h-auto"
+            className="w-[100px] h-auto max-h-[100px] object-contain"
           />
         </div>
         <h2 className="mt-[10px] mb-[15px] text-[24px] leading-[36px] font-semibold">

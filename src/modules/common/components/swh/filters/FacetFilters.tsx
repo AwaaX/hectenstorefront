@@ -44,9 +44,13 @@ const FacetFilters = ({ facets }: { facets: StoreFacet[] }) => {
         : [...current, item.handle]
       setSelection((s) => ({ ...s, [facet.handle]: next }))
 
+      // The URL names filters and choices in the shop's language (?colour=white)
+      const key = facet.param ?? facet.handle
+      const names = next.map((h) => facet.items.find((i) => i.handle === h)?.param ?? h)
       const params = new URLSearchParams(searchParams)
-      if (next.length) params.set(facet.handle, next.join(","))
-      else params.delete(facet.handle)
+      params.delete(facet.handle)
+      if (next.length) params.set(key, names.join(","))
+      else params.delete(key)
       params.set("page", "1")
       startTransition(() => {
         router.push(`${pathname}?${params.toString()}`, { scroll: false })

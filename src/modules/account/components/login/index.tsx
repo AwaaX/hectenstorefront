@@ -8,6 +8,7 @@ import Input from "@modules/common/components/input"
 import { useActionState, useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import ReCAPTCHA from "react-google-recaptcha"
+import { useFilledForm } from "@lib/hooks/use-filled-form"
 
 type Props = {
   redirectTo: string
@@ -19,6 +20,7 @@ const Login = ({ redirectTo, setCurrentView }: Props) => {
   const t = useTranslations("Account.Login")
   const recaptchaRef = useRef<ReCAPTCHA>(null)
   const [recaptchaToken, setRecaptchaToken] = useState("")
+  const { filled, formProps } = useFilledForm()
 
   useEffect(() => {
     if (message) {
@@ -32,7 +34,7 @@ const Login = ({ redirectTo, setCurrentView }: Props) => {
       <h1 className="text-large-semi text-[24px] font-medium mb-6">
         {t("heading")}
       </h1>
-      <form className="w-full" action={formAction}>
+      <form className="w-full" action={formAction} {...formProps}>
         <input type="hidden" name="redirect_to" value={redirectTo} />
         <input type="hidden" name="recaptcha_token" value={recaptchaToken} />
         <div className="flex flex-col w-full gap-y-2">
@@ -54,14 +56,21 @@ const Login = ({ redirectTo, setCurrentView }: Props) => {
             data-testid="password-input"
           />
         </div>
-        <div className="mt-4">
-          <ReCAPTCHA
-            ref={recaptchaRef}
-            sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-            onChange={(token) => setRecaptchaToken(token || "")}
-            onExpired={() => setRecaptchaToken("")}
-          />
-        </div>
+        {/* Shown once the fields are filled, so the tick isn't stale by submit time */}
+        {filled && (
+          <div className="mt-4">
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+              onChange={(token) => setRecaptchaToken(token || "")}
+              // A tick lasts about two minutes: clear it quietly, no red "expired" box
+              onExpired={() => {
+                setRecaptchaToken("")
+                recaptchaRef.current?.reset()
+              }}
+            />
+          </div>
+        )}
         <ErrorMessage error={message} data-testid="login-error-message" />
         <SubmitButton data-testid="sign-in-button" className="w-full mt-6">
           {t("submit")}

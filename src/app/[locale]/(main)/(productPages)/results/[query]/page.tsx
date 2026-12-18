@@ -60,7 +60,7 @@ export default async function SearchResults(props: Params) {
   const { sortBy, page } = searchParams
   const countryCode = extractCountryCode(params.locale)
 
-  const hits = await search(query)
+  const hits = await search(query, params.locale)
 
   const ids = hits
     .map((h) => h.objectID || h.id)

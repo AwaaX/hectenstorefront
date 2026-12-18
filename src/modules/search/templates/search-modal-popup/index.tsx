@@ -9,6 +9,7 @@ import Hits from "@modules/search/components/hits"
 import SearchBox from "@modules/search/components/search-box"
 import { useEffect, useRef } from "react"
 import { SEARCH_INDEX_NAME, searchClient } from "@lib/config"
+import LocaleSearchConfig from "@modules/search/components/locale-search-config"
 
 export default function SearchModalPopup() {
   const { isOpen, close } = useSearchModal()
@@ -53,6 +54,7 @@ export default function SearchModalPopup() {
             indexName={SEARCH_INDEX_NAME}
             searchClient={searchClient}
           >
+            <LocaleSearchConfig />
             <div className="flex flex-col bg-white rounded-lg shadow-2xl overflow-hidden border border-gray-100">
               {/* Search Input Section */}
               <div className="flex items-center gap-x-3 px-4 md:px-6 py-5 border-b border-gray-100 bg-gray-50">

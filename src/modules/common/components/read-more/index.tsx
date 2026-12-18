@@ -1,12 +1,14 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
 
 type ReadMoreProps = {
   children: React.ReactNode
   /** Number of words shown while collapsed */
   words?: number
+  /** Words shown while collapsed on phones (under 768px); defaults to `words` */
+  wordsMobile?: number
   className?: string
   buttonClassName?: string
 }
@@ -95,11 +97,23 @@ const truncateNode = (
 const ReadMore = ({
   children,
   words = 50,
+  wordsMobile,
   className,
   buttonClassName = "underline font-medium mb-8 text-[16px]",
 }: ReadMoreProps) => {
   const t = useTranslations("Common.ReadMore")
   const [expanded, setExpanded] = useState(false)
+  const [limit, setLimit] = useState(words)
+
+  // Shorter preview on phones. The server renders `words`; phones switch after mount.
+  useEffect(() => {
+    if (!wordsMobile) return setLimit(words)
+    const query = window.matchMedia("(max-width: 767px)")
+    const apply = () => setLimit(query.matches ? wordsMobile : words)
+    apply()
+    query.addEventListener("change", apply)
+    return () => query.removeEventListener("change", apply)
+  }, [words, wordsMobile])
 
   const toggle = (
     <button
@@ -113,7 +127,7 @@ const ReadMore = ({
   )
 
   const { node: preview, truncated } = truncateNode(children, {
-    left: words,
+    left: limit,
     suffix: <>… {toggle}</>,
     placed: false,
   })

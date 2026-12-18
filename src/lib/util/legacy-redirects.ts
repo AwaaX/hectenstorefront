@@ -65,6 +65,16 @@ export function resolveLegacyMediaRedirect(pathname: string): string | null {
     return null
   }
 
-  const file = pathname.slice(pathname.lastIndexOf("/") + 1)
-  return file ? `${LEGACY_MEDIA_CDN}/${file}` : null
+  let file = pathname.slice(pathname.lastIndexOf("/") + 1)
+  if (!file) {
+    return null
+  }
+
+  // WordPress serves derived copies; the CDN only has the original upload:
+  //   "<name>.png.webp"      (WebP converter copy)  -> "<name>.png"
+  //   "<name>-1000x1333.png" (resized thumbnail)    -> "<name>.png"
+  file = file.replace(/(\.(?:jpe?g|png|gif))\.webp$/i, "$1")
+  file = file.replace(/-\d+x\d+(\.[a-z0-9]+)$/i, "$1")
+
+  return `${LEGACY_MEDIA_CDN}/${file}`
 }

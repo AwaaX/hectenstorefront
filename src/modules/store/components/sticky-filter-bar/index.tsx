@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import * as Icon from "@phosphor-icons/react/dist/ssr"
 import clsx from "clsx"
+import { useTranslations } from "next-intl"
 
 interface StickyFilterBarProps {
   onSortClick: () => void
@@ -32,8 +33,9 @@ const StickyFilterBar: React.FC<StickyFilterBarProps> = ({
   sortLabel,
   filterButtonClassName,
   sortMenu,
-  sortTitle = "Sort",
+  sortTitle,
 }) => {
+  const t = useTranslations("Store")
   const [menuOpen, setMenuOpen] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
 
@@ -70,13 +72,13 @@ const StickyFilterBar: React.FC<StickyFilterBarProps> = ({
                 "flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors duration-200",
                 menuOpen ? "border-black bg-gray-50" : "border-line hover:bg-gray-50"
               )}
-              aria-label={sortTitle}
+              aria-label={sortTitle ?? t("sort")}
               aria-haspopup={sortMenu ? "menu" : "dialog"}
               aria-expanded={sortMenu ? menuOpen : undefined}
             >
               <Icon.FunnelSimple size={18} weight="bold" />
               <span className="text-sm font-medium">
-                {sortLabel && sortMenu ? sortLabel : "Sort"}
+                {sortLabel && sortMenu ? sortLabel : t("sort")}
               </span>
               {sortMenu && (
                 <Icon.CaretDown
@@ -89,7 +91,7 @@ const StickyFilterBar: React.FC<StickyFilterBarProps> = ({
             {sortMenu && menuOpen && (
               <div
                 role="menu"
-                aria-label={sortTitle}
+                aria-label={sortTitle ?? t("sort")}
                 // Choosing an option closes the menu.
                 onClick={() => setMenuOpen(false)}
                 className="absolute left-0 top-full z-30 mt-2 min-w-[240px] rounded-lg border border-line bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
@@ -110,10 +112,10 @@ const StickyFilterBar: React.FC<StickyFilterBarProps> = ({
                 ? "border-black bg-black text-white hover:bg-gray-800"
                 : "border-line hover:bg-gray-50"
             )}
-            aria-label="Filter products"
+            aria-label={t("filters")}
           >
             <Icon.SlidersHorizontal size={18} weight="bold" />
-            <span className="text-sm font-medium">Filter</span>
+            <span className="text-sm font-medium">{t("filters")}</span>
             {activeFiltersCount > 0 && (
               <span className="ml-1 flex items-center justify-center w-5 h-5 text-xs font-semibold rounded-full bg-white text-black">
                 {activeFiltersCount}

@@ -1,5 +1,6 @@
 import { listProducts, listProductsWithSort } from "@lib/data/products"
 import { getFacets } from "@lib/data/facets"
+import { toHandles, withParams } from "@lib/util/facet-params"
 import { getLocale } from "@lib/data/locale-actions"
 import { extractCountryCode } from "@lib/util/locale"
 import { sortProducts } from "@lib/util/sort-products"
@@ -71,12 +72,23 @@ export default async function PaginatedProducts({
   // Filters, counts and the page's product ids come from the facet module
   // (GET /store/facets); the cards from /store/products by id, so prices stay
   // Medusa's own. Price sorting orders the page in hand, as before.
+  // Filter URLs are in the shop's language (?colour=white); the facet module
+  // wants its own handles (?couleur=blanc). The listing's unfiltered facets
+  // (cached) give the names to translate them back.
+  const NOT_FILTERS = new Set(["page", "sortBy", "q", "query"])
+  const hasFilters = Object.keys(filterParams ?? {}).some((k) => !NOT_FILTERS.has(k))
+  const baseFacets = hasFilters
+    ? await getFacets({ categoryId, collectionId, productIds: productsIds, limit: 1, offset: 0 })
+    : null
+  const facetParams =
+    filterParams && baseFacets ? toHandles(filterParams, baseFacets.facets) : filterParams
+
   const [facetsResponse, categories] = await Promise.all([
     getFacets({
       categoryId,
       collectionId,
       productIds: productsIds,
-      filterParams,
+      filterParams: facetParams,
       order: "-created_at",
       limit: PRODUCT_LIMIT,
       offset: (Math.max(page, 1) - 1) * PRODUCT_LIMIT,
@@ -169,7 +181,7 @@ export default async function PaginatedProducts({
         totalProducts={count}
         productsPerPage={PRODUCT_LIMIT}
         productOptions={productOptions}
-        facets={facetsResponse?.facets ?? null}
+        facets={facetsResponse ? withParams(facetsResponse.facets) : null}
         categories={categories}
         currentCategoryHandle={categoryHandle}
         currentCategoryId={categoryId}

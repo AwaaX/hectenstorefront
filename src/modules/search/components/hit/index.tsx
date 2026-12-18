@@ -17,7 +17,9 @@ export type ProductHit = {
   variants: HttpTypes.StoreProductVariant[]
   collection_handle: string | null
   collection_id: string | null
-  locales:{ [key: string]: { title: string; handle: string } }
+  locales: {
+    [key: string]: { title: string; handle: string; description?: string | null }
+  }
 }
 
 type HitProps = {

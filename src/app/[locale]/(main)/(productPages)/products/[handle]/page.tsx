@@ -13,13 +13,15 @@ import { getProductStaticParams } from "@lib/static-params"
 import { extractCountryCode } from "@lib/util/locale"
 import { resolveLocalizedHandle } from "@lib/util/localized-handle"
 import { getBreadcrumbCategories } from "@lib/util/product"
+import { variantFromQuery } from "@lib/util/variant-params"
 import JsonLd from "@modules/common/components/json-ld"
 import { BreadcrumbsNavigation } from "@modules/common/components/swh/navigation"
 import ProductTemplate from "@modules/products/templates"
 
 type Props = {
   params: Promise<{ locale: string; handle: string }>
-  searchParams: Promise<{ v_id?: string }>
+  // ?v_id=variant_… (old links, feeds) or readable options: ?couleur=noir
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 export function generateStaticParams() {
@@ -32,7 +34,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProductPage(props: Props) {
   const { locale, handle } = await props.params
-  const { v_id: selectedVariantId } = await props.searchParams
+  const searchParams = await props.searchParams
+  const vId = Array.isArray(searchParams.v_id) ? searchParams.v_id[0] : searchParams.v_id
   const countryCode = extractCountryCode(locale)
 
   const [data, translations] = await Promise.all([
@@ -60,13 +63,21 @@ export default async function ProductPage(props: Props) {
       href: {
         pathname: "/products/[handle]",
         params: { handle: localizedHandle },
-        query: selectedVariantId ? { v_id: selectedVariantId } : undefined,
+        // Keep the chosen variant (?couleur=noir or ?v_id=…) across the redirect
+        query: Object.keys(searchParams).length
+          ? Object.fromEntries(
+              Object.entries(searchParams).flatMap(([k, v]) =>
+                v === undefined ? [] : [[k, Array.isArray(v) ? v[0] : v]]
+              )
+            )
+          : undefined,
       },
       locale,
     })
   }
 
   const { product, region } = data
+  const selectedVariantId = vId || variantFromQuery(product, searchParams)?.id
   const jsonLd = await generateProductJsonLd({
     product,
     region,

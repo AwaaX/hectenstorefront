@@ -173,3 +173,27 @@ export function getLocaleVariations(locale: string): string[] {
     `${country.toUpperCase()}`, // GB (country code only)
   ]
 }
+
+/**
+ * Meilisearch fields a search may match on for a storefront locale.
+ * The base product fields (title, subtitle, categories, tags) are French, so
+ * fr-FR searches them plus its own translation; every other locale searches
+ * only its own translation, so e.g. an English title never matches on the
+ * French site. Descriptions are left out: they are raw HTML whose image URLs
+ * carry French file names, which would match French words on every locale.
+ * Passed to Meilisearch as `attributesToSearchOn`.
+ */
+export function searchAttributesFor(locale: string): string[] {
+  const loc = normalizeLocaleToApi(locale)
+  if (loc === "fr-FR") {
+    return [
+      "title",
+      "locales.fr-FR.title",
+      "subtitle",
+      "locales.fr-FR.subtitle",
+      "categories.name",
+      "tags.value",
+    ]
+  }
+  return [`locales.${loc}.title`, `locales.${loc}.subtitle`]
+}

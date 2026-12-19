@@ -24,6 +24,29 @@ function readGeoSuggestionCookie(): GeoSuggestion | null {
   }
 }
 
+/**
+ * The current page's hreflang alternate for `locale`, as a same-origin path.
+ * Products and categories have per-locale handles, so this is the only exact
+ * counterpart URL; the cookie's path only translates the route segments.
+ */
+function getAlternatePath(locale: string): string | null {
+  const target = locale.toLowerCase()
+  const link = Array.from(
+    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')
+  ).find((el) => el.hreflang.toLowerCase() === target)
+
+  if (!link?.href) {
+    return null
+  }
+
+  try {
+    const url = new URL(link.href, window.location.origin)
+    return `${url.pathname}${window.location.search}`
+  } catch {
+    return null
+  }
+}
+
 function clearGeoSuggestionCookie() {
   document.cookie = `${GEO_SUGGESTION_COOKIE}=; path=/; max-age=0`
 }
@@ -48,7 +71,7 @@ function GeoLocalePrompt() {
 
   const confirm = () => {
     clearGeoSuggestionCookie()
-    window.location.href = suggestion.path
+    window.location.href = getAlternatePath(suggestion.locale) ?? suggestion.path
   }
 
   let countryName = suggestion.country

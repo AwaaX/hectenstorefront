@@ -564,17 +564,38 @@ async function getGeoSuggestion(
     return null
   }
 
-  const pathSegments = request.nextUrl.pathname.split("/").filter(Boolean)
-  // Drop the current locale prefix (first segment) to get the rest of the path
-  pathSegments.shift()
-  const remainingPath = pathSegments.length > 0 ? `/${pathSegments.join("/")}` : ""
   const search = request.nextUrl.search || ""
 
   return {
     locale: geoLocale,
     country: storefrontCountryCode.toUpperCase(),
-    path: `/${geoLocale}${remainingPath}${search}`,
+    path: `${translatePathnameToLocale(
+      request.nextUrl.pathname,
+      currentLocale,
+      geoLocale.toLowerCase()
+    )}${search}`,
   }
+}
+
+/**
+ * Maps a pathname from one locale to another, translating localized route
+ * segments (/sv-se/produkter/x → /fr-fr/produits/x). Dynamic values such as
+ * product handles are kept as-is: product pages resolve any locale's handle
+ * and redirect to their own one.
+ */
+function translatePathnameToLocale(
+  pathname: string,
+  fromLocale: string,
+  toLocale: string
+): string {
+  const internal = rewriteLocalizedPathname(pathname, fromLocale)
+  const parts = internal.split("/").filter(Boolean)
+  if (parts[0]?.toLowerCase() === fromLocale.toLowerCase()) {
+    parts.shift()
+  }
+  const targetInternal = `/${[toLocale, ...parts].join("/")}`
+
+  return getLocalizedRedirectPathname(targetInternal, toLocale) ?? targetInternal
 }
 
 // ============================================================================

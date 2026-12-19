@@ -22,6 +22,7 @@ export const getFacets = async ({
   order = "-created_at",
   limit,
   offset,
+  locale,
 }: {
   categoryId?: string
   collectionId?: string
@@ -30,6 +31,8 @@ export const getFacets = async ({
   order?: "created_at" | "-created_at" | "title" | "-title"
   limit: number
   offset: number
+  /** Filter names and labels in this locale instead of the request's. */
+  locale?: string
 }): Promise<StoreFacetsResponse | null> => {
   const query: Record<string, string | number | string[]> = { order, limit, offset }
   if (categoryId) query.category_id = categoryId
@@ -45,6 +48,7 @@ export const getFacets = async ({
     return await sdk.client.fetch<StoreFacetsResponse>("/store/facets", {
       method: "GET",
       query,
+      ...(locale && { headers: { "x-medusa-locale": locale } }),
       next: { revalidate: 60 },
     })
   } catch (error) {

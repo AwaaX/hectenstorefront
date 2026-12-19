@@ -29,7 +29,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  return generateCategoryMetadata(await props.params)
+  return generateCategoryMetadata(await props.params, await props.searchParams)
 }
 
 export default async function CategoryPage(props: Props) {

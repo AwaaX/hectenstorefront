@@ -10,6 +10,10 @@ import type { ExtendedProductCategory } from "@lib/data/categories"
 import { getSeoFields } from "@lib/data/seo"
 import { TITLE_SUFFIX } from "@lib/seo/product-page"
 import { indexableRobots } from "@lib/seo/noindex"
+import {
+  classifyListingFilters,
+  colorQueryForLocale,
+} from "@lib/seo/listing-filters"
 import { getSiteUrl } from "@lib/util/env"
 import { stripHtml, toMetaDescription, toOgLocale } from "@lib/util/meta-description"
 import {
@@ -29,10 +33,11 @@ const categoryIntro = (category: ExtendedProductCategory) =>
 export const getCategoryHandle = (segments: string[]) =>
   segments.at(-1) as string
 
-export async function generateCategoryMetadata({
-  category: segments,
-  locale,
-}: CategoryRouteParams): Promise<Metadata> {
+export async function generateCategoryMetadata(
+  { category: segments, locale }: CategoryRouteParams,
+  /** The page's query: filters decide whether it may be indexed. */
+  query: Record<string, string | string[] | undefined> = {}
+): Promise<Metadata> {
   try {
     const handle = getCategoryHandle(segments)
     const [category, ...segmentTranslations] = await Promise.all([
@@ -44,7 +49,15 @@ export async function generateCategoryMetadata({
       notFound()
     }
 
-    const alternates = await buildHreflangAlternates((targetLocale) => {
+    // Only a single-colour filter may be indexed (see listing-filters)
+    const filters = await classifyListingFilters({
+      categoryId: category.id,
+      query,
+      locale,
+    })
+    const color = filters.kind === "color" ? filters : null
+
+    const alternates = await buildHreflangAlternates(async (targetLocale) => {
       const localizedSegments = segmentTranslations.map((translations) => {
         if (!translations) return null
         return resolveLocalizedHandle({
@@ -56,21 +69,40 @@ export async function generateCategoryMetadata({
 
       if (localizedSegments.some((s) => s === null)) return null
 
-      return `/${targetLocale.toLowerCase()}/${localizedSegments.join("/")}`
+      const path = `/${targetLocale.toLowerCase()}/${localizedSegments.join("/")}`
+      if (!color) return path
+      // The same colour page in that locale: its filter names are translated
+      const colorQuery = await colorQueryForLocale({
+        categoryId: category.id,
+        itemHandle: color.itemHandle,
+        locale: targetLocale.toLowerCase(),
+      })
+      return colorQuery ? `${path}${colorQuery}` : null
     }, locale)
 
     // hecten.com's own title / description (SEO module), else generated from
     // the category's intro text. Category descriptions are long HTML articles.
     const seo = await getSeoFields("product_category", category.id, locale)
     // Default "<name> - Hecten", as Rank Math generated on hecten.com
-    const title = seo.meta_title || `${category.name}${TITLE_SUFFIX}`
-    const description =
+    const baseTitle = seo.meta_title || `${category.name}${TITLE_SUFFIX}`
+    const baseDescription =
       seo.meta_description ||
       toMetaDescription(
         stripHtml(categoryIntro(category)) ||
           stripHtml(category.description) ||
           category.name
       )
+    // A colour page has its own title and description, so it isn't a
+    // duplicate of the plain category: "Sapins de Noël – Blanc - Hecten"
+    const title = color
+      ? `${category.name} – ${color.label}${TITLE_SUFFIX}`
+      : baseTitle
+    const description = color
+      ? toMetaDescription(`${category.name} – ${color.label}. ${baseDescription}`)
+      : baseDescription
+    const pageUrl = color
+      ? `${getSiteUrl()}/${locale.toLowerCase()}/${segments.join("/")}?${new URLSearchParams({ [color.param]: color.value })}`
+      : `${getSiteUrl()}/${locale.toLowerCase()}/${segments.join("/")}`
 
     const image = category.product_category_image?.[0]?.url
     // Real dimensions unknown: none claimed
@@ -82,14 +114,18 @@ export async function generateCategoryMetadata({
     return {
       title,
       description,
-      ...indexableRobots(),
+      // Other filtered views: kept out of the index, their links still followed,
+      // canonical to the plain category
+      ...(filters.kind === "other"
+        ? { robots: { index: false, follow: true } }
+        : indexableRobots()),
       alternates,
       openGraph: {
         type: "website",
         siteName: "Hecten",
         locale: toOgLocale(locale),
         alternateLocale: ogLocales,
-        url: `${getSiteUrl()}/${locale.toLowerCase()}/${segments.join("/")}`,
+        url: pageUrl,
         title,
         description,
         images,

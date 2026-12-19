@@ -17,6 +17,12 @@ const PRIVATE_ROUTES = [
   "/results/[query]",
 ] as const
 
+/**
+ * Ad and campaign tracking parameters: the same page again under endless URLs.
+ * Pages already name their clean URL as canonical; this saves crawl budget.
+ */
+const TRACKING_PARAMS = ["utm_", "gclid=", "fbclid="] as const
+
 const disallowedPaths = () => {
   const paths = new Set<string>()
   for (const route of PRIVATE_ROUTES) {
@@ -55,12 +61,28 @@ export async function GET(request: NextRequest) {
   const protocol = request.headers.get("x-forwarded-proto") ?? "https"
   const sitemapUrl = `${protocol}://${host}/sitemap_index.xml`
 
-  const content = `User-agent: *
+  // Google's shopping and ads crawlers get their own group, as on hecten.com
+  // (AdsBot ignores "*" anyway). A named group replaces "*" for that bot.
+  const content = `User-agent: Storebot-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: *
 Allow: /
 ${disallowedPaths()
   .map((path) => `Disallow: ${path}`)
   .join("\n")}
 Disallow: /*?*sortBy=
+${TRACKING_PARAMS.flatMap((param) => [
+  `Disallow: /*?${param}`,
+  `Disallow: /*&${param}`,
+]).join("\n")}
+
 Sitemap: ${sitemapUrl}
 `
 

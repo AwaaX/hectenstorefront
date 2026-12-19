@@ -56,17 +56,21 @@ export default function Reveal({
   }, [])
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? "none" : OFFSET[animation],
-        transition: `opacity ${duration}ms ease, transform ${duration}ms ease`,
-        willChange: shown ? undefined : "opacity, transform",
-      }}
-    >
-      {children}
+    // The observed wrapper never moves: observing the shifted element itself
+    // failed when the shift pushed it outside a clipping parent (overflow
+    // hidden), e.g. the women card's button, which then never appeared.
+    <div ref={ref} className={className}>
+      <div
+        className={className ? "h-full" : undefined}
+        style={{
+          opacity: shown ? 1 : 0,
+          transform: shown ? "none" : OFFSET[animation],
+          transition: `opacity ${duration}ms ease, transform ${duration}ms ease`,
+          willChange: shown ? undefined : "opacity, transform",
+        }}
+      >
+        {children}
+      </div>
     </div>
   )
 }

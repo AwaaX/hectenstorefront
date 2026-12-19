@@ -28,9 +28,12 @@ import { buttonVariants } from "@modules/common/components/button"
 const CartDropdown = ({
   cart: cartState,
   shippingOptions = [],
+  currencyCode = "eur",
 }: {
   cart?: (HttpTypes.StoreCart & { promotions?: HttpTypes.StorePromotion[] }) | null
   shippingOptions?: HttpTypes.StoreCartShippingOption[]
+  /** The cart's currency, or the current region's while there is no cart */
+  currencyCode?: string
 }) => {
   const [updatingItemId, setUpdatingItemId] = useState<string | null>(null)
   const [isRefreshing, startRefreshTransition] = useTransition()
@@ -242,7 +245,7 @@ const CartDropdown = ({
               {convertToLocale({
                 locale,
                 amount: headerTotal,
-                currency_code: cartState?.currency_code ?? "eur",
+                currency_code: cartState?.currency_code ?? currencyCode,
               })}
             </span>
             {/* Badge sits in the flow, tucked under the icon's right edge */}

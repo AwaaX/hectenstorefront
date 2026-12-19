@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { buttonVariants } from "@modules/common/components/button"
 
 const REFRESH_INTERVAL_MS = 60_000
 
@@ -23,7 +24,7 @@ export default function RefreshButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.location.reload()}
-      className="contrast-btn text-[15px] px-8"
+      className={buttonVariants({ size: "large", className: "px-10" })}
     >
       {label}
     </button>

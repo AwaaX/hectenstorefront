@@ -32,8 +32,8 @@ export default function ExpectedBack({ label, iso, locale }: ExpectedBackProps) 
   }, [iso, locale])
 
   return (
-    <p className="mx-auto mt-8 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-gray-400 px-6 py-2 text-[15px]">
-      <FaRegClock className="text-base text-christmas" aria-hidden="true" />
+    <p className="mx-auto mt-8 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-[6px] border border-[#ccc] bg-white px-6 py-2 text-[15px]">
+      <FaRegClock className="text-base text-[#ef7a4c]" aria-hidden="true" />
       <span>{label}</span>
       <time dateTime={iso} className="font-medium" suppressHydrationWarning>
         {text}

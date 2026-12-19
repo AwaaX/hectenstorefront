@@ -14,9 +14,12 @@ export interface ExtendedProductCategory
   extends HttpTypes.StoreProductCategory {
   product_category_image?: Array<{ url: string }>
   custom_translation?: CustomTranslation
-  category_brief?:{
-    brief:string
+  category_brief?: {
+    brief: string
   }
+  /** The brief translated for the request's locale (set by the backend's
+   * custom-translation projection); category_brief.brief is the untranslated one. */
+  brief?: string | null
 }
 export const listCategories = async (query?: Record<string, any>) => {
   const limit = query?.limit || 100

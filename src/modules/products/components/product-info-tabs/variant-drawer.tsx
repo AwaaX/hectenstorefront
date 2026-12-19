@@ -51,6 +51,7 @@ export default function VariantDrawer({
 }) {
   const t = useTranslations("Product.Actions")
   const tCard = useTranslations("Product.Card")
+  const tPrice = useTranslations("Common.Price")
   const locale = useLocale()
   const countryCode = extractCountryCode(useParams().locale as string)
   const selected = useSelectedOptions()
@@ -85,12 +86,17 @@ export default function VariantDrawer({
       !!variant.allow_backorder ||
       (variant.inventory_quantity ?? 0) > 0)
 
-  const { cheapestPrice, variantPrice } = getProductPrice({
+  const { cheapestPrice, highestPrice, variantPrice } = getProductPrice({
     product,
     variantId: variant?.id,
     locale,
   })
   const price = variantPrice ?? cheapestPrice
+  const startingAt =
+    !variantPrice &&
+    !!highestPrice &&
+    !!cheapestPrice &&
+    highestPrice.calculated_price_number > cheapestPrice.calculated_price_number
   const image = variant?.thumbnail || variant?.images?.[0]?.url || product.thumbnail
 
   // Start from the main form's quantity each time the panel opens
@@ -174,6 +180,7 @@ export default function VariantDrawer({
               <p className="text-[15px] leading-[22px] text-[#111]">{product.title}</p>
               {price && (
                 <p className="mt-1 text-[15px] leading-[22px] font-semibold text-[#111]">
+                  {startingAt && `${tPrice("from")} `}
                   {price.calculated_price}
                 </p>
               )}

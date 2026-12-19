@@ -24,7 +24,7 @@ type CategoryRouteParams = { locale: string; category: string[] }
 
 /** The category's short intro (translated brief, else the brief module's). */
 const categoryIntro = (category: ExtendedProductCategory) =>
-  (category as { brief?: string | null }).brief || category.category_brief?.brief || ""
+  category.brief || category.category_brief?.brief || ""
 
 export const getCategoryHandle = (segments: string[]) =>
   segments.at(-1) as string

@@ -245,7 +245,13 @@ export default function ProductCard({
 }) {
   const t = useTranslations("Product.Card")
   const locale = useLocale()
-  const { cheapestPrice } = getProductPrice({ product, locale })
+  const tPrice = useTranslations("Common.Price")
+  const { cheapestPrice, highestPrice } = getProductPrice({ product, locale })
+  // As on hecten.com: "Starting at" when the variants are not all the same price
+  const startingAt =
+    !!highestPrice &&
+    !!cheapestPrice &&
+    highestPrice.calculated_price_number > cheapestPrice.calculated_price_number
   // The backend's swatches once loaded (null: none on this card); until then,
   // or without the swatch module, swatches drawn from the variant images
   const cardOption = useCardSwatches(product.id)
@@ -332,6 +338,7 @@ export default function ProductCard({
       <div className="flex h-[24px] items-center justify-between gap-x-2">
         {cheapestPrice && (
           <p className="min-w-0 truncate text-[15px] leading-[24px]">
+            {startingAt && `${tPrice("from")} `}
             {cheapestPrice.price_type === "sale" && (
               <s className="mr-2 text-[#999]">{cheapestPrice.original_price}</s>
             )}

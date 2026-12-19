@@ -24,6 +24,8 @@ export default function CategoryTemplate({
   filterParams?: Record<string, string | string[] | undefined>
 }) {
   const pageNumber = page ? parseInt(page) : 1
+  // Translated brief for this locale, else the brief module's (French) one
+  const intro = category?.brief || category?.category_brief?.brief
   const sort = sortBy || "created_at"
   // Title and intro sit in the product column, beside the filters sidebar
   const header = (
@@ -33,14 +35,14 @@ export default function CategoryTemplate({
       <h1 className="mb-2 md:mb-6 text-left text-[22px] leading-[30px] md:text-[32px] md:leading-[48px] font-bold text-[#000]">
         {category?.name}
       </h1>
-      {category?.category_brief?.brief && (
+      {intro && (
         <ReadMore
           words={50}
           wordsMobile={22}
           className="category-intro"
           buttonClassName="underline font-medium text-[15px]"
         >
-          {parse(category.category_brief.brief)}
+          {parse(intro)}
         </ReadMore>
       )}
     </>

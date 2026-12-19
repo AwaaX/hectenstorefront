@@ -254,7 +254,7 @@
     "Legal": {
       "customerService": "Customer service",
       "contactUs": "Contact-us",
-      "changeCountry": "Change your country",
+      "changeCountry": "Change country",
       "tagline": "We improve the routines of thousands of men and women",
       "termsOfUse": "Terms of use",
       "privacy": "Privacy policy",
@@ -372,7 +372,7 @@
       "cta": "Go to frontpage"
     },
     "Price": {
-      "from": "From",
+      "from": "Starting at",
       "original": "Original:"
     },
     "Breadcrumbs": {

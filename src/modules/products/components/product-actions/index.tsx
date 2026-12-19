@@ -82,6 +82,7 @@ export default function ProductActions({
   const t = useTranslations("Product.Actions")
   const tCard = useTranslations("Product.Card")
   const g = useTranslations("Product.Guarantees")
+  const tPrice = useTranslations("Common.Price")
   const intlLocale = useLocale()
   const [options, setOptions] = useState<Record<string, string>>({})
   const [isAdding, setIsAdding] = useState(false)
@@ -403,12 +404,19 @@ export default function ProductActions({
     await toggleWishlist(wishlistVariantId, product.id)
   }
 
-  const { cheapestPrice, variantPrice } = getProductPrice({
+  const { cheapestPrice, highestPrice, variantPrice } = getProductPrice({
     product,
     variantId: variant?.id,
     locale: intlLocale,
   })
   const shownPrice = variant ? variantPrice : cheapestPrice
+  // As on hecten.com: "Starting at" while no variant is chosen and the
+  // variants are not all the same price
+  const startingAt =
+    !variant &&
+    !!highestPrice &&
+    !!cheapestPrice &&
+    highestPrice.calculated_price_number > cheapestPrice.calculated_price_number
 
   // Image swatches (as on hecten.com) for an option whose every value has a
   // variant image, e.g. colours; other options keep text buttons.
@@ -457,6 +465,7 @@ export default function ProductActions({
         </h1>
         {shownPrice && (
           <div className="text-[18px] leading-[27px] text-[#ff9a3c] mb-2">
+            {startingAt && `${tPrice("from")} `}
             {shownPrice.price_type === "sale" && (
               <span className="line-through text-[#999] mr-2 text-[18px] leading-[27px]">
                 {shownPrice.original_price}

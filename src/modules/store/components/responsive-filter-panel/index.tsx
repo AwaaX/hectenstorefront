@@ -91,7 +91,7 @@ const ResponsiveFilterPanel: React.FC<ResponsiveFilterPanelProps> = ({
             <Dialog.Panel
               className={`flex flex-col bg-white ${
                 isMobile
-                  ? "w-full max-h-[90vh] rounded-t-2xl shadow-2xl"
+                  ? "w-full max-h-[90dvh] rounded-t-2xl shadow-2xl"
                   : "w-[450px] h-full shadow-xl"
               }`}
             >

@@ -14,6 +14,7 @@ import { SelectedOptionsProvider } from "@modules/products/context/selected-opti
 import { getSiteBrandInformation } from "@lib/data/information"
 import { getProductAttributes, getProductReviews } from "@lib/data/products"
 import { getSwatches } from "@lib/data/swatches"
+import descriptionCss from "@lib/data/hecten-description-css.json"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -89,6 +90,11 @@ const ProductTemplate = async ({
             bar's white background spans the page. */}
         <ProductInfoTabs
           product={product}
+          descriptionCss={
+            (descriptionCss as Record<string, string>)[
+              String((product.metadata as Record<string, unknown> | null)?.sku ?? "")
+            ]
+          }
           attributes={attributes}
           reviewCount={reviewSummary?.count ?? 0}
           rating={
@@ -96,7 +102,7 @@ const ProductTemplate = async ({
               ? { average: reviewSummary.average_rating, count: reviewSummary.count }
               : null
           }
-          reviews={<ProductReviews productId={product.id} inline />}
+          reviews={<ProductReviews key="reviews" productId={product.id} inline />}
         />
       </SelectedOptionsProvider>
 

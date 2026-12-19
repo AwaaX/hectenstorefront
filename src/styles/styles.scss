@@ -502,6 +502,8 @@ a:hover{
   60% { transform: scale(1.35); opacity: 1; }
   100% { transform: scale(1); }
 }
+@import "./wp-blocks.scss";
+
 @keyframes hecten-toast-timer {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
@@ -532,68 +534,11 @@ a:hover{
     font-weight: 600;
   }
 }
-.wp-description .wp-block-uagb-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-}
-/* A container holding other containers is a row of equal columns */
-.wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-}
-.wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) > .wp-block-uagb-container {
-  flex: 0 1 100%;
-}
-/* ...except the outermost one, which stacks the sections */
-.wp-description > .wp-block-uagb-container {
-  flex-direction: column !important;
-  align-items: stretch !important;
-}
-/* Image groups: figures side by side, aligned right */
-.wp-description .wp-block-uagb-container:has(> figure) {
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: nowrap;
-}
-.wp-description .wp-block-image {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin: 0 0 24px;
-}
+/* Block layout: generated hecten.com CSS, see wp-blocks.scss */
 .wp-description .wp-block-image img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  /* Same light grey as the gallery tiles (product shots are transparent) */
   background-color: #f0f0f0;
 }
-.wp-description .wp-block-uagb-advanced-heading {
-  width: 100%;
-}
-.wp-description .uagb-heading-text {
-  margin-top: 0 !important;
-  margin-bottom: 15px !important;
-}
-.wp-description .uagb-desc-text {
-  margin-bottom: 0 !important;
-}
 @media (max-width: 767px) {
-  .wp-description .wp-block-uagb-container:has(> .wp-block-uagb-container) {
-    flex-wrap: wrap;
-  }
-  .wp-description .wp-block-uagb-container:has(> figure) {
-    justify-content: flex-start;
-  }
-  .wp-description .wp-block-image {
-    margin-bottom: 16px;
-  }
   /* hecten.com's smaller mobile type */
   .wp-description {
     & div,

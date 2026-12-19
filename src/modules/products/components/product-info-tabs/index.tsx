@@ -27,12 +27,15 @@ const formatValues = (a: StoreProductAttribute) =>
  */
 export default function ProductInfoTabs({
   product,
+  descriptionCss,
   attributes,
   reviewCount,
   reviews,
   rating,
 }: {
   product: HttpTypes.StoreProduct
+  /** hecten.com per-block Spectra CSS for this description, if any */
+  descriptionCss?: string
   attributes: StoreProductAttribute[]
   reviewCount: number
   /** The reviews block (list + form). */
@@ -56,10 +59,13 @@ export default function ProductInfoTabs({
             id: "tab-description",
             label: t("description"),
             content: (
+              <>
+              {descriptionCss && <style dangerouslySetInnerHTML={{ __html: descriptionCss }} />}
               <div
                 className="wp-description text-[16px] leading-[24px] text-[#494949] [&_h2]:text-[24px] [&_h2]:leading-[36px] [&_h2]:font-semibold [&_h2]:mb-3 [&_h3]:text-[18.72px] [&_h3]:leading-[28.08px] [&_h3]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:mb-[19.45px] [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:mb-[22.65px] [&_ol]:ml-5 [&_ol]:list-decimal [&_ol]:mb-[22.65px] [&_a]:underline"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
+              </>
             ),
           },
         ]

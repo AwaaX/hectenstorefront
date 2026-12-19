@@ -14,6 +14,8 @@ export const contactSupport = async (input: {
   reason?: string
   email: string
   message: string
+  /** Storefront country (e.g. "fr"), shown as a flag in the team's email */
+  countryCode?: string
   recaptchaToken: string
 }): Promise<ContactSupportResult> => {
   try {

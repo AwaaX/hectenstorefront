@@ -12,7 +12,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { Button } from "@modules/common/components/button"
 import { Banner } from '@modules/common/components/swh/utilities';
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { contactSupport } from "@lib/data/contact-support"
 
 type FaqItem = {
@@ -78,6 +78,7 @@ const ContactUs = () => {
     const [successMessage, setSuccessMessage] = useState(false)
     const [stepError, setStepError] = useState('')
     const t = useTranslations("StaticPages.CustomerService")
+    const locale = useLocale()
     const sections = t.raw("faqSections") as FaqSection[]
     const reasonOptions = t.raw("form.reasonOptions") as string[]
 
@@ -135,6 +136,8 @@ const ContactUs = () => {
                 reason: formData.reason || undefined,
                 email: formData.email.trim(),
                 message: formData.message.trim(),
+                // Storefront country, e.g. "fr-fr" → "fr", shown as a flag in the team's email
+                countryCode: locale.split("-")[1] || undefined,
                 recaptchaToken
             })
 

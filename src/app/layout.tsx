@@ -11,10 +11,10 @@ import { isNoIndexEnabled } from "@lib/seo/noindex"
 
 // Stape Custom Loader: serves the Web GTM container from a first-party
 // subdomain so ad blockers don't drop it. Same container as NEXT_PUBLIC_GTM_ID.
-const STAPE_LOADER_ORIGIN = "https://load.bird.thechristmasfabric.com"
-const STAPE_LOADER_SCRIPT = "5tboqsjpct.js"
+const STAPE_LOADER_ORIGIN = "https://load.bird.hecten.com"
+const STAPE_LOADER_SCRIPT = "avcxwilgxq.js"
 const STAPE_LOADER_PARAMS =
-  "3lbn=HQdNLSc8QjYiVzMnPkhJFElRXltVFQFfAAsVCRsDBhEADhEZFRANEB0AXgkcHA%3D%3D"
+  "4glx1=GBxaKz06VSgpPzM8PUBeFUxKSV1PExZeGR0EGAwZVgAeFQ%3D%3D"
 
 // hecten.com's GoAdopt cookie-consent website code
 const GOADOPT_HECTEN_WEBSITE_CODE = "5e2df0f7-2201-4e38-8441-6ae2164c02ed"

@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { pageNumberOf, pageQuery } from "@lib/seo/pagination"
 import { getTranslations } from "next-intl/server"
 import { pathnames } from "@i18n/routing"
 import { buildHreflangAlternates, getLocalizedMetadata } from "@lib/util/metadata"
@@ -28,11 +29,16 @@ const toOgLocale = (locale: string) => {
 }
 
 export async function generateProductsMetadata(
-  currentLocale: string
+  currentLocale: string,
+  query: Record<string, string | string[] | undefined> = {}
 ): Promise<Metadata> {
+  // Unfiltered page 2+ is canonical to itself; filtered views to the plain list
+  const filtered = Object.keys(query).some((k) => k !== "page" && k !== "sortBy")
+  const pagination = filtered ? "" : pageQuery(pageNumberOf(query.page))
+
   const alternates = await buildHreflangAlternates((locale) => {
     const path = getLocalizedProductsPath(locale)
-    return path ? `/${locale.toLowerCase()}${path}` : null
+    return path ? `/${locale.toLowerCase()}${path}${pagination}` : null
   }, currentLocale)
 
   const metadata = await getLocalizedMetadata(
@@ -47,7 +53,7 @@ export async function generateProductsMetadata(
       type: "website",
       siteName: "Hecten",
       locale: toOgLocale(currentLocale),
-      url: getProductsPageUrl(currentLocale),
+      url: `${getProductsPageUrl(currentLocale)}${pagination}`,
       title: metadata.title ?? undefined,
       description: metadata.description ?? undefined,
     },

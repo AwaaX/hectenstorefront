@@ -12,7 +12,7 @@ import {
 import { getProductStaticParams } from "@lib/static-params"
 import { extractCountryCode } from "@lib/util/locale"
 import { resolveLocalizedHandle } from "@lib/util/localized-handle"
-import { getBreadcrumbCategories } from "@lib/util/product"
+import { getLocalizedBreadcrumbCategories } from "@lib/data/breadcrumbs"
 import { variantFromQuery } from "@lib/util/variant-params"
 import JsonLd from "@modules/common/components/json-ld"
 import { BreadcrumbsNavigation } from "@modules/common/components/swh/navigation"
@@ -92,7 +92,7 @@ export default async function ProductPage(props: Props) {
         title={product.title}
         hideMainTitle={true}
         localizeTitle={false}
-        parents={getBreadcrumbCategories(product.categories ?? [])}
+        parents={await getLocalizedBreadcrumbCategories(product.categories ?? [], locale)}
       />
       <ProductTemplate
         product={product}

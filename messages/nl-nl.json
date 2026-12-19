@@ -286,6 +286,10 @@
       "title": "Winkelwagen - Hecten",
       "description": "Bekijk de producten die momenteel in je winkelwagen zitten."
     },
+    "TrackOrder": {
+      "title": "Mijn bestelling volgen - Hecten",
+      "description": "Volg je Hecten-bestelling: vul je trackingnummer in om te zien waar je pakket is."
+    },
     "Wishlist": {
       "Shared": {
         "title": "Gedeelde verlanglijst - Hecten",

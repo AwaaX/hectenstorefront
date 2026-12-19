@@ -10,6 +10,7 @@ import type { ExtendedProductCategory } from "@lib/data/categories"
 import { getSeoFields } from "@lib/data/seo"
 import { TITLE_SUFFIX } from "@lib/seo/product-page"
 import { indexableRobots } from "@lib/seo/noindex"
+import { pageNumberOf, pageQuery } from "@lib/seo/pagination"
 import {
   classifyListingFilters,
   colorQueryForLocale,
@@ -56,6 +57,9 @@ export async function generateCategoryMetadata(
       locale,
     })
     const color = filters.kind === "color" ? filters : null
+    // Unfiltered page 2+: canonical (and hreflang) to that page itself
+    const pagination =
+      filters.kind === "none" ? pageQuery(pageNumberOf(query.page)) : ""
 
     const alternates = await buildHreflangAlternates(async (targetLocale) => {
       const localizedSegments = segmentTranslations.map((translations) => {
@@ -70,7 +74,7 @@ export async function generateCategoryMetadata(
       if (localizedSegments.some((s) => s === null)) return null
 
       const path = `/${targetLocale.toLowerCase()}/${localizedSegments.join("/")}`
-      if (!color) return path
+      if (!color) return `${path}${pagination}`
       // The same colour page in that locale: its filter names are translated
       const colorQuery = await colorQueryForLocale({
         categoryId: category.id,
@@ -102,7 +106,7 @@ export async function generateCategoryMetadata(
       : baseDescription
     const pageUrl = color
       ? `${getSiteUrl()}/${locale.toLowerCase()}/${segments.join("/")}?${new URLSearchParams({ [color.param]: color.value })}`
-      : `${getSiteUrl()}/${locale.toLowerCase()}/${segments.join("/")}`
+      : `${getSiteUrl()}/${locale.toLowerCase()}/${segments.join("/")}${pagination}`
 
     const image = category.product_category_image?.[0]?.url
     // Real dimensions unknown: none claimed

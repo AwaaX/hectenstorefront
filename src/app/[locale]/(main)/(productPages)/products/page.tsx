@@ -20,7 +20,7 @@ type Props = {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale } = await props.params
-  return generateProductsMetadata(locale)
+  return generateProductsMetadata(locale, await props.searchParams)
 }
 
 /** All products, with the same filters, sorting and pagination as a category. */

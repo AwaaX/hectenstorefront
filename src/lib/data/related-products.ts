@@ -31,6 +31,34 @@ const SCORING_FIELDS = [
   "+variants.allow_backorder",
 ].join(",")
 
+/**
+ * The scoring pool: ids, categories, prices and stock only. Asked for without
+ * a locale on purpose: a translated response embeds every category's full
+ * description (and the products' own texts) whatever `fields` says, about
+ * 3.5 MB for 100 products, too big for Next's fetch cache (2 MB), so every
+ * product page downloaded it again. Untranslated it is ~0.4 MB and cached.
+ */
+const getScoringPool = async (
+  regionId: string,
+  filter: Partial<HttpTypes.StoreProductListParams>
+): Promise<HttpTypes.StoreProduct[]> =>
+  sdk.client
+    .fetch<{ products: HttpTypes.StoreProduct[] }>("/store/products", {
+      method: "GET",
+      query: {
+        ...filter,
+        region_id: regionId,
+        is_giftcard: false,
+        limit: POOL_SIZE,
+        fields: SCORING_FIELDS,
+      },
+      // Empty, not absent: the sdk wrapper only fills in a missing locale
+      headers: { "x-medusa-locale": "" },
+      next: { revalidate: 3600 },
+    })
+    .then(({ products }) => products ?? [])
+    .catch(() => [])
+
 /** Products ordered by sales (see listBestSellingProducts), with stock */
 const getBestSellers = async (
   regionId: string
@@ -86,17 +114,7 @@ export const getRelatedProducts = async ({
 
   const [pool, bestSellers] = await Promise.all([
     Object.keys(poolFilter).length
-      ? listProducts({
-          countryCode,
-          queryParams: {
-            ...poolFilter,
-            is_giftcard: false,
-            limit: POOL_SIZE,
-            fields: SCORING_FIELDS,
-          } as HttpTypes.StoreProductListParams,
-        })
-          .then(({ response }) => response.products)
-          .catch(() => [])
+      ? getScoringPool(region.id, poolFilter)
       : Promise.resolve([]),
     getBestSellers(region.id),
   ])

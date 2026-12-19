@@ -286,6 +286,10 @@
       "title": "Carrello - Hecten",
       "description": "Controlla i prodotti attualmente presenti nel tuo carrello."
     },
+    "TrackOrder": {
+      "title": "Traccia il mio ordine - Hecten",
+      "description": "Segui il tuo ordine Hecten: inserisci il numero di tracciamento per sapere dove si trova il tuo pacco."
+    },
     "Wishlist": {
       "Shared": {
         "title": "Lista dei desideri condivisa - Hecten",

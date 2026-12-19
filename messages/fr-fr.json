@@ -286,6 +286,10 @@
       "title": "Panier - Hecten",
       "description": "Consultez les produits actuellement dans votre panier."
     },
+    "TrackOrder": {
+      "title": "Suivre ma commande - Hecten",
+      "description": "Suivez votre commande Hecten : saisissez votre numéro de suivi pour savoir où se trouve votre colis."
+    },
     "Wishlist": {
       "Shared": {
         "title": "Liste de souhaits partagée - Hecten",

@@ -286,6 +286,10 @@
       "title": "Varukorg - Hecten",
       "description": "Granska produkterna som för närvarande finns i din varukorg."
     },
+    "TrackOrder": {
+      "title": "Spåra min beställning - Hecten",
+      "description": "Följ din Hecten-beställning: ange ditt spårningsnummer för att se var ditt paket är."
+    },
     "Wishlist": {
       "Shared": {
         "title": "Delad önskelista - Hecten",

@@ -286,6 +286,10 @@
       "title": "Warenkorb - Hecten",
       "description": "Prüfen Sie die Produkte, die sich aktuell in Ihrem Warenkorb befinden."
     },
+    "TrackOrder": {
+      "title": "Meine Bestellung verfolgen - Hecten",
+      "description": "Verfolgen Sie Ihre Hecten-Bestellung: Geben Sie Ihre Sendungsnummer ein, um zu sehen, wo Ihr Paket ist."
+    },
     "Wishlist": {
       "Shared": {
         "title": "Geteilte Wunschliste - Hecten",

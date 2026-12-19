@@ -284,6 +284,10 @@
       "title": "Cart - Hecten",
       "description": "Review the products currently in your cart."
     },
+    "TrackOrder": {
+      "title": "Track my order - Hecten",
+      "description": "Follow your Hecten order: enter your tracking number to see where your parcel is."
+    },
     "Wishlist": {
       "Shared": {
         "title": "Shared wishlist - Hecten",

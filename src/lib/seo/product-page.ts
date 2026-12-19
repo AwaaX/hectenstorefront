@@ -20,9 +20,10 @@ import {
 import { extractCountryCode } from "@lib/util/locale"
 import { resolveLocalizedHandle } from "@lib/util/localized-handle"
 import { buildHreflangAlternates } from "@lib/util/metadata"
-import { getBreadcrumbCategories } from "@lib/util/product"
+import { getLocalizedBreadcrumbCategories } from "@lib/data/breadcrumbs"
 import { stripHtml, toMetaDescription, toOgLocale } from "@lib/util/meta-description"
 import { variantQuery } from "@lib/util/variant-params"
+import { getOptionValueLabels } from "@lib/util/product-options"
 
 type ProductRouteParams = { locale: string; handle: string }
 
@@ -173,7 +174,10 @@ export async function generateProductJsonLd({
   ])
 
   // Same trail as the visible breadcrumb: Home > Category > Subcategory > Product
-  const categories = getBreadcrumbCategories(product.categories ?? [])
+  const categories = await getLocalizedBreadcrumbCategories(
+    product.categories ?? [],
+    locale
+  )
   const crumbs = [
     { name: tCrumbs("home"), url: homeUrl },
     ...categories.map((c) => ({
@@ -199,6 +203,13 @@ export async function generateProductJsonLd({
   const groupSku =
     (typeof product.metadata?.sku === "string" && product.metadata.sku) ||
     product.id
+
+  // Option values in the page's language ("Blue", not the stored "Bleu")
+  const valueLabels = new Map(
+    (product.options ?? []).map((o) => [o.id, getOptionValueLabels(o)])
+  )
+  const valueLabel = (optionId: string | null | undefined, raw: string) =>
+    valueLabels.get(optionId ?? "")?.get(raw) ?? raw
 
   const optionProps = new Map(
     (product.options ?? []).map((o) => [o.id, schemaPropertyFor(o.title)])
@@ -299,11 +310,14 @@ export async function generateProductJsonLd({
               ? `${currentUrl}?${new URLSearchParams(query).toString()}`
               : `${currentUrl}?v_id=${variant.id}`
             const values = (variant.options ?? [])
-              .map((o) => o.value)
-              .filter(Boolean)
+              .filter((o) => o.value)
+              .map((o) => valueLabel(o.option_id, o.value))
             const props = Object.fromEntries(
               (variant.options ?? [])
-                .map((o) => [optionProps.get(o.option_id ?? ""), o.value])
+                .map((o) => [
+                  optionProps.get(o.option_id ?? ""),
+                  o.value && valueLabel(o.option_id, o.value),
+                ])
                 .filter(([prop, value]) => prop && value)
             )
             const image = variantImage(product, variant)

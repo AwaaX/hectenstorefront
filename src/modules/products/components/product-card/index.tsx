@@ -358,12 +358,14 @@ export default function ProductCard({
             className={`flex ${round ? "items-center gap-[8px] p-[2px]" : "gap-[8px]"}`}
             onMouseLeave={() => setHovered(null)}
           >
-            {swatches.map((s) => {
+            {/* Two values can share a translated label (it: "Beauty case"), so
+                the key includes the position */}
+            {swatches.map((s, i) => {
               const active = current?.label === s.label
               // Colours: 30px dots with a hairline border, as on hecten.com
               if (round) {
                 return (
-                  <li key={s.label} className="shrink-0">
+                  <li key={`${i}-${s.label}`} className="shrink-0">
                     <LocalizedClientLink
                       href={swatchHref(s)}
                       title={s.label}
@@ -383,7 +385,7 @@ export default function ProductCard({
               }
               return (
                 <li
-                  key={s.label}
+                  key={`${i}-${s.label}`}
                   className="shrink-0 snap-start w-[calc((100%-24px)/3.5)] sm:w-[calc((100%-32px)/4.5)] lg:w-[calc((100%-40px)/5.5)]"
                 >
                   <LocalizedClientLink
